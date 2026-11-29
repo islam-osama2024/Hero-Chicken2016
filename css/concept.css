@@ -263,3 +263,25 @@ body {
   .hero { padding-inline: 28px; }
   .brand { margin-top: 14px; }
 }
+
+/* ---------- عرض التوصيل المجاني ---------- */
+.free-del { position: relative; display: flex; align-items: center; gap: 12px; margin: 12px 14px 4px; padding: 14px 16px; border-radius: 18px; overflow: hidden; color: #fff8dc; background: linear-gradient(135deg, #1a4d2e 0%, #143d24 60%, #0f2f1c 100%); border: 1.5px solid #c9a227; box-shadow: 0 8px 22px rgba(20, 61, 36, .25), inset 0 0 0 3px rgba(232, 199, 90, .18); }
+.free-del::after { content: ""; position: absolute; inset: 0; background: linear-gradient(110deg, transparent 35%, rgba(232, 199, 90, .22) 50%, transparent 65%); transform: translateX(-120%); animation: fdShine 4.5s ease-in-out infinite; pointer-events: none; }
+@keyframes fdShine { 0%, 55% { transform: translateX(-120%); } 100% { transform: translateX(120%); } }
+.free-del__icon { flex: 0 0 auto; display: grid; place-items: center; width: 48px; height: 48px; font-size: 26px; border-radius: 50%; background: rgba(232, 199, 90, .18); border: 1px solid rgba(232, 199, 90, .6); }
+.free-del__body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.free-del__kicker { font-size: 11px; font-weight: 700; letter-spacing: .3px; color: #e8c75a; }
+.free-del__title { font-size: 18px; font-weight: 900; line-height: 1.35; color: #fff; }
+.free-del__sub { font-size: 12px; opacity: .88; }
+.free-del__badge { flex: 0 0 auto; display: flex; flex-direction: column; align-items: center; justify-content: center; width: 60px; height: 60px; border-radius: 50%; color: #143d24; background: radial-gradient(circle at 30% 25%, #f3dc84, #c9a227); box-shadow: 0 3px 10px rgba(0, 0, 0, .3); transform: rotate(-8deg); line-height: 1; }
+.free-del__badge b { font-size: 20px; font-weight: 900; }
+.free-del__badge i { font-style: normal; font-size: 10px; font-weight: 800; margin-top: 2px; }
+@media (min-width: 700px) { .free-del { max-width: 936px; margin-inline: auto; padding: 18px 22px; } .free-del__title { font-size: 22px; } }
+@media (prefers-reduced-motion: reduce) { .free-del::after { animation: none; } }
+.free-del { animation: fdIn .7s cubic-bezier(.2, .8, .2, 1) both; }
+@keyframes fdIn { from { opacity: 0; transform: translateY(18px) scale(.97); } to { opacity: 1; transform: none; } }
+.free-del__badge { animation: fdPulse 2.2s ease-in-out infinite; }
+@keyframes fdPulse { 0%, 100% { transform: rotate(-8deg) scale(1); } 50% { transform: rotate(-8deg) scale(1.1); } }
+.free-del__icon { animation: fdRide 2.6s ease-in-out infinite; }
+@keyframes fdRide { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(-4px); } }
+@media (prefers-reduced-motion: reduce) { .free-del, .free-del__badge, .free-del__icon { animation: none; } }
