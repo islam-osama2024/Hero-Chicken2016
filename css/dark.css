@@ -151,3 +151,19 @@
   border-color: #4a8f66;
   color: #7cc79a;
 }
+
+
+
+/* ---------- الفوتر: غامق زي باقي الصفحة بدل الأخضر الفاتح ---------- */
+:root[data-theme="dark"] .footer {
+  background: linear-gradient(160deg, #0b140e, #16241a 70%);
+}
+:root[data-theme="dark"] .footer__logo { background: #f1ecdf; }
+:root[data-theme="dark"] .footer__cats a:hover,
+:root[data-theme="dark"] .footer__cats a:focus-visible { color: var(--gold-light); }
+
+/* ---------- خريطة الفوتر: ألوان غامقة ---------- */
+:root[data-theme="dark"] .footer__mapframe {
+  border-color: #2c3b2e;
+  filter: invert(1) hue-rotate(180deg) brightness(.9) contrast(.92);
+}
