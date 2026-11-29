@@ -162,8 +162,8 @@
 :root[data-theme="dark"] .footer__cats a:hover,
 :root[data-theme="dark"] .footer__cats a:focus-visible { color: var(--gold-light); }
 
-/* ---------- خريطة الفوتر: ألوان غامقة ---------- */
+/* ---------- خريطة الفوتر: ألوان أهدى عشان متبقاش بيضا في الليلي ---------- */
 :root[data-theme="dark"] .footer__mapframe {
   border-color: #2c3b2e;
-  filter: invert(1) hue-rotate(180deg) brightness(.9) contrast(.92);
+  filter: brightness(.78) contrast(.95) saturate(.85);
 }
