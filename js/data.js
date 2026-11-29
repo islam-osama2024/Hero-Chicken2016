@@ -260,6 +260,7 @@ const TEXT = {
     installShort: "📲 ثبّت المنيو",
     whatsappContact: "تواصل على واتساب",
     knownAmount: "المبلغ المحسوب",
+    fdKicker: "🔥 عرض خاص", fdTitle: "توصيل مجاني فوق 500 جنيه", fdSub: "اطلب بأكتر من 500 ج والدليفري علينا",
     deliveryHint: "🛵 بنها وخارج بنها • رسوم التوصيل عند التأكيد",
     deliveryPending: "المبلغ لا يشمل التوصيل. هنأكد الرسوم والإجمالي النهائي معاك على واتساب قبل تأكيد الطلب.",
     offersTitle: "🔥 عروض الويك إند",
@@ -322,6 +323,7 @@ const TEXT = {
     installShort: "📲 Install menu",
     whatsappContact: "Chat on WhatsApp",
     knownAmount: "Known amount",
+    fdKicker: "🔥 Special offer", fdTitle: "Free delivery over 500 EGP", fdSub: "Order above 500 EGP and delivery is on us",
     deliveryHint: "🛵 Benha & outside Benha • Delivery fee confirmed later",
     deliveryPending: "Delivery is not included. The fee and final total will be confirmed with you on WhatsApp before the order is confirmed.",
     offersTitle: "🔥 Weekend offers",
@@ -381,5 +383,4 @@ const TEXT = {
     themeLight: "Light mode"
   }
 };
-
 
