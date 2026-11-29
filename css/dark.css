@@ -165,5 +165,5 @@
 /* ---------- خريطة الفوتر: ألوان أهدى عشان متبقاش بيضا في الليلي ---------- */
 :root[data-theme="dark"] .footer__mapframe {
   border-color: #2c3b2e;
-  filter: brightness(.78) contrast(.95) saturate(.85);
+  filter: brightness(.62) contrast(1.05) saturate(.8);
 }
