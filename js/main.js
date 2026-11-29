@@ -67,6 +67,8 @@ function renderStatic() {
   renderThemeBtn();
   $("tagline").textContent = t.tagline;
   $("deliveryHint").textContent = t.deliveryHint;
+  $("fdKicker").textContent = t.fdKicker; $("fdTitle").textContent = t.fdTitle; $("fdSub").textContent = t.fdSub;
+  $("fdCur").textContent = CONFIG.currency[lang];
   $("fabWrap").setAttribute("aria-label", t.quickActions);
   $("search").setAttribute("aria-label", t.search);
   $("itemSheet").setAttribute("aria-label", t.productOptions);
