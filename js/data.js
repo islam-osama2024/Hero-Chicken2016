@@ -146,12 +146,12 @@ const CATEGORIES = [
   {
     ar: "بروست", en: "Broasted", img: "images/broasted-mix.jpg", icon: "🍟",
     items: [
-      { ar: "دبابيس بروست", en: "Broasted drumsticks", price: 220, unit: "kg", img: "images/broasted-drumsticks.jpg" },
+      { ar: "دبابيس بروست", en: "Broasted drumsticks", price: 250, unit: "kg", img: "images/broasted-drumsticks.jpg" },
       { ar: "صدور بالعظم بروست", en: "Broasted bone-in breasts", price: 299, unit: "kg", img: "images/broasted-bone-in-breasts.jpg" },
       { ar: "بانية بروست", en: "Broasted cutlets", price: 299, unit: "kg", img: "images/broasted-cutlets.jpg" },
       { ar: "صوابع جبنة موزاريلا", en: "Mozzarella cheese sticks", price: 270, unit: "kg", img: "images/mozzarella-sticks.jpg" },
-      { ar: "كوردن بلو فرنسي شوي", en: "French cordon bleu cordon (grilled)", price: 360, unit: "kg", img: "images/chicken-roll.jpg" },
-      { ar: "كوردن بلو فرنسي قلي", en: "French cordon bleu (fried)", price: 360, unit: "kg", img: "images/cordon-bleu.jpg" },
+      { ar: "كوردن بلو فرنسي شوي", en: "French cordon bleu cordon (grilled)", price: 370, unit: "kg", img: "images/chicken-roll.jpg" },
+      { ar: "كوردن بلو فرنسي قلي", en: "French cordon bleu (fried)", price: 370, unit: "kg", img: "images/cordon-bleu.jpg" },
       { ar: "زنجر سبايسي", en: "Zinger (fried)", price:300, unit: "kg", img: "images/spicy-zinger.jpg" },
       { ar: "بروست قطع متنوعة", en: "brost (fried)", price:250, unit: "kg", img: "images/broasted-mix.jpg" }
     ]
@@ -182,8 +182,7 @@ const CATEGORIES = [
     items: [
             { ar: "فرخة كاملة متبلة يوناني", en: "Greek marinated whole chicken", price: 230, unit: "kg", img: "images/greek-marinated-whole-chicken.webp", opts: ["cut"] },
       { ar: "دبابيس متبلة يوناني", en: "Greek marinated drumsticks", price: 250, unit: "kg", img: "images/greek-marinated-drumsticks.jpg" },
-      { ar: "صدور متبلة يوناني", en: "Greek marinated breasts", price: 330, unit: "kg", img: "images/greek-marinated-breasts.jpg" },
-      { ar: "شيش متبلة يوناني", en: "Greek marinated shish", price: 295, unit: "kg", img: "images/greek-marinated-shish.jpg" }
+      { ar: "صدور متبلة يوناني", en: "Greek marinated breasts", price: 330, unit: "kg", img: "images/greek-marinated-breasts.jpg" }
     ]
   },
   {
@@ -381,4 +380,3 @@ const TEXT = {
     themeLight: "Light mode"
   }
 };
-
