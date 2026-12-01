@@ -112,8 +112,8 @@ const CATEGORIES = [
     ar: "قطعيات أبيض سادة", en: "Plain white cuts", img: "images/breasts.jpg", icon: "🍗",
     items: [
       { ar: "صدور بالعظم سادة", en: "Bone-in breasts", price: 150, unit: "kg", img: "images/breasts.jpg" },
-      { ar: "صدور فص من غير عظم", en: "Boneless breast fillet", price: 190, unit: "kg", img: "images/boneless-breast.jpg" },
-      { ar: "بانية سادة", en: "Plain breast cutlets", price: 200, unit: "kg", img: "images/plain-breast-cutlets.jpg" },
+      { ar: "صدور فص من غير عظم", en: "Boneless breast fillet", price: 200, unit: "kg", img: "images/boneless-breast.jpg" },
+      { ar: "بانية سادة", en: "Plain breast cutlets", price: 210, unit: "kg", img: "images/plain-breast-cutlets.jpg" },
       { ar: "استريبس سادة", en: "Plain strips", price: 210, unit: "kg", img: "images/plain-strips.jpg" },
       { ar: "شاورما سادة صدور", en: "Plain breast shawarma", price: 210, unit: "kg", img: "images/plain-shawarma.jpg" },
       { ar: "شاورما سادة أوراك", en: "Plain thigh shawarma", price: 180, unit: "kg", img: "images/plain-shawarma.jpg" },
@@ -121,11 +121,11 @@ const CATEGORIES = [
       { ar: "أوراك بالعضم سادة", en: "Bone-in thighs", price: 80, unit: "kg", img: "images/pieces.jpg" },
       { ar: "أوراك مخلية سادة", en: "Boneless thighs", price: 185, unit: "kg", img: "images/boneless-thighs.jpg" },
       { ar: "دبابيس سادة", en: "Plain drumsticks", price: 125, unit: "kg", img: "images/plain-drumsticks.jpg" },
-      { ar: "شيش سادة", en: "Plain shish", price: 180, unit: "kg", img: "images/plain-shish.jpg" },
+      { ar: "شيش صدور سادة", en: "Plain breast shish", price: 210, unit: "kg", img: "images/plain-shish.jpg" },
       { ar: "كبد", en: "Liver", price: 100, unit: "kg", img: "images/liver.jpg" },
-      { ar: "كبد وقوانص", en: "Liver & gizzards", price: 90, unit: "kg", img: "images/liver-gizzards.jpg" },
+      { ar: "كبد وقوانص", en: "Liver & gizzards", price: 80, unit: "kg", img: "images/liver-gizzards.jpg" },
       { ar: "رقبة", en: "Necks", price: 25, unit: "kg", img: "images/necks.jpg" },
-      { ar: "هياكل", en: "Carcasses", price: 35, unit: "kg", img: "images/carcasses.jpg" },
+      { ar: "هياكل", en: "Carcasses", price: 30, unit: "kg", img: "images/carcasses.jpg" },
       { ar: "أرجل دجاج", en: "Chicken feet", price: 25, unit: "kg", img: "images/chicken-feet.webp" }
     ]
   },
@@ -134,34 +134,32 @@ const CATEGORIES = [
     note: { ar: "لحم دجاج صافي بدون جلد", en: "Pure skinless chicken meat" },
     items: [
       { ar: "برجر فراخ سادة", en: "Plain chicken burger", price: 299, unit: "kg", img: "images/natural-chicken-burger.jpg" },
-      { ar: "لانشون فراخ مدخن", en: "Smoked chicken luncheon", price: 300, unit: "kg", img: "images/natural-chicken-luncheon.jpg" },
-      { ar: "سوسيس فراخ سادة", en: "Plain chicken sausage", price: 300, unit: "kg", img: "images/natural-chicken-sausage.jpg" },
+      { ar: "لانشون فراخ مدخن", en: "Smoked chicken luncheon", price: 299, unit: "kg", img: "images/natural-chicken-luncheon.jpg" },
+      { ar: "سوسيس فراخ سادة", en: "Plain chicken sausage", price: 299, unit: "kg", img: "images/natural-chicken-sausage.jpg" },
       { ar: "كفتة فراخ سادة", en: "Plain chicken kofta", price: 299, unit: "kg", img: "images/natural-chicken-kofta.jpg" },
       { ar: "مسحب فراخ سادة", en: "Plain pulled chicken", price: 330, unit: "kg", img: "images/natural-pulled-chicken.jpg" },
-      { ar: "برجر فراخ بحشو الجبنة", en: "Cheese-stuffed chicken burger", price: 310, unit: "kg", img: "images/cheese-stuffed-chicken-burger.jpg" },
+      { ar: "برجر فراخ بحشو الجبنة", en: "Cheese-stuffed chicken burger", price: 330, unit: "kg", img: "images/cheese-stuffed-chicken-burger.jpg" },
       { ar: "صدور مدخنة", en: "Smoked chicken breasts", price: 310, unit: "kg", img: "images/smoked-chicken-breasts.webp" },
-      { ar: "تشيكن بولز", en: "Chicken balls", price: 300, unit: "kg", img: "images/1-chicken-balls.jpg" }
+      { ar: "تشيكن بولز", en: "Chicken balls", price: 299, unit: "kg", img: "images/1-chicken-balls.jpg" }
     ]
   },
   {
     ar: "بروست", en: "Broasted", img: "images/broasted-mix.jpg", icon: "🍟",
     items: [
-      { ar: "دبابيس بروست", en: "Broasted drumsticks", price: 250, unit: "kg", img: "images/broasted-drumsticks.jpg" },
-      { ar: "صدور بالعظم بروست", en: "Broasted bone-in breasts", price: 299, unit: "kg", img: "images/broasted-bone-in-breasts.jpg" },
+      { ar: "دبابيس بروست", en: "Broasted drumsticks", price: 270, unit: "kg", img: "images/broasted-drumsticks.jpg" },
       { ar: "بانية بروست", en: "Broasted cutlets", price: 299, unit: "kg", img: "images/broasted-cutlets.jpg" },
       { ar: "صوابع جبنة موزاريلا", en: "Mozzarella cheese sticks", price: 270, unit: "kg", img: "images/mozzarella-sticks.jpg" },
       { ar: "كوردن بلو فرنسي شوي", en: "French cordon bleu cordon (grilled)", price: 370, unit: "kg", img: "images/chicken-roll.jpg" },
       { ar: "كوردن بلو فرنسي قلي", en: "French cordon bleu (fried)", price: 370, unit: "kg", img: "images/cordon-bleu.jpg" },
-      { ar: "زنجر سبايسي", en: "Zinger (fried)", price:300, unit: "kg", img: "images/spicy-zinger.jpg" },
-      { ar: "بروست قطع متنوعة", en: "brost (fried)", price:250, unit: "kg", img: "images/broasted-mix.jpg" }
+      { ar: "زنجر سبايسي", en: "Zinger (fried)", price: 299, unit: "kg", img: "images/spicy-zinger.jpg" }
     ]
   },
   {
     ar: "تتبيلة حاتي تركي", en: "Turkish marinade", img: "images/turkish-marinated-shish.jpg", icon: "🥙",
     items: [
       { ar: "فرخة كاملة متبلة تركي", en: "Turkish marinated whole chicken", price: 220, unit: "kg", img: "images/turkish-marinated-whole-chicken.jpg", opts: ["cut"] },
-      { ar: "أوراك بالعظم متبلة تركي", en: "Turkish marinated bone-in thighs", price: 195, unit: "kg", img: "images/turkish-marinated-bone-in-thighs.jpg" },
-      { ar: "شيش طاوق تركي", en: "Turkish tawook shish", price: 295, unit: "kg", img: "images/turkish-marinated-shish.jpg" },
+      { ar: "أوراك بالعظم متبلة تركي", en: "Turkish marinated bone-in thighs", price: 199, unit: "kg", img: "images/turkish-marinated-bone-in-thighs.jpg" },
+      { ar: "شيش طاوق تركي", en: "Turkish tawook shish", price: 299, unit: "kg", img: "images/turkish-marinated-shish.jpg" },
       { ar: "سيخ شاورما تركي", en: "Turkish shawarma skewer", price: 330, unit: "kg", img: "images/turkish-shawarma-skewer.jpg" },
       { ar: "شاورما شرائح تركي", en: "Turkish shawarma slices", price: 299, unit: "kg", img: "images/turkish-shawarma-slices.jpg" },
       { ar: "شيش طاوق الباربكيو", en: "BBQ tawook shish", price: 330, unit: "kg", img: "images/bbq-shish.jpg" },
@@ -226,7 +224,7 @@ const CATEGORIES = [
   {
     ar: "شواية بيتي", en: "Home grills", img: "images/home-grill-small.jpg", icon: "🔥",
     items: [
-      { ar: "شواية بيتي صغيرة", en: "Home grill (small)", price: 300, unit: "unit", img: "images/home-grill-small.jpg" },
+      { ar: "شواية بيتي صغيرة", en: "Home grill (small)", price: 299, unit: "unit", img: "images/home-grill-small.jpg" },
       { ar: "شواية بيتي كبيرة", en: "Home grill (large)", price: 450, unit: "unit", img: "images/home-grill-large.jpg" }
     ]
   },
