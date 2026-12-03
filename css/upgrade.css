@@ -55,7 +55,7 @@
 .card__ctl { margin-top: auto; }
 
 /* 9) بانر التوصيل المجاني: العنوان في سطر واحد على الموبايل */
-.free-del__title { white-space: nowrap; text-wrap: initial; }
+.free-del__title { white-space: nowrap; text-wrap: nowrap; }
 @media (max-width: 420px) {
   .free-del { gap: 6px; padding: 8px 10px; }
   .free-del__icon { width: 30px; height: 30px; font-size: 17px; }
