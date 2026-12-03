@@ -1,6 +1,6 @@
 /* =========================================================
    تحسينات العرض - ديسمبر 2026
-   (ستارة الهيرو، سعر على الصورة، زرار ذهبي، صف الأكثر طلباً)
+   (ستارة الهيرو، هيرو أقصر، بانر التوصيل، صف الأكثر طلباً)
    ========================================================= */
 
 /* 1) ستارة خفيفة على فيديو الهيرو عشان النص يبان */
@@ -22,28 +22,9 @@
   .brand { margin-top: 6px; }
 }
 
-/* 3) السعر على صورة الصنف */
-.card__img { position: relative; }
-.card__price {
-  position: absolute; top: 8px; inset-inline-start: 8px; z-index: 3;
-  margin: 0; padding: 4px 11px; font-size: 13px; font-weight: 800;
-  background: var(--green); color: #fff; border: 0;
-  box-shadow: 0 3px 10px rgba(0, 0, 0, .22);
-}
-.card__price small { color: #fff; opacity: .92; }
-/* لو في بادج (نفد/جديد/عرض) في نفس الركن، السعر ينزل تحته */
-.card--has-badge .card__price { top: 44px; }
-@media (max-width: 360px) {
-  .card__price { font-size: 12px; padding: 3px 8px; }
-}
-.card__name { padding-top: 8px; }
-
-/* 4) زرار الإضافة ذهبي مليان */
-.add-btn { background: linear-gradient(160deg, var(--gold-light), var(--gold)); color: #fff; border-color: transparent; }
-.add-btn:disabled { background: #f3f3f3; color: #999; border-color: #ccc; }
-
-/* 5) الشريط السفلي أنحف */
-.bottom-dock { padding-top: 6px; padding-bottom: 6px; }
+/* 3) السعر: رجع سطره القديم تحت الصورة (زي الأصل) */
+/* 4) زرار الإضافة: رجع ستايل الأصل (outline) */
+/* 5) الشريط السفلي: رجع ارتفاعه الأصلي */
 
 /* 6) بانر التوصيل المجاني على الموبايل */
 .free-del__title { text-wrap: balance; letter-spacing: 0; }
