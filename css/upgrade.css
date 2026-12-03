@@ -53,3 +53,16 @@
 .card { display: flex; flex-direction: column; }
 .card__name { min-height: calc(3.72em + 12px); }
 .card__ctl { margin-top: auto; }
+
+/* 9) بانر التوصيل المجاني: العنوان في سطر واحد على الموبايل */
+.free-del__title { white-space: nowrap; text-wrap: initial; }
+@media (max-width: 420px) {
+  .free-del { gap: 6px; padding: 8px 10px; }
+  .free-del__icon { width: 30px; height: 30px; font-size: 17px; }
+  .free-del__badge { width: 40px; height: 40px; }
+  .free-del__badge b { font-size: 15px; }
+  .free-del__badge i { font-size: 9px; }
+  .free-del__kicker { font-size: 10px; }
+  .free-del__title { font-size: clamp(13px, 4.2vw, 15px); line-height: 1.3; letter-spacing: -.1px; }
+  .free-del__sub { font-size: 10.5px; }
+}
