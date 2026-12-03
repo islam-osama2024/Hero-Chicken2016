@@ -140,7 +140,7 @@ const catIcon = (cat, cls) => cat.img
   : (cls === "chip__icon" ? `<span class="chip__icon">${cat.icon}</span>` : cat.icon);
 
 /* ---------- الأكثر طلباً ---------- */
-const BEST_SELLERS = ["صدور متبلة يوناني", "لانشون فراخ مدخن", "برجر فراخ بحشو الجبنة"];
+const BEST_SELLERS = ["صدور متبلة يوناني", "لانشون فراخ مدخن", "برجر فراخ بحشو الجبنة", "دبابيس سويت اند سور"];
 function bestSellersHTML() {
   const picks = [];
   BEST_SELLERS.forEach((name) => {
