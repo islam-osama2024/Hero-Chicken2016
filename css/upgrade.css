@@ -1,0 +1,62 @@
+/* =========================================================
+   تحسينات العرض - ديسمبر 2026
+   (ستارة الهيرو، سعر على الصورة، زرار ذهبي، صف الأكثر طلباً)
+   ========================================================= */
+
+/* 1) ستارة خفيفة على فيديو الهيرو عشان النص يبان */
+.hero { position: relative; }
+.hero__video {
+  position: absolute !important; inset: 0 !important;
+  width: 100% !important; height: 100% !important;
+  object-fit: cover; z-index: 0 !important;
+}
+.hero::before {
+  content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  background: linear-gradient(180deg, rgba(8,32,20,.66) 0%, rgba(8,32,20,.30) 45%, rgba(8,32,20,.74) 100%);
+}
+.hero > * { position: relative; z-index: 2; }
+
+/* 2) هيرو أقصر على الموبايل عشان الأسعار تظهر بدري */
+@media (max-width: 640px) {
+  .hero { padding-top: 10px; padding-bottom: 14px; }
+  .brand { margin-top: 6px; }
+}
+
+/* 3) السعر على صورة الصنف */
+.card__img { position: relative; }
+.card__price {
+  position: absolute; bottom: 8px; inset-inline-start: 8px; z-index: 3;
+  margin: 0; padding: 3px 10px; font-size: 13px;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, .25);
+}
+.card__name { padding-top: 8px; }
+
+/* 4) زرار الإضافة ذهبي مليان */
+.add-btn { background: linear-gradient(160deg, var(--gold-light), var(--gold)); color: #fff; border-color: transparent; }
+.add-btn:disabled { background: #f3f3f3; color: #999; border-color: #ccc; }
+
+/* 5) الشريط السفلي أنحف */
+.bottom-dock { padding-top: 6px; padding-bottom: 6px; }
+
+/* 6) بانر التوصيل المجاني على الموبايل */
+.free-del__title { text-wrap: balance; letter-spacing: 0; }
+@media (max-width: 420px) {
+  .free-del { gap: 10px; padding: 12px 14px; }
+  .free-del__icon { width: 40px; height: 40px; font-size: 22px; }
+  .free-del__badge { width: 52px; height: 52px; }
+  .free-del__badge b { font-size: 17px; }
+  .free-del__title { font-size: 15px; line-height: 1.35; }
+  .free-del__sub { font-size: 11px; }
+}
+
+/* 7) صف الأكثر طلباً */
+.best { margin-top: 12px; }
+.best .grid {
+  display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory;
+  padding-bottom: 4px; -webkit-overflow-scrolling: touch;
+}
+.best .card { flex: 0 0 47%; scroll-snap-align: start; }
+@media (min-width: 700px) {
+  .best .grid { overflow: visible; }
+  .best .card { flex: 1 1 0; }
+}
