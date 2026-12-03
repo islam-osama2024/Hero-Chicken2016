@@ -139,13 +139,31 @@ const catIcon = (cat, cls) => cat.img
   ? `<img class="${cls}" src="${cat.img.replace("images/", "images/opt/")}" alt="" loading="lazy" data-fb="${cat.icon}" data-o="${cat.img}" onerror="if(!this.dataset.r){this.dataset.r=1;this.src=this.dataset.o}else{this.outerHTML=this.dataset.fb}">`
   : (cls === "chip__icon" ? `<span class="chip__icon">${cat.icon}</span>` : cat.icon);
 
+/* ---------- الأكثر طلباً ---------- */
+const BEST_SELLERS = ["صدور متبلة يوناني", "لانشون فراخ مدخن", "برجر فراخ بحشو الجبنة"];
+function bestSellersHTML() {
+  const picks = [];
+  BEST_SELLERS.forEach((name) => {
+    CATEGORIES.forEach((cat, c) => {
+      cat.items.forEach((it, i) => { if (it.ar === name || it.en === name) picks.push({ cat, it, c, i }); });
+    });
+  });
+  if (!picks.length) return "";
+  const cards = picks.map(({ cat, it, c, i }) =>
+    cardHTML(cat, it, c, i).replace(`id="ctl-${c}-${i}"`, `id="ctl-bs-${c}-${i}"`)).join("");
+  return `<section class="cat best" id="cat-best" data-c="${picks[0].c}">
+       <h2 class="cat-title">🔥 ${txt().badge_top}</h2>
+       <div class="grid">${cards}</div>
+     </section>`;
+}
+
 function renderMenu() {
   $("chips").innerHTML = CATEGORIES.map((cat, c) =>
     `<button class="chip" type="button" data-action="chip" data-c="${c}">
        ${catIcon(cat, "chip__icon")}${cat[lang]}
      </button>`).join("");
 
-  $("menu").innerHTML = CATEGORIES.map((cat, c) =>
+  $("menu").innerHTML = bestSellersHTML() + CATEGORIES.map((cat, c) =>
     `<section class="cat" id="cat-${c}" data-c="${c}">
        <h2 class="cat-title">${cat[lang]}${cat.note ? ` <small style="font-size:.8em;font-weight:600;opacity:.85">(${cat.note[lang]})</small>` : ""}</h2>
        <div class="grid">${cat.items.map((item, i) => cardHTML(cat, item, c, i)).join("")}</div>
@@ -298,9 +316,8 @@ function cardHTML(cat, item, c, i) {
   const badge = item.soldOut ? `<span class="badge badge--out">${t.soldOut}</span>` : item.badge ? `<span class="badge badge--${item.badge}">${t["badge_" + item.badge]}</span>` : "";
   const img = item.img ? `<img src="${item.img.replace("images/","images/opt/")}" alt="" loading="lazy" data-fb="${cat.icon}" data-o="${item.img}" onerror="if(!this.dataset.r){this.dataset.r=1;this.src=this.dataset.o}else{this.parentNode.textContent=this.dataset.fb}">` : cat.icon;
   return `<article class="card${item.soldOut ? " card--out" : ""}" data-s="${norm(item.ar + " " + item.en)}">${badge}
-      <div class="card__img">${img}</div>
+      <div class="card__img">${img}<div class="card__price">${price}</div></div>
       <div class="card__name">${item[lang]}</div>
-      <div class="card__price">${price}</div>
       <div class="card__ctl" id="ctl-${c}-${i}">${ctlHTML(c, i)}</div>
     </article>`;
 }
@@ -310,7 +327,10 @@ function ctlHTML(c, i) {
   return (q ? `<div class="in-cart">✓ ${fmt(q)} ${txt()[CATEGORIES[c].items[i].unit]}</div>` : "") +
     `<button class="add-btn" type="button" data-action="open" data-c="${c}" data-i="${i}">${txt().add}</button>`;
 }
-function refreshCtl(c, i) { const el = $(`ctl-${c}-${i}`); if (el) el.innerHTML = ctlHTML(c, i); }
+function refreshCtl(c, i) {
+  const html = ctlHTML(c, i);
+  [`ctl-${c}-${i}`, `ctl-bs-${c}-${i}`].forEach((id) => { const el = $(id); if (el) el.innerHTML = html; });
+}
 
 /* ---------- نافذة اختيار الصنف ---------- */
 let cur = null;
