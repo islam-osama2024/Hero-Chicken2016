@@ -48,3 +48,8 @@
   .best .grid { overflow: visible; }
   .best .card { flex: 1 1 0; }
 }
+
+/* 8) محاذاة كروت الصف: الاسم بياخد سطرين ثابتين والزرار ينزل تحت خالص */
+.card { display: flex; flex-direction: column; }
+.card__name { min-height: calc(3.72em + 12px); }
+.card__ctl { margin-top: auto; }
