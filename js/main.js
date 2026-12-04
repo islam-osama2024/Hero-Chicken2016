@@ -675,6 +675,7 @@ function setupHeroVideo() {
   const v = document.querySelector(".hero__video");
   if (!v) return;
   v.muted = true;                                          // ضروري عشان التشغيل التلقائي
+  v.addEventListener("loadeddata", () => v.classList.add("is-in"), { once: true }); // أول فريم جاهز: الصورة تطلع بحركة خفيفة
   const src = v.querySelector("source");
   if (!src || !src.dataset.src) { v.remove(); return; }
   const conn = navigator.connection || {};
