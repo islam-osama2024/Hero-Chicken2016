@@ -152,7 +152,7 @@ function bestSellersHTML() {
   const cards = picks.map(({ cat, it, c, i }) =>
     cardHTML(cat, it, c, i).replace(`id="ctl-${c}-${i}"`, `id="ctl-bs-${c}-${i}"`)).join("");
   return `<section class="cat best" id="cat-best" data-c="${picks[0].c}">
-       <h2 class="cat-title">🔥 ${txt().badge_top}</h2>
+       <h2 class="cat-title"><span class="flame" aria-hidden="true">🔥</span> ${txt().badge_top}</h2>
        <div class="grid">${cards}</div>
      </section>`;
 }
