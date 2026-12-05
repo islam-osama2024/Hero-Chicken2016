@@ -9,6 +9,9 @@
   const INSTAPAY_LINK = "https://ipn.eg/C/Q/ahmedjalal0086/instapay?ISIGN=23052603MEUCIDBq3s+L+U1qL0oTQasL/eTfIFW0+Y09jivIS2z2mQdGAiEA1eWY5pVJr3ke3CBBNqfEpEesNXaVLLAKdsOECS3zVfw=";
   const INSTAPAY_HANDLE = "ahmedjalal0086@instapay";
   const VODAFONE_NUMBER = "01021771120";
+  // ===== لينك تيك توك =====
+  // حط اللينك هنا (بين العلامتين) لما يبقى فيه حساب تيك توك للمحل، والأيقونة هتتحول للينك لوحدها.
+  const TIKTOK_URL = "";
   const DIRECTIONS = "https://www.google.com/maps/dir/?api=1&destination=30.4659929,31.1848307";
   const WEEKLY_OFF = 5; // الجمعة (0 = الأحد)
 
@@ -18,7 +21,7 @@
       back: "المنيو ←", zone: "بتوقيت مصر",
       aboutT: "عنّا",
       about: "دجاج هيرو محل فراخ في بنها. عندنا الفراخ الحي الفريش والقطعيات السادة، وفراخ متتبّلة جاهزة بأربع تتبيلات: حاتي تركي، مكسيكي، يوناني أعشاب وسويت اند سور. ومعاها البروست والبيض والصوصات والخبز والأرز، فتخلّص مشوارك في مكان واحد. اختار من المنيو وابعت طلبك على واتساب، وإحنا نوصّله جوه بنها.",
-      contactT: "تواصل معانا", wa: "اطلب على واتساب", call: "اتصل بينا", waAria: "واتساب", callAria: "اتصل",
+      contactT: "تواصل معانا", wa: "اطلب على واتساب", call: "اتصل بينا", waAria: "واتساب", callAria: "اتصل", ttSoon: "تيك توك — قريبًا",
       payT: "الدفع", payIntro: "بنقبل الدفع بـ:", vf: "فودافون كاش", instaBtn: "ادفع للمحل بإنستاباي", payTo: "التحويل إلى:",
       vfSend: "حوّل على الرقم", copy: "انسخ الرقم", copied: "اتنسخ ✓",
       menuSub: "شوف الأصناف والأسعار واطلب أونلاين",
@@ -46,7 +49,7 @@
       back: "← Menu", zone: "Egypt time",
       aboutT: "About us",
       about: "Hero Chicken is a chicken shop in Benha. We have live and fresh chicken and plain cuts, plus ready marinated chicken in four marinades: Turkish, Mexican, Greek herb and sweet and sour. We also carry broasted, eggs, sauces, bread and rice, so one stop covers it. Pick from the menu, send your order on WhatsApp, and we deliver inside Benha.",
-      contactT: "Contact us", wa: "Order on WhatsApp", call: "Call us", waAria: "WhatsApp", callAria: "Call",
+      contactT: "Contact us", wa: "Order on WhatsApp", call: "Call us", waAria: "WhatsApp", callAria: "Call", ttSoon: "TikTok (soon)",
       payT: "Payment", payIntro: "We accept:", vf: "Vodafone Cash", instaBtn: "Pay the shop with InstaPay", payTo: "Sending to:",
       vfSend: "Send to number", copy: "Copy number", copied: "Copied ✓",
       menuSub: "Browse items and prices, order online",
@@ -82,6 +85,7 @@
   };
   const ico = (d) => `<svg class="ab-ico" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="${d}"/></svg>`;
   const igIco = '<svg class="ab-ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1" fill="currentColor" stroke="none"/></svg>';
+  const ttIco = '<svg class="ab-ico" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M16.6 5.82A5.6 5.6 0 0 1 15.4 2h-3.1v12.4a2.6 2.6 0 1 1-1.85-2.49V8.72a5.72 5.72 0 1 0 4.95 5.66V8.4a8.7 8.7 0 0 0 4.6 1.32V6.6a5.63 5.63 0 0 1-3.4-1.78Z"/></svg>';
   const THEME_ICONS = {
     moon: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>',
     sun: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>'
@@ -155,7 +159,10 @@
     const fb = SOCIAL.find((s) => s.key === "facebook" && s.url), ig = SOCIAL.find((s) => s.key === "instagram" && s.url);
     $("social").innerHTML =
       (ig ? `<a class="ab-btn ab-btn--icon ab-btn--ig" href="${ig.url}" target="_blank" rel="noopener noreferrer" aria-label="Instagram">${igIco}</a>` : "") +
-      (fb ? `<a class="ab-btn ab-btn--icon ab-btn--fb" href="${fb.url}" target="_blank" rel="noopener noreferrer" aria-label="Facebook">${ico(P.fb)}</a>` : "");
+      (fb ? `<a class="ab-btn ab-btn--icon ab-btn--fb" href="${fb.url}" target="_blank" rel="noopener noreferrer" aria-label="Facebook">${ico(P.fb)}</a>` : "") +
+      (TIKTOK_URL
+        ? `<a class="ab-btn ab-btn--icon ab-btn--tt" href="${TIKTOK_URL}" target="_blank" rel="noopener noreferrer" aria-label="TikTok">${ttIco}</a>`
+        : `<span class="ab-btn ab-btn--icon ab-btn--tt ab-btn--soon" role="img" aria-label="${x.ttSoon}">${ttIco}</span>`);
     $("tPay").textContent = x.payT; $("payIntro").textContent = x.payIntro; $("vfName").textContent = x.vf;
     $("instaBtn").textContent = x.instaBtn; $("instaBtn").href = INSTAPAY_LINK;
     $("payTo").textContent = x.payTo; $("instaHandle").textContent = INSTAPAY_HANDLE;
