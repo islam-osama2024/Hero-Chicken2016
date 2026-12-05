@@ -37,7 +37,7 @@ jobs:
       - name: تجهيز ملفات الموقع فقط
         run: |
           mkdir _site
-          cp -r index.html sw.js manifest.webmanifest robots.txt sitemap.xml css js images icons videos _site/
+          cp -r index.html about.html sw.js manifest.webmanifest robots.txt sitemap.xml css js images icons videos _site/
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

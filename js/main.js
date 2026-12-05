@@ -56,6 +56,7 @@ function setTheme(t, save) {
   if (themeMeta) themeMeta.content = t === "dark" ? "#0f1712" : "#1a4d2e";
   renderThemeBtn();
 }
+const ABOUT_LABEL = { ar: "عن المحل", en: "About" };   // رابط صفحة about.html
 const toIntl = (p) => "+20" + p.replace(/^0/, "");   // 0127... ← +20127...
 
 /* ---------- 1) رسم الصفحة ---------- */
@@ -104,7 +105,7 @@ function renderFooter() {
 
   // روابط الأقسام في الفوتر: نفس بيانات المنيو
   $("catsTitle").textContent = t.sections;
-  $("footCats").innerHTML = CATEGORIES.map((cat, c) =>
+  $("footCats").innerHTML = `<a class="footer__cat" href="about.html?lang=${lang}">ℹ️ ${ABOUT_LABEL[lang]}</a>` + CATEGORIES.map((cat, c) =>
     `<a class="footer__cat" href="#cat-${c}">${catIcon(cat, "footer__cat-icon")} ${cat[lang]}</a>`).join("");
 
   // السوشيال: الواتساب دايماً + اللي ليه رابط
@@ -158,7 +159,7 @@ function bestSellersHTML() {
 }
 
 function renderMenu() {
-  $("chips").innerHTML = CATEGORIES.map((cat, c) =>
+  $("chips").innerHTML = `<a class="chip chip--about" href="about.html?lang=${lang}"><span class="chip__icon">ℹ️</span>${ABOUT_LABEL[lang]}</a>` + CATEGORIES.map((cat, c) =>
     `<button class="chip" type="button" data-action="chip" data-c="${c}">
        ${catIcon(cat, "chip__icon")}${cat[lang]}
      </button>`).join("");
