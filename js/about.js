@@ -11,7 +11,7 @@
   // ===== لينك تيك توك =====
   // حط اللينك هنا (بين العلامتين) لما يبقى فيه حساب تيك توك للمحل، والأيقونة هتتحول للينك لوحدها.
   const TIKTOK_URL = "";
-  const DIRECTIONS = "https://www.google.com/maps/dir/?api=1&destination=30.4657147,31.1880402";
+  const DIRECTIONS = "https://www.google.com/maps/dir/?api=1&destination=30.4657964,31.1870768";
   const WEEKLY_OFF = 5; // الجمعة (0 = الأحد)
 
   const AB = {

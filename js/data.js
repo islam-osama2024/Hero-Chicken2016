@@ -39,13 +39,13 @@ const CONFIG = {
   ],
 
   // بيانات المحل لجوجل (بتتحول تلقائي لـ Schema.org). geo = إحداثيات المحل.
-  business: { locality: "Benha", region: "Qalyubia", country: "EG", geo: { lat: 30.4657147, lng: 31.1880402 } },
+  business: { locality: "Benha", region: "Qalyubia", country: "EG", geo: { lat: 30.4657964, lng: 31.1870768 } },
 
   // أرقام الاتصال اللي بتظهر في الفوتر (الطلبات نفسها بتروح على phone فوق)
   phones: ["01277666761", "01029666494"],
 
   // العنوان (اختياري): سيبه فاضي لو مش عايزه يظهر. mapUrl رابط الموقع على خرائط جوجل
-  address: { ar: "موقع المحل على الخريطة", en: "Shop location on the map", mapUrl: "https://www.google.com/maps/search/?api=1&query=30.4657147,31.1880402" },
+  address: { ar: "موقع المحل على الخريطة", en: "Shop location on the map", mapUrl: "https://maps.app.goo.gl/q2TC3rGrmSfqjuP36?g_st=aw" },
 
   // القائم على المشروع (url اختياري: رابط صفحتك أو واتسابك)
   developer: { ar: "أبو إلياس | Abu Elias", en: "أبو إلياس | Abu Elias", url: "" }
