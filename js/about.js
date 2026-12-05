@@ -19,7 +19,7 @@
 
   const AB = {
     ar: {
-      title: "عن المحل | دجاج هيرو Hero Chicken - بنها",
+      title: "بيانات دجاج هيرو | Hero Chicken - بنها",
       back: "المنيو ←", zone: "بتوقيت مصر",
       aboutT: "عنّا",
       about: "دجاج هيرو محل فراخ في بنها. عندنا الفراخ الحي الفريش والقطعيات السادة، وفراخ متتبّلة جاهزة بأربع تتبيلات: حاتي تركي، مكسيكي، يوناني أعشاب وسويت اند سور. ومعاها البروست والبيض والصوصات والخبز والأرز، فتخلّص مشوارك في مكان واحد. اختار من المنيو وابعت طلبك على واتساب، وإحنا نوصّله جوه بنها.",
@@ -47,7 +47,7 @@
       themeDark: "الوضع الليلي", themeLight: "الوضع النهاري", locale: "ar-EG", tag: TEXT.ar.tagline
     },
     en: {
-      title: "About the shop | Hero Chicken - Benha",
+      title: "Shop info | Hero Chicken - Benha",
       back: "← Menu", zone: "Egypt time",
       aboutT: "About us",
       about: "Hero Chicken is a chicken shop in Benha. We have live and fresh chicken and plain cuts, plus ready marinated chicken in four marinades: Turkish, Mexican, Greek herb and sweet and sour. We also carry broasted, eggs, sauces, bread and rice, so one stop covers it. Pick from the menu, send your order on WhatsApp, and we deliver inside Benha.",

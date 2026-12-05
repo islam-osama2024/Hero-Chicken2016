@@ -246,6 +246,23 @@ body {
   transition: background .2s, color .2s;
 }
 .footer__cat:hover, .footer__cat:focus-visible { background: var(--gold-light); color: var(--green-dark); }
+
+/* رابط بيانات المحل: تحت الأقسام على سطره لوحده */
+.footer__about {
+  display: flex; align-items: center; gap: 10px;
+  margin-top: 22px; padding: 12px 14px;
+  border-radius: 16px; text-decoration: none;
+  background: rgba(232, 199, 90, .12);
+  border: 1.5px solid rgba(232, 199, 90, .55);
+  color: #fff; font-size: 15px; font-weight: 800;
+  transition: background .2s, color .2s, border-color .2s;
+}
+.footer__about-ico { width: 30px; height: 30px; display: grid; place-items: center; border-radius: 50%; background: rgba(232, 199, 90, .22); font-size: 15px; flex: none; }
+.footer__about-txt { flex: 1; }
+.footer__about-arrow { font-size: 22px; line-height: 1; color: var(--gold-light); }
+.footer__about:hover, .footer__about:focus-visible { background: var(--gold-light); color: var(--green-dark); border-color: var(--gold-light); }
+.footer__about:hover .footer__about-ico, .footer__about:focus-visible .footer__about-ico { background: rgba(0, 0, 0, .1); }
+.footer__about:hover .footer__about-arrow, .footer__about:focus-visible .footer__about-arrow { color: var(--green-dark); }
 @media (min-width: 700px) {
   .footer__cols { grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); }
 }

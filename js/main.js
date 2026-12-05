@@ -56,7 +56,7 @@ function setTheme(t, save) {
   if (themeMeta) themeMeta.content = t === "dark" ? "#0f1712" : "#1a4d2e";
   renderThemeBtn();
 }
-const ABOUT_LABEL = { ar: "عن المحل", en: "About" };   // رابط صفحة about.html
+const ABOUT_LABEL = { ar: "بيانات المحل", en: "Shop info" };   // رابط صفحة hero-info.html (تحت الأقسام في الفوتر)
 const toIntl = (p) => "+20" + p.replace(/^0/, "");   // 0127... ← +20127...
 
 /* ---------- 1) رسم الصفحة ---------- */
@@ -105,8 +105,15 @@ function renderFooter() {
 
   // روابط الأقسام في الفوتر: نفس بيانات المنيو
   $("catsTitle").textContent = t.sections;
-  $("footCats").innerHTML = `<a class="footer__cat" href="about.html?lang=${lang}">ℹ️ ${ABOUT_LABEL[lang]}</a>` + CATEGORIES.map((cat, c) =>
+  $("footCats").innerHTML = CATEGORIES.map((cat, c) =>
     `<a class="footer__cat" href="#cat-${c}">${catIcon(cat, "footer__cat-icon")} ${cat[lang]}</a>`).join("");
+
+  // رابط صفحة بيانات المحل: على سطره لوحده تحت الأقسام
+  const fa = $("footAbout");
+  if (fa) {
+    fa.href = `hero-info.html?lang=${lang}`;
+    fa.innerHTML = `<span class="footer__about-ico" aria-hidden="true">ℹ️</span><span class="footer__about-txt">${ABOUT_LABEL[lang]}</span><span class="footer__about-arrow" aria-hidden="true">${lang === "ar" ? "‹" : "›"}</span>`;
+  }
 
   // السوشيال: الواتساب دايماً + اللي ليه رابط
   const links = [{ key: "whatsapp", label: "WhatsApp", url: `https://wa.me/${CONFIG.phone}` }]
@@ -159,7 +166,7 @@ function bestSellersHTML() {
 }
 
 function renderMenu() {
-  $("chips").innerHTML = `<a class="chip chip--about" href="about.html?lang=${lang}"><span class="chip__icon">ℹ️</span>${ABOUT_LABEL[lang]}</a>` + CATEGORIES.map((cat, c) =>
+  $("chips").innerHTML = CATEGORIES.map((cat, c) =>
     `<button class="chip" type="button" data-action="chip" data-c="${c}">
        ${catIcon(cat, "chip__icon")}${cat[lang]}
      </button>`).join("");
