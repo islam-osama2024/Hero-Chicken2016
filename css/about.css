@@ -74,6 +74,9 @@
 .ab-payto { text-align: center; font-size: 12px; color: var(--ab-muted); }
 .ab-payto bdi { font-weight: 800; color: var(--ab-ink); }
 .ab-paynum { font-size: 17px; font-weight: 900; letter-spacing: .5px; text-align: center; color: var(--ab-ink); font-variant-numeric: tabular-nums; }
+.ab-payname { font-size: 11.5px; line-height: 1.45; text-align: center; color: var(--ab-muted); overflow-wrap: anywhere; }
+.ab-payname__lbl { display: block; font-size: 11px; }
+.ab-payname bdi { font-weight: 700; color: var(--ab-ink); }
 
 /* كارت المنيو */
 .ab-menu { display: flex; align-items: center; gap: 10px; margin-top: 14px; padding: 11px; min-height: 54px; box-sizing: border-box; border-radius: 18px; text-decoration: none; color: #0f3320; background: linear-gradient(160deg, #f1d878, #e8c75a 50%, #c9a227); border: 2px solid #a8842a; box-shadow: 0 4px 12px rgba(201, 162, 39, .35); transition: transform .2s ease, box-shadow .2s ease; }
