@@ -39,7 +39,7 @@ const CONFIG = {
   ],
 
   // بيانات المحل لجوجل (بتتحول تلقائي لـ Schema.org). geo = إحداثيات المحل.
-  business: { locality: "Benha", region: "Qalyubia", country: "EG", geo: { lat: 30.462833, lng: 31.185417 } },
+  business: { locality: "Benha", region: "Qalyubia", country: "EG", geo: { lat: 30.4659929, lng: 31.1848307 } },
 
   // أرقام الاتصال اللي بتظهر في الفوتر (الطلبات نفسها بتروح على phone فوق)
   phones: ["01277666761", "01029666494"],
