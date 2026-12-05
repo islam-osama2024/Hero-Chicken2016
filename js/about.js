@@ -86,6 +86,7 @@
   // شعارات الشبكات الرسمية كملفات محلية جوّه الموقع (مفيش أي رابط خارجي)
   const VF_MARK = '<img class="ab-carr__mark" src="images/carriers/vodafone.svg" alt="" width="24" height="24" loading="lazy" decoding="async">';
   const OR_MARK = '<img class="ab-carr__mark" src="images/carriers/orange.svg" alt="" width="24" height="24" loading="lazy" decoding="async">';
+  const WA_MARK = '<img class="ab-carr__mark" src="images/carriers/whatsapp.svg" alt="" width="24" height="24" loading="lazy" decoding="async">';
   const igIco = '<svg class="ab-ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1" fill="currentColor" stroke="none"/></svg>';
   const ttIco = '<svg class="ab-ico" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M16.6 5.82A5.6 5.6 0 0 1 15.4 2h-3.1v12.4a2.6 2.6 0 1 1-1.85-2.49V8.72a5.72 5.72 0 1 0 4.95 5.66V8.4a8.7 8.7 0 0 0 4.6 1.32V6.6a5.63 5.63 0 0 1-3.4-1.78Z"/></svg>';
   const THEME_ICONS = {
@@ -156,7 +157,7 @@
     $("clockZone").textContent = x.zone;
     $("tAbout").textContent = x.aboutT; $("aboutText").textContent = x.about;
     $("tContact").textContent = x.contactT; $("lWa").textContent = "💬 " + x.wa; $("lCall").textContent = "📞 " + x.call;
-    $("waBtns").innerHTML = CONFIG.phones.map((p) => `<a class="ab-btn ab-btn--wa ab-btn--two" href="${waUrl(p)}" target="_blank" rel="noopener noreferrer" aria-label="${x.waAria} ${p}">${ico(P.wa)}<bdi dir="ltr">${p}</bdi></a>`).join("");
+    $("waBtns").innerHTML = CONFIG.phones.map((p) => `<a class="ab-btn ab-btn--wa ab-btn--two" href="${waUrl(p)}" target="_blank" rel="noopener noreferrer" aria-label="${x.waAria} ${p}"><span class="ab-carr">${WA_MARK}<bdi dir="ltr">${p}</bdi></span></a>`).join("");
     // كل رقم جانب رقمه علامة شبكته (010 فودافون و012 أورنج) وإطار بلون الشبكة
     const carrierCls = (p) => (p.startsWith("010") ? " ab-btn--vf" : p.startsWith("012") ? " ab-btn--or" : "");
     const carrierMark = (p) => (p.startsWith("010") ? VF_MARK : p.startsWith("012") ? OR_MARK : "");
