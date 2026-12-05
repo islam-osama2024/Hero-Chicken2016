@@ -180,7 +180,7 @@
     $("mapBtn").textContent = x.openMap; $("mapBtn").href = CONFIG.address.mapUrl;
     $("footTag").textContent = x.tag;
     $("sponsor").textContent = lang === "ar" ? "برعاية هيرو تشيكن" : "Sponsored by Hero Chicken";
-    $("copy").textContent = `© ${new Date().getFullYear()} Hero Chicken — ${TEXT[lang].rights}`;
+    $("copy").textContent = `© ${new Date().getFullYear()} Hero Chicken · ${TEXT[lang].rights}`;
     const dev = CONFIG.developer;
     $("credit").innerHTML = `${TEXT[lang].credit}: ` + (dev.url ? `<a href="${dev.url}" target="_blank" rel="noopener">${dev[lang]}</a>` : `<strong>${dev[lang]}</strong>`);
     renderStatus(); renderDate(); tick();
