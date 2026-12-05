@@ -78,6 +78,22 @@
 .ab-payname__lbl { display: block; font-size: 11px; }
 .ab-payname bdi { font-weight: 700; color: var(--ab-ink); }
 
+/* كارتي الدفع: كل واحد بشريط وخلفية بلون برنده (فودافون أحمر، إنستاباي بنفسجي) */
+.ab-pay { position: relative; overflow: hidden; padding-inline-start: 16px; border-width: 1.5px; }
+.ab-pay::before { content: ""; position: absolute; inset-block: 0; inset-inline-start: 0; width: 4px; background: var(--pay); }
+.ab-pay--vf { --pay: #e60000; --pay-line: rgba(230, 0, 0, .32); background: #fff4f4; border-color: var(--pay-line); }
+.ab-pay--vf .ab-label { color: #c00000; }
+.ab-pay--vf .ab-paynum { color: #a80000; }
+.ab-pay--insta { --pay: #4f2a76; --pay-line: rgba(79, 42, 118, .32); background: #f7f2fc; border-color: var(--pay-line); }
+.ab-pay--insta .ab-payto { color: #6a3f96; }
+.ab-pay--insta .ab-payto bdi { color: #4f2a76; }
+:root[data-theme="dark"] .ab-pay--vf { background: #2b1416; border-color: rgba(255, 100, 100, .34); }
+:root[data-theme="dark"] .ab-pay--vf .ab-label { color: #ff9a9a; }
+:root[data-theme="dark"] .ab-pay--vf .ab-paynum { color: #ffd0d0; }
+:root[data-theme="dark"] .ab-pay--insta { background: #241834; border-color: rgba(170, 130, 215, .34); }
+:root[data-theme="dark"] .ab-pay--insta .ab-payto { color: #c8aae6; }
+:root[data-theme="dark"] .ab-pay--insta .ab-payto bdi { color: #e2d0f5; }
+
 /* كارت المنيو */
 .ab-menu { display: flex; align-items: center; gap: 10px; margin-top: 14px; padding: 11px; min-height: 54px; box-sizing: border-box; border-radius: 18px; text-decoration: none; color: #0f3320; background: linear-gradient(160deg, #f1d878, #e8c75a 50%, #c9a227); border: 2px solid #a8842a; box-shadow: 0 4px 12px rgba(201, 162, 39, .35); transition: transform .2s ease, box-shadow .2s ease; }
 .ab-menu__icon { font-size: 24px; line-height: 1; flex: none; }
