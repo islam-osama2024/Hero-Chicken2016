@@ -192,31 +192,35 @@ body.ab-page { padding-bottom: 0; }
 
 /* =========================================================
    صورة واجهة المحل في هيدر صفحة البيانات
-   - شريط صورة فوق (لوحة المحل باينة كاملة)، والاسم والنص تحته على الأخضر
+   - الصورة خلفية الهيدر زي الأصل، والنص فوقها في نفس مكانه
+   - القص مضبوط عشان لوحة المحل تفضل باينة فوق النص
    ========================================================= */
-.ab-page .hero {
-  padding-top: 0;              /* الصورة بتبدأ من أول الهيدر */
-  padding-bottom: 18px;
-}
-/* الصورة بنسبتها الطبيعية من غير أي قص، فاللوحة باينة على أي عرض شاشة */
 .ab-page .hero > picture {
-  position: relative !important; z-index: 0 !important;
-  display: block; margin: 0 -16px; overflow: hidden;
-  aspect-ratio: 2.3;
-}
-/* دوبان آخر الصورة في الأخضر */
-.ab-page .hero > picture::after {
-  content: ""; position: absolute; inset: auto 0 0 0; height: 42%;
-  background: linear-gradient(180deg, rgba(20,61,36,0) 0%, rgba(20,61,36,.42) 68%, rgba(20,61,36,.78) 100%);
-  pointer-events: none;
+  position: absolute !important; inset: 0 !important;
+  display: block; z-index: 0 !important;
 }
 .hero__photo {
-  position: static; display: block;
-  width: 100%; height: auto;
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+  object-fit: cover; object-position: 50% 0;
 }
-/* شيل الستائر القديمة: النص بقى على الأخضر تحت الصورة مش فوقها */
-.ab-page .hero::before, .ab-page .hero::after { display: none; }
-@media (min-width: 641px) {
-  .ab-page .hero { padding-bottom: 24px; }
-  .ab-page .hero > picture { aspect-ratio: 4.92; }
+/* ستارة أخف فوق والغمق تحت، عشان اللوحة تبان والنص يفضل مقروء */
+.ab-page .hero::before {
+  background: linear-gradient(180deg, rgba(8,32,20,.10) 0%, rgba(8,32,20,.26) 42%, rgba(8,32,20,.78) 100%);
+}
+.ab-page .hero::after {
+  background: linear-gradient(180deg, rgba(20,61,36,0) 0%, rgba(20,61,36,.30) 45%, rgba(20,61,36,.72) 100%);
+}
+/* الموبايل: الاسم بينزل شوية عشان اللوحة تبان فوقه، والباقي في مكانه */
+@media (max-width: 430px) {
+  .ab-page .brand { margin-top: 34px; }
+  .ab-page .hero { padding-bottom: 12px; }
+  .hero__photo { object-position: 50% 30%; }
+}
+@media (max-width: 340px) {
+  .hero__photo { object-position: 0% 30%; }
+}
+@media (min-width: 431px) and (max-width: 640px) {
+  .ab-page .brand { margin-top: 48px; }
+  .ab-page .hero { padding-bottom: 12px; }
 }
