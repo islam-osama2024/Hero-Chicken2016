@@ -83,6 +83,9 @@
     ph: "M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"
   };
   const ico = (d) => `<svg class="ab-ico" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="${d}"/></svg>`;
+  // علامات الشبكات (SVG جوّه الصفحة — مفيش ملفات خارجية ولا صور مستضافة)
+  const VF_MARK = '<svg class="ab-carr__mark" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#e60000"/><path d="M15.9 8.1c-2.7-1.2-6.3.1-7.7 2.9-1.5 2.9.4 6 3.3 6.5 2.3.4 4.4-1 5.1-3.1" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></svg>';
+  const OR_MARK = '<svg class="ab-carr__mark" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="2.5" fill="#ff7900"/><rect x="6.6" y="6.6" width="10.8" height="10.8" fill="#fff"/></svg>';
   const igIco = '<svg class="ab-ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1" fill="currentColor" stroke="none"/></svg>';
   const ttIco = '<svg class="ab-ico" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M16.6 5.82A5.6 5.6 0 0 1 15.4 2h-3.1v12.4a2.6 2.6 0 1 1-1.85-2.49V8.72a5.72 5.72 0 1 0 4.95 5.66V8.4a8.7 8.7 0 0 0 4.6 1.32V6.6a5.63 5.63 0 0 1-3.4-1.78Z"/></svg>';
   const THEME_ICONS = {
@@ -154,9 +157,10 @@
     $("tAbout").textContent = x.aboutT; $("aboutText").textContent = x.about;
     $("tContact").textContent = x.contactT; $("lWa").textContent = "💬 " + x.wa; $("lCall").textContent = "📞 " + x.call;
     $("waBtns").innerHTML = CONFIG.phones.map((p) => `<a class="ab-btn ab-btn--wa ab-btn--two" href="${waUrl(p)}" target="_blank" rel="noopener noreferrer" aria-label="${x.waAria} ${p}">${ico(P.wa)}<bdi dir="ltr">${p}</bdi></a>`).join("");
-    // لون كل رقم على شبكته: 010 فودافون (أحمر) و012 أورنج (برتقالي)
+    // كل رقم جانب رقمه علامة شبكته (010 فودافون و012 أورنج) وإطار بلون الشبكة
     const carrierCls = (p) => (p.startsWith("010") ? " ab-btn--vf" : p.startsWith("012") ? " ab-btn--or" : "");
-    $("callBtns").innerHTML = CONFIG.phones.map((p) => `<a class="ab-btn ab-btn--call ab-btn--two${carrierCls(p)}" href="tel:${p}" aria-label="${x.callAria} ${p}">${ico(P.ph)}<bdi dir="ltr">${p}</bdi></a>`).join("");
+    const carrierMark = (p) => (p.startsWith("010") ? VF_MARK : p.startsWith("012") ? OR_MARK : "");
+    $("callBtns").innerHTML = CONFIG.phones.map((p) => `<a class="ab-btn ab-btn--call ab-btn--two${carrierCls(p)}" href="tel:${p}" aria-label="${x.callAria} ${p}"><span class="ab-carr">${carrierMark(p)}<bdi dir="ltr">${p}</bdi></span></a>`).join("");
     const fb = SOCIAL.find((s) => s.key === "facebook" && s.url), ig = SOCIAL.find((s) => s.key === "instagram" && s.url);
     $("social").innerHTML =
       (ig ? `<a class="ab-btn ab-btn--icon ab-btn--ig" href="${ig.url}" target="_blank" rel="noopener noreferrer" aria-label="Instagram">${igIco}</a>` : "") +
