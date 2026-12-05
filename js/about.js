@@ -35,7 +35,6 @@
         { c: "المدخل، وشخصية هيرو في استقبالك", a: "مدخل المحل وشخصية هيرو الكرتونية واقفة قدام الباب ورافعة إبهامها" },
         { c: "من جوه: الرفوف والتلاجات", a: "داخل المحل، رفوف الصوصات على الشمال وتلاجات العرض في الآخر وشخصية هيرو على السجادة الخضرا" }
       ],
-      qrT: "شارك المنيو", qrNote: "اعرض الكود ده لأي حد يمسحه بالكاميرا ويفتح المنيو على موبايله.", qrAlt: "كود QR بيفتح منيو دجاج هيرو",
       share: "شارك الصفحة", shareCopied: "اتنسخ رابط الصفحة", shareFail: "ماقدرناش نشارك، انسخ الرابط من شريط العنوان",
       locT: "الموقع", dir: "الاتجاهات", openMap: "افتح الخريطة", mapAlt: "موقع محل دجاج هيرو على الخريطة",
       open: "مفتوح الآن", until: "حتى", closed: "مغلق الآن", opens: "نفتح", tomorrow: "بكرة", closedFri: "مغلق الجمعة",
@@ -64,7 +63,6 @@
         { c: "The entrance, with Hero greeting you", a: "The shop entrance with the Hero mascot standing at the door giving a thumbs up" },
         { c: "Inside: shelves and display fridges", a: "Inside the shop, sauce shelves on the left, display counters at the back and the Hero mascot on the green carpet" }
       ],
-      qrT: "Share the menu", qrNote: "Show this code and anyone can scan it with their camera to open the menu.", qrAlt: "QR code that opens the Hero Chicken menu",
       share: "Share this page", shareCopied: "Page link copied", shareFail: "Could not share. Copy the link from the address bar.",
       locT: "Location", dir: "Directions", openMap: "Open map", mapAlt: "Hero Chicken location on the map",
       open: "Open now", until: "until", closed: "Closed now", opens: "opens", tomorrow: "tomorrow", closedFri: "Closed Fridays",
@@ -171,7 +169,6 @@
     $("why").innerHTML = x.why.map((w) => `<div class="ab-why__item"><span class="ab-why__icon" aria-hidden="true">${w.i}</span><div><strong>${w.h}</strong><p>${w.p}</p></div></div>`).join("");
     $("tGal").textContent = x.galT;
     x.gal.forEach((g, i) => { $("gCap" + i).textContent = g.c; $("gImg" + i).alt = g.a; });
-    $("tQr").textContent = x.qrT; $("qrNote").textContent = x.qrNote; $("qrImg").alt = x.qrAlt;
     $("shareBtn").textContent = "🔗 " + x.share;
     $("tLoc").textContent = x.locT; $("mapImg").alt = x.mapAlt;
     $("mapLink").href = CONFIG.address.mapUrl; $("mapLink").setAttribute("aria-label", x.mapAlt);
