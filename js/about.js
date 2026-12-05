@@ -8,9 +8,6 @@
   const TZ = CONFIG.hours.tz;
   const INSTAPAY_LINK = "https://ipn.eg/C/Q/ahmedjalal0086/instapay?ISIGN=23052603MEUCIDBq3s+L+U1qL0oTQasL/eTfIFW0+Y09jivIS2z2mQdGAiEA1eWY5pVJr3ke3CBBNqfEpEesNXaVLLAKdsOECS3zVfw=";
   const INSTAPAY_HANDLE = "ahmedjalal0086@instapay";
-  const VODAFONE_NUMBER = "01021771120";
-  // اسم صاحب المحفظة زي ما هو مكتوب بالظبط (بيمنع التحويل الغلط)
-  const WALLET_NAME = "Islam osama A***** R*****";
   // ===== لينك تيك توك =====
   // حط اللينك هنا (بين العلامتين) لما يبقى فيه حساب تيك توك للمحل، والأيقونة هتتحول للينك لوحدها.
   const TIKTOK_URL = "";
@@ -22,11 +19,11 @@
       title: "بيانات دجاج هيرو | Hero Chicken - بنها",
       back: "المنيو ←", zone: "بتوقيت مصر",
       aboutT: "عنّا",
-      about: "دجاج هيرو محل فراخ في بنها. عندنا الفراخ الحي الفريش والقطعيات السادة، وفراخ متتبّلة جاهزة بأربع تتبيلات: حاتي تركي، مكسيكي، يوناني أعشاب وسويت اند سور. ومعاها البروست والبيض والصوصات والخبز والأرز، فتخلّص مشوارك في مكان واحد. اختار من المنيو وابعت طلبك على واتساب، وإحنا نوصّله جوه بنها.",
-      contactT: "تواصل معانا", wa: "اطلب على واتساب", call: "اتصل بينا", waAria: "واتساب", callAria: "اتصل", ttSoon: "تيك توك (قريبًا)", vfWalletLbl: "الاسم على المحفظة:",
-      payT: "الدفع", payIntro: "بنقبل الدفع بـ:", vf: "فودافون كاش", instaBtn: "ادفع للمحل بإنستاباي", payTo: "التحويل إلى:",
-      vfSend: "حوّل على الرقم", copy: "انسخ الرقم", copied: "اتنسخ ✓",
-      menuSub: "شوف الأصناف والأسعار واطلب أونلاين",
+      about: "بوتيك دواجن متبله فريش جاهزة على الطبخ. يعمل طبقاً لمعايير الجودة العالمية والحاصل على شهادة ISO 22000:2018 في سلامة الغذاء. الذبح يومي وبأيدينا ونستخدم توابل طبيعية فقط؛ لا نتعامل أبدا مع المجازر ولا نستخدم نكهات او طعوم أبدا.",
+      contactT: "تواصل معانا", wa: "اطلب على واتساب", call: "اتصل بينا", waAria: "واتساب", callAria: "اتصل", ttSoon: "تيك توك (قريبًا)",
+      payT: "الدفع", payIntro: "بنقبل الدفع بـ:", instaBtn: "ادفع للمحل بإنستاباي", payTo: "التحويل إلى:",
+      copy: "انسخ الرقم", copied: "اتنسخ ✓",
+      menuSub: "شوف الأصناف والأسعار واطلب أونلاين", menuCta: "تسوق من هنا",
       hoursT: "مواعيد العمل", satThu: "السبت إلى الخميس", fri: "الجمعة", friHours: "إجازة أسبوعية",
       whyT: "ليه هيرو",
       why: [
@@ -50,11 +47,11 @@
       title: "Shop info | Hero Chicken - Benha",
       back: "← Menu", zone: "Egypt time",
       aboutT: "About us",
-      about: "Hero Chicken is a chicken shop in Benha. We have live and fresh chicken and plain cuts, plus ready marinated chicken in four marinades: Turkish, Mexican, Greek herb and sweet and sour. We also carry broasted, eggs, sauces, bread and rice, so one stop covers it. Pick from the menu, send your order on WhatsApp, and we deliver inside Benha.",
-      contactT: "Contact us", wa: "Order on WhatsApp", call: "Call us", waAria: "WhatsApp", callAria: "Call", ttSoon: "TikTok (soon)", vfWalletLbl: "Wallet name:",
-      payT: "Payment", payIntro: "We accept:", vf: "Vodafone Cash", instaBtn: "Pay the shop with InstaPay", payTo: "Sending to:",
-      vfSend: "Send to number", copy: "Copy number", copied: "Copied ✓",
-      menuSub: "Browse items and prices, order online",
+      about: "A poultry boutique with fresh marinated cuts, ready to cook. It works to international quality standards and holds the ISO 22000:2018 certification in food safety. The slaughter is daily and by our own hands, using only natural spices; we never deal with slaughterhouses and never use flavourings or baits of any kind.",
+      contactT: "Contact us", wa: "Order on WhatsApp", call: "Call us", waAria: "WhatsApp", callAria: "Call", ttSoon: "TikTok (soon)",
+      payT: "Payment", payIntro: "We accept:", instaBtn: "Pay the shop with InstaPay", payTo: "Sending to:",
+      copy: "Copy number", copied: "Copied ✓",
+      menuSub: "Browse items and prices, order online", menuCta: "Shop here",
       hoursT: "Opening hours", satThu: "Saturday to Thursday", fri: "Friday", friHours: "Weekly day off",
       whyT: "Why Hero",
       why: [
@@ -165,13 +162,10 @@
       (TIKTOK_URL
         ? `<a class="ab-btn ab-btn--icon ab-btn--tt" href="${TIKTOK_URL}" target="_blank" rel="noopener noreferrer" aria-label="TikTok">${ttIco}</a>`
         : `<span class="ab-btn ab-btn--icon ab-btn--tt ab-btn--soon" role="img" aria-label="${x.ttSoon}">${ttIco}</span>`);
-    $("tPay").textContent = x.payT; $("payIntro").textContent = x.payIntro; $("vfName").textContent = x.vf;
+    $("tPay").textContent = x.payT; $("payIntro").textContent = x.payIntro;
     $("instaBtn").textContent = x.instaBtn; $("instaBtn").href = INSTAPAY_LINK;
     $("payTo").textContent = x.payTo; $("instaHandle").textContent = INSTAPAY_HANDLE;
-    $("vfLabel").textContent = `${x.vf} · ${x.vfSend}`; $("vfNum").textContent = VODAFONE_NUMBER;
-    $("vfWalletName").innerHTML = WALLET_NAME ? `<span class="ab-payname__lbl">${x.vfWalletLbl}</span> <bdi dir="ltr">${WALLET_NAME}</bdi>` : "";
-    $("vfCopy").textContent = x.copy;
-    $("menuSub").textContent = x.menuSub; $("menuArrow").textContent = lang === "ar" ? "←" : "→";
+    $("menuSub").textContent = x.menuSub; $("menuCta").textContent = x.menuCta; $("menuArrow").textContent = lang === "ar" ? "←" : "→";
     $("tHours").textContent = x.hoursT;
     $("dSatThu").textContent = x.satThu; $("hSatThu").textContent = `${fmtTime(CONFIG.hours.open)} – ${fmtTime(CONFIG.hours.close)}`;
     $("dFri").textContent = x.fri; $("hFri").textContent = x.friHours;
@@ -213,12 +207,6 @@
       try { document.execCommand("copy") ? res() : rej(); } catch (e) { rej(e); } a.remove();
     });
   }
-  let copyTimer;
-  $("vfCopy").addEventListener("click", () => {
-    const b = $("vfCopy");
-    copyText(VODAFONE_NUMBER).then(() => { b.textContent = t().copied; b.classList.add("is-done"); }).catch(() => { b.textContent = VODAFONE_NUMBER; });
-    clearTimeout(copyTimer); copyTimer = setTimeout(() => { b.textContent = t().copy; b.classList.remove("is-done"); }, 2000);
-  });
   $("shareBtn").addEventListener("click", () => {
     const url = location.origin + location.pathname, msg = $("shareMsg");
     const done = (txt) => { msg.textContent = txt; msg.hidden = false; };
