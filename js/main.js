@@ -421,7 +421,14 @@ function nowMin() {
   const g = (x) => Number(p.find((q) => q.type === x).value);
   return g("hour") * 60 + g("minute");
 }
-const isOpenNow = () => { const n = nowMin(); return n >= toMin(CONFIG.hours.open) && n < toMin(CONFIG.hours.close); };
+function nowDay() {
+  const d = new Intl.DateTimeFormat("en-US", { timeZone: CONFIG.hours.tz, weekday: "short" }).format(new Date());
+  return ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].indexOf(d);
+}
+const WEEKLY_OFF = 5; // الجمعة إجازة أسبوعية
+const OFF_LABEL = { ar: "مغلق الجمعة", en: "Closed Fridays" };
+const TOMORROW_LABEL = { ar: "بكرة", en: "tomorrow" };
+const isOpenNow = () => { const n = nowMin(); return nowDay() !== WEEKLY_OFF && n >= toMin(CONFIG.hours.open) && n < toMin(CONFIG.hours.close); };
 function renderDate() {
   const locale = lang === "ar" ? "ar-EG" : "en-GB";
   const now = new Date(), zone = CONFIG.hours.tz, el = $("todayDate");
@@ -438,7 +445,10 @@ function fmtTime(hhmm) {
 function renderStatus() {
   const t = txt(), o = isOpenNow(), H = CONFIG.hours, el = $("status");
   el.className = "status " + (o ? "is-open" : "is-closed");
-  el.innerHTML = `<i></i>` + (o ? `${t.openNow} • ${t.until} ${fmtTime(H.close)}` : `${t.closedNow} • ${t.opensAt} ${fmtTime(H.open)}`);
+  const offText = nowDay() === WEEKLY_OFF
+    ? `${OFF_LABEL[lang]} • ${t.opensAt} ${TOMORROW_LABEL[lang]} ${fmtTime(H.open)}`
+    : `${t.closedNow} • ${t.opensAt} ${fmtTime(H.open)}`;
+  el.innerHTML = `<i></i>` + (o ? `${t.openNow} • ${t.until} ${fmtTime(H.close)}` : offText);
 }
 
 /* ---------- التوصيل والحد الأدنى والموقع ---------- */
