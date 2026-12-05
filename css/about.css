@@ -107,7 +107,8 @@
 .ab-mapimg img { display: block; width: 100%; height: auto; }
 .ab-addr { margin: 10px 0 0; font-weight: 700; }
 
-/* الفوتر */
+/* الفوتر: الصفحة مفيهاش شريط سلة، فمش محتاجة المسافة اللي تحت الفوتر في المنيو */
+body.ab-page { padding-bottom: 0; }
 .ab-footer { margin-top: 36px; padding-bottom: calc(28px + env(safe-area-inset-bottom, 0px)); text-align: center; }
 .ab-footer .footer__brand { justify-content: center; text-align: start; }
 .footer__sponsor { margin: 16px 0 0; font-size: 14px; font-weight: 800; color: var(--gold-light); }
