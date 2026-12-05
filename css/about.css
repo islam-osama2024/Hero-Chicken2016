@@ -69,10 +69,10 @@
 .ab-paylogo { display: inline-flex; align-items: center; gap: 6px; padding: 5px 9px; min-height: 36px; border: 1px solid var(--ab-line); border-radius: 12px; background: #fff; color: #13241b; box-sizing: border-box; font-size: 14px; }
 .ab-paylogo img { height: 20px; width: auto; display: block; }
 .ab-pay { display: flex; flex-direction: column; gap: 6px; background: var(--ab-surface-2); }
-.ab-paygrid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; align-items: start; }
+.ab-paygrid { display: grid; grid-template-columns: 1fr; gap: 8px; align-items: start; }
 .ab-paygrid .ab-card { margin-top: 0; }
-.ab-payto { text-align: center; font-size: 12px; color: var(--ab-muted); }
-.ab-payto bdi { font-weight: 800; color: var(--ab-ink); }
+.ab-payto { text-align: center; font-size: 12px; color: var(--ab-muted); overflow-wrap: anywhere; }
+.ab-payto bdi { display: block; margin-top: 1px; font-size: 12.5px; font-weight: 800; color: var(--ab-ink); word-break: break-all; }
 .ab-paynum { font-size: 17px; font-weight: 900; letter-spacing: .5px; text-align: center; color: var(--ab-ink); font-variant-numeric: tabular-nums; }
 .ab-payname { font-size: 11.5px; line-height: 1.45; text-align: center; color: var(--ab-muted); overflow-wrap: anywhere; }
 .ab-payname__lbl { display: block; font-size: 11px; }
