@@ -204,3 +204,28 @@ h1, h2, h3, .cat-title, .panel__title, .brand, .chip, .card__price, .add-btn, .a
 
 /* رابط "عن المحل" في شريط الأقسام والفوتر */
 a.chip--about { display: inline-flex; flex-direction: column; align-items: center; justify-content: center; text-decoration: none; white-space: nowrap; }
+
+
+/* =========================================================
+   14) صورة واجهة المحل في الهيدر
+   - الصورة بتغطي الهيدر، وفوقها ستارة غامقة عشان الكلام واللوجو يفضلوا واضحين
+   - على الموبايل بنستخدم قصّة أقرب (باب المحل واليفطة) عشان التفاصيل تبان
+   ========================================================= */
+.hero > picture {
+  position: absolute !important; inset: 0 !important;
+  display: block; z-index: 0 !important;
+}
+.hero__photo {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+  object-fit: cover; object-position: 50% 55%;
+  filter: contrast(1.06) saturate(1.05);
+}
+.hero::before {
+  background:
+    radial-gradient(115% 80% at 50% 34%, rgba(6,20,12,.40), rgba(6,20,12,.06) 74%),
+    linear-gradient(180deg, rgba(6,20,12,.58) 0%, rgba(6,20,12,.24) 46%, rgba(6,20,12,.70) 100%);
+}
+/* ظل خفيف على النص عشان يفضل مقروء فوق الصورة */
+.brand__name, .brand__tag, .hero__delivery, .hero__date { text-shadow: 0 2px 8px rgba(0,0,0,.65), 0 1px 2px rgba(0,0,0,.5); }
+.hero::after { background: none; }
