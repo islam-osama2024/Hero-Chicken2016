@@ -96,8 +96,9 @@
 
 /* كارت فودافون: أصغر شوية عشان يبقى في نفس حجم كارت إنستاباي */
 .ab-pay--vf {
-  display: grid; grid-template-columns: 1fr auto;
-  grid-template-areas: "label label" "num copy" "name name";
+  display: grid; grid-template-columns: auto auto 1fr;
+  grid-template-areas: "label label label" "num copy ." "name name name";
+  justify-content: start;
   align-items: center; column-gap: 8px; row-gap: 6px;
   padding-block: 10px; padding-inline: 16px 10px;
 }
@@ -191,14 +192,32 @@ body.ab-page { padding-bottom: 0; }
 
 /* =========================================================
    صورة واجهة المحل في هيدر صفحة البيانات
-   - بتغطي الهيدر، والستارة اللي فوقها بتخلي الاسم والنص مقروءين
+   - شريط صورة فوق (لوحة المحل باينة كاملة)، والاسم والنص تحته على الأخضر
    ========================================================= */
-.hero > picture {
-  position: absolute !important; inset: 0 !important;
-  display: block; z-index: 0 !important;
+.ab-page .hero {
+  padding-top: 0;              /* الصورة بتبدأ من أول الهيدر */
+  padding-bottom: 18px;
+}
+.ab-page .hero > picture {
+  position: relative !important; z-index: 0 !important;
+  display: block; margin: 0 -16px;
+  aspect-ratio: 2.05; max-height: 220px; overflow: hidden;
+}
+/* دوبان آخر الصورة في الأخضر */
+.ab-page .hero > picture::after {
+  content: ""; position: absolute; inset: auto 0 0 0; height: 46%;
+  background: linear-gradient(180deg, rgba(20,61,36,0) 0%, rgba(20,61,36,.42) 68%, rgba(20,61,36,.78) 100%);
+  pointer-events: none;
 }
 .hero__photo {
   position: absolute; inset: 0;
   width: 100%; height: 100%;
-  object-fit: cover; object-position: 50% 55%;
+  object-fit: cover; object-position: 50% 15%;
+}
+/* شيل الستائر القديمة: النص بقى على الأخضر تحت الصورة مش فوقها */
+.ab-page .hero::before, .ab-page .hero::after { display: none; }
+@media (min-width: 641px) {
+  .ab-page .hero { padding-bottom: 24px; }
+  .ab-page .hero > picture { aspect-ratio: 4.92; max-height: 300px; }
+  .hero__photo { object-position: 50% 25%; }
 }
