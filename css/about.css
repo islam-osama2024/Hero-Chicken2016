@@ -110,6 +110,8 @@
 /* الفوتر */
 .ab-footer { margin-top: 36px; padding-bottom: calc(28px + env(safe-area-inset-bottom, 0px)); text-align: center; }
 .ab-footer .footer__brand { justify-content: center; text-align: start; }
+.footer__sponsor { margin: 16px 0 0; font-size: 14px; font-weight: 800; color: var(--gold-light); }
+.footer__sponsor:empty { display: none; }
 .ab-footer .footer__copy { margin-top: 20px; }
 
 /* ---------- الحركة ---------- */
