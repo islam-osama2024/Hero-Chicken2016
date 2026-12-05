@@ -9,6 +9,8 @@
   const INSTAPAY_LINK = "https://ipn.eg/C/Q/ahmedjalal0086/instapay?ISIGN=23052603MEUCIDBq3s+L+U1qL0oTQasL/eTfIFW0+Y09jivIS2z2mQdGAiEA1eWY5pVJr3ke3CBBNqfEpEesNXaVLLAKdsOECS3zVfw=";
   const INSTAPAY_HANDLE = "ahmedjalal0086@instapay";
   const VODAFONE_NUMBER = "01021771120";
+  // اسم صاحب المحفظة زي ما هو مكتوب بالظبط (بيمنع التحويل الغلط)
+  const WALLET_NAME = "Islam osama A***** R*****";
   // ===== لينك تيك توك =====
   // حط اللينك هنا (بين العلامتين) لما يبقى فيه حساب تيك توك للمحل، والأيقونة هتتحول للينك لوحدها.
   const TIKTOK_URL = "";
@@ -21,7 +23,7 @@
       back: "المنيو ←", zone: "بتوقيت مصر",
       aboutT: "عنّا",
       about: "دجاج هيرو محل فراخ في بنها. عندنا الفراخ الحي الفريش والقطعيات السادة، وفراخ متتبّلة جاهزة بأربع تتبيلات: حاتي تركي، مكسيكي، يوناني أعشاب وسويت اند سور. ومعاها البروست والبيض والصوصات والخبز والأرز، فتخلّص مشوارك في مكان واحد. اختار من المنيو وابعت طلبك على واتساب، وإحنا نوصّله جوه بنها.",
-      contactT: "تواصل معانا", wa: "اطلب على واتساب", call: "اتصل بينا", waAria: "واتساب", callAria: "اتصل", ttSoon: "تيك توك — قريبًا",
+      contactT: "تواصل معانا", wa: "اطلب على واتساب", call: "اتصل بينا", waAria: "واتساب", callAria: "اتصل", ttSoon: "تيك توك (قريبًا)", vfWalletLbl: "الاسم على المحفظة:",
       payT: "الدفع", payIntro: "بنقبل الدفع بـ:", vf: "فودافون كاش", instaBtn: "ادفع للمحل بإنستاباي", payTo: "التحويل إلى:",
       vfSend: "حوّل على الرقم", copy: "انسخ الرقم", copied: "اتنسخ ✓",
       menuSub: "شوف الأصناف والأسعار واطلب أونلاين",
@@ -49,7 +51,7 @@
       back: "← Menu", zone: "Egypt time",
       aboutT: "About us",
       about: "Hero Chicken is a chicken shop in Benha. We have live and fresh chicken and plain cuts, plus ready marinated chicken in four marinades: Turkish, Mexican, Greek herb and sweet and sour. We also carry broasted, eggs, sauces, bread and rice, so one stop covers it. Pick from the menu, send your order on WhatsApp, and we deliver inside Benha.",
-      contactT: "Contact us", wa: "Order on WhatsApp", call: "Call us", waAria: "WhatsApp", callAria: "Call", ttSoon: "TikTok (soon)",
+      contactT: "Contact us", wa: "Order on WhatsApp", call: "Call us", waAria: "WhatsApp", callAria: "Call", ttSoon: "TikTok (soon)", vfWalletLbl: "Wallet name:",
       payT: "Payment", payIntro: "We accept:", vf: "Vodafone Cash", instaBtn: "Pay the shop with InstaPay", payTo: "Sending to:",
       vfSend: "Send to number", copy: "Copy number", copied: "Copied ✓",
       menuSub: "Browse items and prices, order online",
@@ -167,6 +169,7 @@
     $("instaBtn").textContent = x.instaBtn; $("instaBtn").href = INSTAPAY_LINK;
     $("payTo").textContent = x.payTo; $("instaHandle").textContent = INSTAPAY_HANDLE;
     $("vfLabel").textContent = `${x.vf} · ${x.vfSend}`; $("vfNum").textContent = VODAFONE_NUMBER;
+    $("vfWalletName").innerHTML = WALLET_NAME ? `<span class="ab-payname__lbl">${x.vfWalletLbl}</span> <bdi dir="ltr">${WALLET_NAME}</bdi>` : "";
     $("vfCopy").textContent = x.copy;
     $("menuSub").textContent = x.menuSub; $("menuArrow").textContent = lang === "ar" ? "←" : "→";
     $("tHours").textContent = x.hoursT;
