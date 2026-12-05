@@ -113,7 +113,7 @@ const CATEGORIES = [
     items: [
       { ar: "صدور بالعظم سادة", en: "Bone-in breasts", price: 150, unit: "kg", img: "images/breasts.jpg" },
       { ar: "صدور فص من غير عظم", en: "Boneless breast fillet", price: 200, unit: "kg", img: "images/boneless-breast.jpg" },
-      { ar: "بانية سادة", en: "Plain breast cutlets", price: 210, unit: "kg", img: "images/plain-breast-cutlets.jpg" },
+      { ar: "بانية سادة", en: "Plain breast cutlets", price: 200, unit: "kg", img: "images/plain-breast-cutlets.jpg" },
       { ar: "استريبس سادة", en: "Plain strips", price: 210, unit: "kg", img: "images/plain-strips.jpg" },
       { ar: "شاورما سادة صدور", en: "Plain breast shawarma", price: 210, unit: "kg", img: "images/plain-shawarma.jpg" },
       { ar: "شاورما سادة أوراك", en: "Plain thigh shawarma", price: 180, unit: "kg", img: "images/plain-shawarma.jpg" },

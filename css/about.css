@@ -187,3 +187,18 @@ body.ab-page { padding-bottom: 0; }
 .ab-fig--wide figcaption { font-size: 12px; }
 .ab-paylogo { padding: 8px 10px; }
 .ab-paylogo img[alt="InstaPay"] { height: 20px; }
+
+
+/* =========================================================
+   صورة واجهة المحل في هيدر صفحة البيانات
+   - بتغطي الهيدر، والستارة اللي فوقها بتخلي الاسم والنص مقروءين
+   ========================================================= */
+.hero > picture {
+  position: absolute !important; inset: 0 !important;
+  display: block; z-index: 0 !important;
+}
+.hero__photo {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+  object-fit: cover; object-position: 50% 55%;
+}
