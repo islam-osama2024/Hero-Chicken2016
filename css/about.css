@@ -51,7 +51,7 @@
 .ab-btn--call.ab-btn--vf { border-color: #e60000; }
 .ab-btn--call.ab-btn--or { border-color: #ff7900; }
 .ab-carr { display: inline-flex; align-items: center; gap: 7px; }
-.ab-carr__mark { width: 20px; height: 20px; flex: none; display: block; }
+.ab-carr__mark { width: 24px; height: 24px; flex: none; display: block; object-fit: contain; }
 .ab-btn--instapay { background: #4f2a76; color: #fff; border-color: #4f2a76; box-shadow: 0 3px 8px rgba(79, 42, 118, .3); }
 .ab-btn--copy { width: 100%; background: transparent; color: var(--ab-ink); border-color: var(--ab-line); min-height: 46px; font-size: 14px; }
 .ab-btn--copy.is-done { color: var(--ab-primary); border-color: var(--ab-primary); }
