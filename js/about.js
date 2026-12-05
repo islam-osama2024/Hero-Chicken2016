@@ -154,7 +154,9 @@
     $("tAbout").textContent = x.aboutT; $("aboutText").textContent = x.about;
     $("tContact").textContent = x.contactT; $("lWa").textContent = "💬 " + x.wa; $("lCall").textContent = "📞 " + x.call;
     $("waBtns").innerHTML = CONFIG.phones.map((p) => `<a class="ab-btn ab-btn--wa ab-btn--two" href="${waUrl(p)}" target="_blank" rel="noopener noreferrer" aria-label="${x.waAria} ${p}">${ico(P.wa)}<bdi dir="ltr">${p}</bdi></a>`).join("");
-    $("callBtns").innerHTML = CONFIG.phones.map((p) => `<a class="ab-btn ab-btn--call ab-btn--two" href="tel:${p}" aria-label="${x.callAria} ${p}">${ico(P.ph)}<bdi dir="ltr">${p}</bdi></a>`).join("");
+    // لون كل رقم على شبكته: 010 فودافون (أحمر) و012 أورنج (برتقالي)
+    const carrierCls = (p) => (p.startsWith("010") ? " ab-btn--vf" : p.startsWith("012") ? " ab-btn--or" : "");
+    $("callBtns").innerHTML = CONFIG.phones.map((p) => `<a class="ab-btn ab-btn--call ab-btn--two${carrierCls(p)}" href="tel:${p}" aria-label="${x.callAria} ${p}">${ico(P.ph)}<bdi dir="ltr">${p}</bdi></a>`).join("");
     const fb = SOCIAL.find((s) => s.key === "facebook" && s.url), ig = SOCIAL.find((s) => s.key === "instagram" && s.url);
     $("social").innerHTML =
       (ig ? `<a class="ab-btn ab-btn--icon ab-btn--ig" href="${ig.url}" target="_blank" rel="noopener noreferrer" aria-label="Instagram">${igIco}</a>` : "") +

@@ -46,6 +46,8 @@
 .ab-btn--big { width: 100%; min-height: 48px; }
 .ab-btn--wa { background: var(--ab-primary-dark); color: #fff; border-color: var(--ab-primary-dark); box-shadow: 0 3px 8px rgba(14, 74, 46, .28); }
 .ab-btn--call { background: linear-gradient(160deg, var(--gold-light), var(--ab-accent)); color: #0f3320; border-color: var(--ab-accent); }
+.ab-btn--call.ab-btn--vf { background: linear-gradient(160deg, #ff3b30, #e60000); color: #fff; border-color: #c40000; box-shadow: 0 3px 8px rgba(230, 0, 0, .28); }
+.ab-btn--call.ab-btn--or { background: linear-gradient(160deg, #ffa640, #ff7900); color: #1b1200; border-color: #e06a00; box-shadow: 0 3px 8px rgba(255, 121, 0, .28); }
 .ab-btn--instapay { background: #4f2a76; color: #fff; border-color: #4f2a76; box-shadow: 0 3px 8px rgba(79, 42, 118, .3); }
 .ab-btn--copy { width: 100%; background: transparent; color: var(--ab-ink); border-color: var(--ab-line); min-height: 46px; font-size: 14px; }
 .ab-btn--copy.is-done { color: var(--ab-primary); border-color: var(--ab-primary); }
