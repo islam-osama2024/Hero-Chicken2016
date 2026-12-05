@@ -94,6 +94,18 @@
 :root[data-theme="dark"] .ab-pay--insta .ab-payto { color: #c8aae6; }
 :root[data-theme="dark"] .ab-pay--insta .ab-payto bdi { color: #e2d0f5; }
 
+/* كارت فودافون: أصغر شوية عشان يبقى في نفس حجم كارت إنستاباي */
+.ab-pay--vf {
+  display: grid; grid-template-columns: 1fr auto;
+  grid-template-areas: "label label" "num copy" "name name";
+  align-items: center; column-gap: 8px; row-gap: 6px;
+  padding-block: 10px; padding-inline: 16px 10px;
+}
+.ab-pay--vf .ab-label { grid-area: label; margin-bottom: 0; font-size: 12.5px; }
+.ab-pay--vf .ab-paynum { grid-area: num; text-align: start; font-size: 16px; letter-spacing: .4px; }
+.ab-pay--vf .ab-payname { grid-area: name; text-align: start; font-size: 10.5px; line-height: 1.35; }
+.ab-pay--vf .ab-btn--copy { grid-area: copy; width: auto; min-height: 34px; padding: 4px 12px; font-size: 12px; }
+
 /* كارت المنيو */
 .ab-menu { display: flex; align-items: center; gap: 10px; margin-top: 14px; padding: 11px; min-height: 54px; box-sizing: border-box; border-radius: 18px; text-decoration: none; color: #0f3320; background: linear-gradient(160deg, #f1d878, #e8c75a 50%, #c9a227); border: 2px solid #a8842a; box-shadow: 0 4px 12px rgba(201, 162, 39, .35); transition: transform .2s ease, box-shadow .2s ease; }
 .ab-menu__icon { font-size: 24px; line-height: 1; flex: none; }
