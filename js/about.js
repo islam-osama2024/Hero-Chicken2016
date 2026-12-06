@@ -10,7 +10,7 @@
   const INSTAPAY_HANDLE = "ahmedjalal0086@instapay";
   // ===== لينك تيك توك =====
   // حط اللينك هنا (بين العلامتين) لما يبقى فيه حساب تيك توك للمحل، والأيقونة هتتحول للينك لوحدها.
-  const TIKTOK_URL = "";
+  const TIKTOK_URL = "https://tiktok.com/@hero.chicken2";
   const DIRECTIONS = "https://www.google.com/maps/dir/?api=1&destination=30.4657964,31.1870768";
   const WEEKLY_OFF = 5; // الجمعة (0 = الأحد)
 
