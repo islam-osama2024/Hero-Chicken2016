@@ -1,4 +1,5 @@
-# بيفحص js/data.js الأول. لو فيه غلطة، النشر بيتوقف والموقع بيفضل زي ما هو (النسخة السليمة).
+# بيفحص js/data.js عند كل بوش على main، وأي غلطة في الداتا بتظهر هنا في الورك فلو.
+# النشر نفسه بيحصل من الفرع main عن طريق GitHub Pages، فالورك فلو ده مش بينشر.
 name: Check and deploy
 
 on:
@@ -8,8 +9,6 @@ on:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 concurrency:
   group: pages
@@ -25,22 +24,3 @@ jobs:
           node-version: 20
       - name: فحص data.js
         run: node scripts/validate.js
-
-  deploy:
-    needs: check
-    runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - uses: actions/checkout@v4
-      - name: تجهيز ملفات الموقع فقط
-        run: |
-          mkdir _site
-          cp -r index.html hero-info.html about.html sw.js manifest.webmanifest robots.txt sitemap.xml css js images icons videos _site/
-      - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v3
-        with:
-          path: _site
-      - id: deployment
-        uses: actions/deploy-pages@v4
