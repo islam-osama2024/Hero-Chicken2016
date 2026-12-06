@@ -34,7 +34,6 @@ const CONFIG = {
   // طرق الدفع اللي بتظهر للعميل (امسح اللي مش بتقبله، و[] معناها مفيش اختيار دفع)
   payments: [
     { ar: "كاش عند الاستلام", en: "Cash on delivery" },
-    { ar: "فودافون كاش", en: "Vodafone Cash" },
     { ar: "إنستاباي", en: "InstaPay" }
   ],
 
