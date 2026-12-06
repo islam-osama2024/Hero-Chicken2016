@@ -204,3 +204,38 @@ h1, h2, h3, .cat-title, .panel__title, .brand, .chip, .card__price, .add-btn, .a
 
 /* رابط "عن المحل" في شريط الأقسام والفوتر */
 a.chip--about { display: inline-flex; flex-direction: column; align-items: center; justify-content: center; text-decoration: none; white-space: nowrap; }
+
+/* =========================================================
+   14) حركات صغيرة (إضافة للسلة + تحميل المنيو). transform و opacity بس، وبتقفل مع reduced-motion
+   ========================================================= */
+.sk { display: block; border-radius: 10px; background: linear-gradient(90deg, rgba(20, 61, 36, .07) 25%, rgba(20, 61, 36, .14) 50%, rgba(20, 61, 36, .07) 75%); background-size: 200% 100%; }
+:root[data-theme="dark"] .sk { background-image: linear-gradient(90deg, rgba(255, 255, 255, .05) 25%, rgba(255, 255, 255, .11) 50%, rgba(255, 255, 255, .05) 75%); }
+.sk-wrap { padding: 8px 0 24px; }
+.sk-title { height: 26px; width: 38%; margin: 12px 16px 14px auto; }
+.sk-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding: 0 16px; }
+.sk-card { display: flex; flex-direction: column; gap: 10px; padding: 0 0 12px; border-radius: 16px; overflow: hidden; border: 1px solid rgba(20, 61, 36, .08); }
+.sk-img { height: 118px; border-radius: 0; }
+.sk-line { height: 14px; width: 70%; margin: 2px auto 0; }
+.sk-pill { height: 26px; width: 55%; margin: 0 auto; border-radius: 999px; }
+.sk-btn { height: 36px; margin: 0 10px; border-radius: 12px; }
+@media (min-width: 700px) { .sk-grid { grid-template-columns: repeat(4, 1fr); max-width: 1000px; margin: auto; } }
+@media (prefers-reduced-motion: no-preference) {
+  .sk { animation: hxShimmer 1.3s ease-in-out 6; }
+  @keyframes hxShimmer { from { background-position: 100% 0; } to { background-position: -100% 0; } }
+
+  /* الكروت تطلع بنعومة مرة واحدة أول ما المنيو يجهز */
+  .menu.is-fresh .card { animation: hxCardIn .42s cubic-bezier(.2, .8, .3, 1) both; }
+  @keyframes hxCardIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+
+  /* ضغطة زر الإضافة */
+  .add-btn:active, .add-line:active { transform: scale(.96); transition: transform .08s ease; }
+  .add-btn.is-popped { animation: hxPop .45s cubic-bezier(.2, .9, .3, 1.4); }
+  @keyframes hxPop { 0% { transform: scale(.94); } 55% { transform: scale(1.07); } 100% { transform: scale(1); } }
+  .in-cart { animation: hxTick .4s ease-out; }
+  @keyframes hxTick { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+
+  /* نبضة صغيرة لشريط السلة لما العدد أو الإجمالي يتغير */
+  .cart-bar.is-bump { animation: hxBump .5s cubic-bezier(.2, .9, .3, 1.35); }
+  @keyframes hxBump { 0% { transform: scale(1); } 35% { transform: scale(1.045); } 100% { transform: scale(1); } }
+}
+@media (prefers-reduced-motion: reduce) { .sk { animation: none; } }

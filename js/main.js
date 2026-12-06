@@ -374,6 +374,7 @@ function addLine() {
   if (same) same.qty += cur.qty; else cart.push({ c: cur.c, i: cur.i, qty: cur.qty, opts: [...cur.opts], note: cur.note });
   track("add_to_cart", { item_name: CATEGORIES[cur.c].items[cur.i].en });
   const { c, i } = cur; closeItem(); refreshCtl(c, i); updateCartBar();
+  [`ctl-${c}-${i}`, `ctl-bs-${c}-${i}`].forEach((id) => { const el = $(id); if (el) restartAnim(el.querySelector(".add-btn"), "is-popped"); });
 }
 
 /* ---------- 2) السلة ---------- */
@@ -396,8 +397,18 @@ function cartLines() {
   return { lines, total, hasUnpriced };
 }
 
+/* حركة صغيرة: بنشيل الكلاس ونرجعه عشان الحركة تتعاد في كل ضغطة */
+function restartAnim(el, cls) {
+  if (!el) return;
+  el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls);
+  el.addEventListener("animationend", () => el.classList.remove(cls), { once: true });
+}
+let lastCartSig = null;
 function updateCartBar() {
   const { lines, total } = cartLines();
+  const sig = lines.length + ":" + total;
+  if (lastCartSig !== null && sig !== lastCartSig && lines.length) restartAnim($("cartBar"), "is-bump");
+  lastCartSig = sig;
   saveCart();
   document.body.classList.toggle("has-cart", lines.length > 0);
   $("cartBar").classList.toggle("is-visible", lines.length > 0);
@@ -732,6 +743,8 @@ setTheme(currentTheme(), false);   // نثبّت الوضع اللي اتحدد 
 renderStatic();
 renderMenu();
 updateCartBar();
+$("menu").classList.add("is-fresh");   // ظهور ناعم للكروت مرة واحدة بعد أول تحميل
+setTimeout(() => $("menu").classList.remove("is-fresh"), 1400);
 setupHeroVideo();
 
 /* Keep the menu still behind an open sheet and restore keyboard focus. */
