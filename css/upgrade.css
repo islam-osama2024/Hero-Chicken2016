@@ -251,3 +251,25 @@ a.chip--about { display: inline-flex; flex-direction: column; align-items: cente
 :root[data-theme="dark"] .pay-insta { background: #1c2a22; border-color: #2f4a3a; }
 :root[data-theme="dark"] .pay-insta__row { color: #cfd8d2; }
 :root[data-theme="dark"] .pay-insta__wa { background: #22302a; }
+
+/* =========================================================
+   16) صف الدفع: الخيارين جنب بعض بنص العرض، بشكلهم الأصلي بالظبط
+   المختار بس بياخد علامة ✓ صغيرة جنبه — من غير أي تلوين أو إطار زيادة
+   (شعار إنستاباي اتصغر على الموبايل بس عشان النص يبان كامل في نص العرض)
+   ========================================================= */
+#payRow { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+#payRow .pill { width: 100%; min-width: 0; padding: 6px 6px; white-space: nowrap; }
+#payRow .pill .pay-logo, #payRow .pill .pay-logo svg, #payRow .pill img.pay-logo { height: 11px; }
+#payRow .pill.is-on { background: #fff; border-color: var(--line); color: var(--ink); }
+:root[data-theme="dark"] #payRow .pill.is-on { background: #1a251d; border-color: var(--line); color: var(--ink); }
+#payRow .pill.is-on::after { content: "\2713"; font-size: 12px; font-weight: 900; margin-inline-start: 3px; }
+@media (min-width: 500px) {
+  #payRow .pill .pay-logo, #payRow .pill .pay-logo svg, #payRow .pill img.pay-logo { height: 18px; }
+}
+@media (max-width: 374px) {
+  #payRow .pill { font-size: 13px; }
+  #payRow .pill .pay-logo, #payRow .pill .pay-logo svg, #payRow .pill img.pay-logo { height: 10px; }
+}
+@media (max-width: 340px) {
+  #payRow .pill .pay-logo { display: none; }
+}
