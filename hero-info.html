@@ -196,5 +196,12 @@
 
   <script src="js/data.js"></script>
   <script src="js/about.js"></script>
+  <script>
+    /* تسجيل السيرفس وركر هنا كمان، عشان اللي بيدخل صفحة البيانات مباشرة (من لينك أو سيرش)
+       ياخد نفس دعم العمل بدون نت اللي في المنيو. */
+    if ((location.protocol === "https:" || ["localhost", "127.0.0.1"].includes(location.hostname)) && "serviceWorker" in navigator) {
+      addEventListener("load", function () { navigator.serviceWorker.register("sw.js").catch(function () {}); });
+    }
+  </script>
 </body>
 </html>

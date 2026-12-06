@@ -1,9 +1,16 @@
 /* Service worker: بيخلي المنيو يتثبت كتطبيق ويفتح لو النت ضعيف.
    الصفحة والكود (html / js / css) بنسأل السيرفر عنهم في كل مرة (no-cache)،
    فلو اتغيروا بيجيبوا النسخة الجديدة فورًا، ولو ما اتغيروش السيرفر بيرد "ما اتغيرش" (304) وبيوفّر التحميل.
-   الصور والفيديو بتتاخد من الكاش العادي عشان السرعة. ولو مفيش نت بنستخدم آخر نسخة محفوظة. */
-const CACHE = "hc-v7-nobanner";
-const CORE = ["./", "index.html", "css/style.css", "js/data.js", "js/main.js", "css/concept.css", "css/dark.css", "images/opt/logo.png", "manifest.webmanifest"];
+   الصور والفيديو بتتاخد من الكاش العادي عشان السرعة. ولو مفيش نت بنستخدم آخر نسخة محفوظة.
+   صفحة البيانات (hero-info) بقت مسجّلة السيرفس وركر بنفسها، وصورها وشعارات الشبكات بقت محفوظة
+   في الكاش، فبتفتح برضه لو النت قطع. */
+const CACHE = "hc-v8-info-offline";
+const CORE = ["./", "index.html", "hero-info.html",
+  "css/style.css", "css/about.css", "css/concept.css", "css/dark.css", "css/upgrade.css",
+  "js/data.js", "js/main.js", "js/about.js", "manifest.webmanifest",
+  "images/opt/logo.png", "images/opt/shop-d.jpg", "images/about-map-2.jpg",
+  "images/pay-instapay.png", "images/about-qr.png",
+  "images/carriers/vodafone.svg", "images/carriers/orange.svg", "images/carriers/whatsapp.svg"];
 const CODE = /\.(?:html|js|css|json|webmanifest)$/i;
 
 self.addEventListener("install", (e) => {
