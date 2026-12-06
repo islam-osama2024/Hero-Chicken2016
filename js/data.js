@@ -242,7 +242,6 @@ const CATEGORIES = [
       { ar: "ماشروم طازج", en: "Fresh mushrooms", price: 60, unit: "tray", img: "images/fresh-mushrooms.jpg" },  // ⚠ سعر تقديري
       { ar: "ماشروم علب", en: "Canned mushrooms", price: 55, unit: "pack", img: "images/canned-mushrooms.jpg" },  // ⚠ سعر تقديري
       { ar: "كريمة لباني", en: "Labani cream", price: 75, unit: "pack", img: "images/labani-cream.jpg" },
-      { ar: "مخلل", en: "Pickles", price: 35, unit: "pack", img: "images/pickles.jpg" },  // ⚠ سعر تقديري
       { ar: "طبق خضار سلطة", en: "Salad vegetables tray", price: 40, unit: "tray", img: "images/salad-vegetables-tray.jpg" },  // ⚠ سعر تقديري
       { ar: "طبق خضار شوربة", en: "Soup vegetables tray", price: 40, unit: "tray", img: "images/soup-vegetables-tray.jpg" }  // ⚠ سعر تقديري
     ]
