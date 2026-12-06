@@ -231,3 +231,21 @@ body.ab-page { padding-bottom: 0; }
   .ab-page .brand { margin-top: 48px; }
   .ab-page .hero { padding-bottom: 12px; }
 }
+
+/* ---------- حالة التحميل: مكان النص بيبان كهيكل رمادي لحد ما about.js يملاه، من غير ما المحتوى يتأخر ---------- */
+html.js .ab-h2:empty, html.js .ab-p:empty, html.js .ab-pair:empty, html.js .ab-why:empty, html.js .ab-status:empty {
+  display: block; border-radius: 10px;
+  background: linear-gradient(90deg, rgba(20, 61, 36, .07) 25%, rgba(20, 61, 36, .14) 50%, rgba(20, 61, 36, .07) 75%); background-size: 200% 100%;
+}
+html[data-theme="dark"].js .ab-h2:empty, html[data-theme="dark"].js .ab-p:empty, html[data-theme="dark"].js .ab-pair:empty, html[data-theme="dark"].js .ab-why:empty, html[data-theme="dark"].js .ab-status:empty {
+  background-image: linear-gradient(90deg, rgba(255, 255, 255, .05) 25%, rgba(255, 255, 255, .11) 50%, rgba(255, 255, 255, .05) 75%);
+}
+html.js .ab-h2:empty { height: 24px; width: 42%; }
+html.js .ab-p:empty { height: 76px; }
+html.js .ab-pair:empty { height: 48px; }
+html.js .ab-why:empty { height: 120px; }
+html.js .ab-status:empty { height: 40px; }
+@media (prefers-reduced-motion: no-preference) {
+  html.js .ab-h2:empty, html.js .ab-p:empty, html.js .ab-pair:empty, html.js .ab-why:empty, html.js .ab-status:empty { animation: hxShimmer 1.3s ease-in-out 6; }
+  @keyframes hxShimmer { from { background-position: 100% 0; } to { background-position: -100% 0; } }
+}
