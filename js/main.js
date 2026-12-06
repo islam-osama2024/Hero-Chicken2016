@@ -475,6 +475,14 @@ let mode = "delivery", areaIdx = 0, locState = "none", geo = null;
 const PAYS = CONFIG.payments || [];
 let payIdx = 0;
 
+/* الدفع بإنستاباي: لينك الدفع + رقم واتساب المحل لاستلام صورة الإيصال */
+const INSTAPAY_LINK = "https://ipn.eg/C/Q/ahmedjalal0086/instapay?ISIGN=23052603MEUCIDBq3s+L+U1qL0oTQasL/eTfIFW0+Y09jivIS2z2mQdGAiEA1eWY5pVJr3ke3CBBNqfEpEesNXaVLLAKdsOECS3zVfw=";
+const SHOP_WA = "20" + CONFIG.phones[0].replace(/^0+/, "");
+const PAY_INSTA_T = {
+  ar: { amount: "المبلغ المطلوب", pay: "ادفع بإنستاباي", receipt: "بعد ما تدفع، ابعت صورة الإيصال على واتساب المحل", waMsg: "إيصال تحويل إنستاباي — المبلغ:" },
+  en: { amount: "Amount to pay", pay: "Pay with InstaPay", receipt: "After paying, send the receipt screenshot to the shop on WhatsApp", waMsg: "InstaPay receipt — amount:" }
+};
+
 function orderCalc() {
   const { total, hasUnpriced } = cartLines(), a = AREAS[areaIdx], del = mode === "delivery";
   const min = del ? (a.min ?? CONFIG.delivery.minOrder) : 0;
@@ -493,6 +501,21 @@ const payLogo = (p) => {
   if (!f) return "";
   return f.svg ? `<span class="pay-logo">${f.svg}</span>` : `<img class="pay-logo" src="${f.img}" alt="">`;
 };
+/* لوحة الدفع: بتظهر تحت أزرار الدفع بس لما يكون إنستاباي هو المختار */
+function renderPayPanel(o) {
+  const box = $("payInsta");
+  if (!box) return;
+  const insta = PAYS.length && (PAYS[payIdx].ar || "").includes("إنستاباي");
+  box.hidden = !insta;
+  if (!insta) { box.innerHTML = ""; return; }
+  const w = PAY_INSTA_T[lang] || PAY_INSTA_T.ar;
+  const waHref = `https://wa.me/${SHOP_WA}?text=${encodeURIComponent(w.waMsg + " " + money(o.grand))}`;
+  box.innerHTML =
+    `<div class="pay-insta__row"><span>${w.amount}</span><strong class="pay-insta__amt">${money(o.grand)}</strong></div>` +
+    `<a class="pay-insta__btn" href="${INSTAPAY_LINK}" target="_blank" rel="noopener noreferrer">${w.pay}</a>` +
+    `<a class="pay-insta__wa" href="${waHref}" target="_blank" rel="noopener noreferrer">${w.receipt}</a>`;
+}
+
 function renderDelivery() {
   const t = txt(), o = orderCalc();
   $("modeDel").textContent = "🛵 " + t.deliveryMode;
@@ -516,6 +539,7 @@ function renderDelivery() {
   $("payRow").innerHTML = PAYS.map((p, k) => `<button type="button" class="pill${k === payIdx ? " is-on" : ""}" data-action="pay" data-k="${k}">${payLogo(p)}${p[lang]}</button>`).join("");
   $("forgetBtn").textContent = t.forget;
   $("sendBtn").disabled = o.blocked;
+  renderPayPanel(o);
   $("custPhone").placeholder = t.phone + (o.del ? " *" : "");
   $("custAddress").placeholder = t.address + (o.del ? " *" : "");
 }

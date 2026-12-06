@@ -239,3 +239,15 @@ a.chip--about { display: inline-flex; flex-direction: column; align-items: cente
   @keyframes hxBump { 0% { transform: scale(1); } 35% { transform: scale(1.045); } 100% { transform: scale(1); } }
 }
 @media (prefers-reduced-motion: reduce) { .sk { animation: none; } }
+
+/* =========================================================
+   15) لوحة الدفع بإنستاباي جوه فورم الطلب (بتظهر بس لما إنستاباي يتختار)
+   ========================================================= */
+.pay-insta { margin-top: 10px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 14px; background: #fffdf7; }
+.pay-insta__row { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; font-size: 13.5px; color: #555; }
+.pay-insta__amt { font-size: 18px; color: var(--green); }
+.pay-insta__btn { display: block; margin-top: 8px; padding: 10px; border-radius: 12px; background: var(--green); color: #fff; font-weight: 800; font-size: 14px; text-align: center; text-decoration: none; }
+.pay-insta__wa { display: block; margin-top: 8px; padding: 9px 10px; border-radius: 12px; border: 2px dashed var(--gold); background: #fffbea; color: var(--green); font-weight: 700; font-size: 13px; line-height: 1.6; text-align: center; text-decoration: none; }
+:root[data-theme="dark"] .pay-insta { background: #1c2a22; border-color: #2f4a3a; }
+:root[data-theme="dark"] .pay-insta__row { color: #cfd8d2; }
+:root[data-theme="dark"] .pay-insta__wa { background: #22302a; }

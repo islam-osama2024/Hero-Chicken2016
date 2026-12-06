@@ -169,9 +169,6 @@
       (TIKTOK_URL
         ? `<a class="ab-btn ab-btn--icon ab-btn--tt" href="${TIKTOK_URL}" target="_blank" rel="noopener noreferrer" aria-label="TikTok">${ttIco}</a>`
         : `<span class="ab-btn ab-btn--icon ab-btn--tt ab-btn--soon" role="img" aria-label="${x.ttSoon}">${ttIco}</span>`);
-    $("tPay").textContent = x.payT; $("payIntro").textContent = x.payIntro;
-    $("instaBtn").textContent = x.instaBtn; $("instaBtn").href = INSTAPAY_LINK;
-    $("payTo").textContent = x.payTo; $("instaHandle").textContent = INSTAPAY_HANDLE;
     $("menuSub").textContent = x.menuSub; $("menuCta").textContent = x.menuCta; $("menuArrow").textContent = lang === "ar" ? "←" : "→";
     $("tHours").textContent = x.hoursT;
     $("dSatThu").textContent = x.satThu; $("hSatThu").textContent = `${fmtTime(CONFIG.hours.open)} – ${fmtTime(CONFIG.hours.close)}`;
