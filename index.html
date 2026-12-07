@@ -51,6 +51,7 @@
   <link rel="stylesheet" href="css/concept.css">
   <link rel="stylesheet" href="css/dark.css">
   <link rel="stylesheet" href="css/upgrade.css">
+  <link rel="stylesheet" href="css/motion.css">
 </head>
 <body>
 
@@ -153,6 +154,7 @@
   <nav class="bottom-dock" id="fabWrap" aria-label="Quick actions">
     <a class="fab fab--wa" id="waFab" href="#" target="_blank" rel="noopener"></a>
     <button class="cart-bar" id="cartBar" type="button">
+      <span class="cart-badge" id="cartBadge" hidden></span>
       <span id="cartCount"></span>
       <span id="cartTotal"></span>
     </button>
@@ -171,7 +173,10 @@
 
       <!-- (أ) نموذج الطلب -->
       <div id="orderForm">
-        <h2 class="panel__title" id="cartTitle"></h2>
+        <div class="drawer-head">
+          <h2 class="panel__title" id="cartTitle"></h2>
+          <span class="drawer-badge" id="drawerBadge" hidden></span>
+        </div>
 
         <!-- أصناف الطلب (JS هيملاها) -->
         <div class="cart-list" id="cartList"></div>
@@ -201,10 +206,10 @@
         </div>
 
         <!-- بيانات العميل -->
-        <input class="field" id="custName" type="text">
-        <input class="field" id="custPhone" type="tel" inputmode="tel" autocomplete="tel">
-        <input class="field" id="custAddress" type="text">
-        <textarea class="field" id="custNotes" rows="2"></textarea>
+        <div class="field-wrap"><input class="field" id="custName" type="text"><label class="field-float" for="custName"></label></div>
+        <div class="field-wrap"><input class="field" id="custPhone" type="tel" inputmode="tel" autocomplete="tel"><label class="field-float" for="custPhone"></label></div>
+        <div class="field-wrap"><input class="field" id="custAddress" type="text"><label class="field-float" for="custAddress"></label></div>
+        <div class="field-wrap field-wrap--area"><textarea class="field" id="custNotes" rows="2"></textarea><label class="field-float" for="custNotes"></label></div>
 
         <button type="button" class="link-btn" id="forgetBtn"></button>
         <p class="cart-note cart-note--warn" id="formMsg"></p>
@@ -225,6 +230,6 @@
 
   <!-- الأكواد (الخطوات الجاية): data.js فيه الأصناف ورقم الواتساب، main.js فيه المنطق -->
   <script src="js/data.js"></script>
-  <script src="js/main.js"></script>
+  <script src="js/main.js?v=20261207"></script>
 </body>
 </html>

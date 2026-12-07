@@ -76,10 +76,7 @@ function renderStatic() {
   $("cartTitle").textContent = t.orderTitle;
   $("totalLabel").textContent = t.total;
   $("sendBtn").textContent = t.send;
-  $("custName").placeholder = t.name;
-  $("custPhone").placeholder = t.phone;
-  $("custAddress").placeholder = t.address;
-  $("custNotes").placeholder = t.notes;
+  setFloatLabels();
   $("doneTitle").textContent = t.doneTitle;
   $("orderNoLabel").textContent = t.orderNo;
   $("doneText").textContent = t.doneText;
@@ -94,6 +91,23 @@ function renderStatic() {
   $("installBtn").textContent = t.installShort;
   $("installBtn").setAttribute("aria-label", t.install);
   if (!$("installHint").hidden) renderInstallHint();
+}
+
+/* الليبلز العائمة: النص بيتحط في الليبل، والحقل بيفضل فاضي عشان الليبل يطفو */
+function setFloatLabel(id, text) {
+  const el = $(id);
+  if (!el) return;
+  el.placeholder = "\u00a0";
+  const wrap = el.parentNode;
+  const label = wrap && wrap.querySelector ? wrap.querySelector(".field-float") : null;
+  if (label) label.textContent = text;
+}
+function setFloatLabels() {
+  const t = txt();
+  setFloatLabel("custName", t.name);
+  setFloatLabel("custPhone", t.phone);
+  setFloatLabel("custAddress", t.address);
+  setFloatLabel("custNotes", t.notes);
 }
 
 function renderFooter() {
@@ -404,6 +418,7 @@ function restartAnim(el, cls) {
   el.addEventListener("animationend", () => el.classList.remove(cls), { once: true });
 }
 let lastCartSig = null;
+let lastQty = null;
 function updateCartBar() {
   const { lines, total } = cartLines();
   const sig = lines.length + ":" + total;
@@ -414,6 +429,15 @@ function updateCartBar() {
   $("cartBar").classList.toggle("is-visible", lines.length > 0);
   $("cartCount").textContent = `${txt().viewOrder} (${lines.length} ${lines.length === 1 ? txt().itemWord : txt().itemsWord})`;
   $("cartTotal").textContent = total ? money(total) : "";
+  const qty = lines.length;   // العداد بيعَدّ الأصناف، زي نص "عرض الطلب (٢ صنف)"
+  ["cartBadge", "drawerBadge"].forEach((id) => {
+    const el = $(id);
+    if (!el) return;
+    el.textContent = fmt(qty);
+    el.hidden = !lines.length;
+  });
+  if (lastQty !== null && qty !== lastQty && lines.length) restartAnim($("cartBadge"), "is-pop");
+  lastQty = qty;
 }
 
 function renderCart() {
@@ -540,8 +564,8 @@ function renderDelivery() {
   $("forgetBtn").textContent = t.forget;
   $("sendBtn").disabled = o.blocked;
   renderPayPanel(o);
-  $("custPhone").placeholder = t.phone + (o.del ? " *" : "");
-  $("custAddress").placeholder = t.address + (o.del ? " *" : "");
+  setFloatLabel("custPhone", t.phone + (o.del ? " *" : ""));
+  setFloatLabel("custAddress", t.address + (o.del ? " *" : ""));
 }
 
 function locate() {
@@ -553,8 +577,22 @@ function locate() {
     { enableHighAccuracy: true, timeout: 10000 });
 }
 
-function openCart() { showForm(); renderCart(); if (cart.length) $("sheet").classList.add("is-open"); }
-function closeCart() { $("sheet").classList.remove("is-open"); }
+function openCart() {
+  showForm();
+  renderCart();
+  if (!cart.length) return;
+  const sheet = $("sheet");
+  sheet.classList.remove("is-closing");
+  sheet.classList.add("is-open", "is-fresh");
+  setTimeout(() => sheet.classList.remove("is-fresh"), 600);
+}
+function closeCart() {
+  const sheet = $("sheet");
+  if (!sheet.classList.contains("is-open")) return;
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) { sheet.classList.remove("is-open"); return; }
+  sheet.classList.add("is-closing");
+  setTimeout(() => sheet.classList.remove("is-open", "is-closing"), 240);
+}
 
 /* التبديل بين نموذج الطلب وشاشة الشكر */
 function showForm() { $("orderForm").hidden = false; $("done").hidden = true; }

@@ -1,0 +1,206 @@
+/* طبقة الحركة: هوفر كروت المنتج، درج السلة اللي بيتزحلق، العدادات،
+   والليبلز العائمة في فورم الطلب. الألوان أخضر ودهبي بتوع المشروع،
+   ومفيش هنا أي تغيير في المنتجات أو الأسعار أو البيانات. */
+
+:root { --hc-ease: cubic-bezier(.22, 1, .36, 1); }
+
+/* ---------- 1) كروت المنتجات ---------- */
+.card { will-change: transform; }
+
+@media (hover: hover) {
+  .card {
+    transition: transform .34s var(--hc-ease), box-shadow .34s ease, border-color .34s ease;
+  }
+  .card:hover {
+    transform: translateY(-6px);
+    border-color: rgba(201, 162, 39, .55);
+    box-shadow:
+      0 8px 18px rgba(20, 61, 36, .10),
+      0 22px 40px rgba(20, 61, 36, .14),
+      0 0 0 1px rgba(201, 162, 39, .28);
+  }
+  .card__img img { transition: transform .5s var(--hc-ease), filter .35s ease; }
+  .card:hover .card__img img { transform: scale(1.06); filter: saturate(1.05); }
+  .card:hover .add-btn { box-shadow: 0 6px 16px rgba(20, 61, 36, .22); }
+}
+
+.card__name { transition: color .25s ease; }
+@media (hover: hover) { .card:hover .card__name { color: var(--green-dark); } }
+
+/* لمعة دهبي بتعدي على سعر الصنف وقت الهوفر */
+.card__price { position: relative; overflow: hidden; }
+.card__price::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(115deg, transparent 35%, rgba(255, 255, 255, .55) 50%, transparent 65%);
+  transform: translateX(-120%);
+  pointer-events: none;
+}
+@media (hover: hover) {
+  .card:hover .card__price::before { animation: priceShine .75s var(--hc-ease); }
+}
+@keyframes priceShine { to { transform: translateX(120%); } }
+
+/* الكروت بتدخل متدرجة أول ما المنيو يرسم */
+@keyframes cardIn {
+  from { opacity: 0; transform: translateY(14px) scale(.985); }
+  to   { opacity: 1; transform: none; }
+}
+.grid .card { animation: cardIn .5s var(--hc-ease) backwards; }
+.grid .card:nth-child(2) { animation-delay: .05s; }
+.grid .card:nth-child(3) { animation-delay: .1s; }
+.grid .card:nth-child(4) { animation-delay: .15s; }
+.grid .card:nth-child(5) { animation-delay: .2s; }
+.grid .card:nth-child(6) { animation-delay: .25s; }
+
+/* ---------- 2) درج السلة ---------- */
+#sheet.is-open { display: block; }
+
+#sheet .panel {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  right: 0;
+  width: min(440px, 100%);
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 18px;
+  padding-bottom: calc(18px + env(safe-area-inset-bottom, 0px));
+  overflow: auto;
+  border-radius: 22px 0 0 22px;
+  box-shadow: -18px 0 50px -20px rgba(0, 0, 0, .45);
+  animation: drawerIn .34s var(--hc-ease) both;
+}
+
+@keyframes drawerIn {
+  from { transform: translateX(100%); }
+  to   { transform: none; }
+}
+
+#sheet.is-closing { pointer-events: none; }
+#sheet.is-closing .panel { animation: drawerOut .24s ease-in both; }
+
+@keyframes drawerOut {
+  from { transform: none; }
+  to   { transform: translateX(100%); }
+}
+
+#sheet.is-open { animation: scrimIn .3s ease both; }
+
+@keyframes scrimIn {
+  from { background: rgba(0, 0, 0, 0); }
+  to   { background: rgba(0, 0, 0, .5); }
+}
+
+/* صفوف الطلب بتظهر بنعومة أول ما الدرج يفتح */
+#sheet.is-fresh .cart-row { animation: rowIn .26s var(--hc-ease) backwards; }
+#sheet.is-fresh .cart-row:nth-child(2) { animation-delay: .04s; }
+#sheet.is-fresh .cart-row:nth-child(3) { animation-delay: .08s; }
+#sheet.is-fresh .cart-row:nth-child(4) { animation-delay: .12s; }
+
+/* زرّي الكمية في صف السلة: قرّبهم من بعض بدل ما يكون فيهم فراغ */
+.cart-row .qty { justify-content: center; gap: 4px; }
+
+@keyframes rowIn {
+  from { opacity: 0; transform: translateX(-8px); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* ---------- 3) العدادات ---------- */
+.cart-badge,
+.drawer-badge {
+  display: inline-grid;
+  place-items: center;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: linear-gradient(160deg, var(--gold-light), var(--gold));
+  color: #3a2a06;
+  font-weight: 900;
+  font-size: 12px;
+  line-height: 1;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, .22);
+}
+
+.cart-badge { flex: 0 0 auto; }
+
+.drawer-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.drawer-head .panel__title { margin: 0; }
+
+.is-pop { animation: badgePop .34s var(--hc-ease); }
+
+@keyframes badgePop {
+  0%   { transform: scale(.45); }
+  60%  { transform: scale(1.18); }
+  100% { transform: scale(1); }
+}
+
+/* ---------- 4) الليبلز العائمة في فورم الطلب ---------- */
+.field-wrap { position: relative; margin-top: 10px; }
+
+.field-wrap .field {
+  margin-top: 0;
+  padding: 24px 12px 9px;
+}
+
+.field-wrap--area .field { padding: 26px 12px 10px; }
+
+.field-float {
+  position: absolute;
+  inset-inline-start: 13px;
+  top: 8px;
+  transform: translateY(16px);
+  max-width: calc(100% - 26px);
+  font-size: 14px;
+  font-weight: 600;
+  color: #8a8a8a;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  pointer-events: none;
+  transition:
+    transform .22s var(--hc-ease),
+    font-size .22s var(--hc-ease),
+    color .22s ease;
+}
+
+.field-wrap--area .field-float { transform: translateY(18px); }
+
+.field-wrap .field:focus + .field-float,
+.field-wrap .field:not(:placeholder-shown) + .field-float {
+  transform: none;
+  font-size: 10px;
+  color: var(--gold-deep);
+}
+
+.field-wrap .field.is-bad + .field-float { color: #d64545; }
+
+:root[data-theme="dark"] .field-float { color: #8fa088; }
+:root[data-theme="dark"] .field-wrap .field:focus + .field-float,
+:root[data-theme="dark"] .field-wrap .field:not(:placeholder-shown) + .field-float { color: var(--gold-light); }
+
+/* ---------- 5) احترام تقليل الحركة ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .card,
+  .card__img img,
+  .card__name,
+  .field-float,
+  .add-btn { transition: none !important; }
+  .grid .card,
+  .card:hover .card__price::before,
+  #sheet .panel,
+  #sheet.is-closing .panel,
+  #sheet.is-open,
+  #sheet.is-fresh .cart-row,
+  .is-pop { animation: none !important; }
+}
