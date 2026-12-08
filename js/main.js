@@ -542,7 +542,7 @@ function renderPayPanel(o) {
 
 function renderDelivery() {
   const t = txt(), o = orderCalc();
-  $("modeDel").textContent = "🛵 " + t.deliveryMode;
+  $("modeDel").textContent = "🚚 " + t.deliveryMode;
   $("modePick").textContent = "🏪 " + t.pickupMode;
   $("modeDel").classList.toggle("is-on", o.del);
   $("modePick").classList.toggle("is-on", !o.del);
@@ -627,18 +627,18 @@ function sendOrder() {
   ["custPhone", "custAddress"].forEach((id) => $(id).classList.remove("is-bad"));
   saveCust();
   const orderNo = newOrderNo();
-  let msg = `*${t.msgHeader}* 🐔\n*${t.orderNo}* ${orderNo}\n\n`;
+  let msg = `*${t.msgHeader}* 🛒\n*${t.orderNo}* ${orderNo}\n\n`;
   msg += lines.map((l) =>
     `• ${l.name}${l.extra.length ? ` (${l.extra.join("، ")})` : ""}: ${fmt(l.qty)} ${l.unit}` +
     (l.sub === null ? ` (${t.askPrice})` : ` = ${money(l.sub)}`) + (l.note ? `\n   📝 ${l.note}` : "")
   ).join("\n");
   msg += "\n\n" + (o.del
-    ? `🛵 *${t.deliveryMode}* — ${o.a[lang]}` + (o.fee === null ? ` (${t.deliveryFee}: ${t.feeLater})` : o.fee ? ` (${t.deliveryFee}: ${money(o.fee)})` : "")
+    ? `🚚 *${t.deliveryMode}* — ${o.a[lang]}` + (o.fee === null ? ` (${t.deliveryFee}: ${t.feeLater})` : o.fee ? ` (${t.deliveryFee}: ${money(o.fee)})` : "")
     : `🏪 *${t.pickupMode}*`);
   msg += `\n*${(o.hasUnpriced ? t.knownAmount : o.pending ? t.subtotal : t.total)}:* ${money(o.grand)}`;
   if (o.hasUnpriced) msg += `\n${t.unpricedNote}`;
   if (o.del && o.fee === null) msg += `\n${t.deliveryPending}`;
-  if (PAYS.length) msg += `\n💳 ${t.payTitle}: ${PAYS[payIdx][lang]}`;
+  if (PAYS.length) msg += `\n💵 ${t.payTitle}: ${PAYS[payIdx][lang]}`;
   if (o.del && geo) msg += `\n📍 https://maps.google.com/?q=${geo.lat},${geo.lng}`;
   if (!isOpenNow()) msg += `\n⏰ ${t.offHours}`;
 
