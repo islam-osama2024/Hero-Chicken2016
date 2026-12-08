@@ -87,7 +87,7 @@ function renderStatic() {
   $("orderNoLabel").textContent = t.orderNo;
   $("doneText").textContent = t.doneText;
   $("reopenBtn").textContent = t.reopen;
-  $("backBtn").textContent = t.back;
+  $("backBtn").textContent = t.back; $("clearCartBtn").textContent = t.clearCart;
   renderFooter();
   renderStatus();
   renderDate();
@@ -764,7 +764,7 @@ $("locBtn").addEventListener("click", locate);
 $("forgetBtn").addEventListener("click", forgetCust);
 $("area").addEventListener("change", (e) => { areaIdx = Number(e.target.value); renderCart(); });
 $("reopenBtn").addEventListener("click", () => window.open(lastLink, "_blank"));
-$("backBtn").addEventListener("click", finishOrder);
+$("backBtn").addEventListener("click", finishOrder); $("clearCartBtn").addEventListener("click", () => { cart.length = 0; saveCart(); updateCartBar(); });
 
 /* ---------- فيديو الهيدر ---------- */
 function setupHeroVideo() {
