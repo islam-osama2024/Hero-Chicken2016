@@ -28,7 +28,7 @@
       whyT: "ليه هيرو",
       why: [
         { i: "🌿", h: "أربع تتبيلات جاهزة", p: "حاتي تركي، مكسيكي، يوناني أعشاب وسويت اند سور. تشويها أو تحمّرها وخلاص." },
-        { i: "🛵", h: "دليفري جوه بنها", p: "من 10 لـ 20 دقيقة، وبلاش رسوم توصيل للطلبات فوق 500 جنيه." },
+        { i: "🛵", h: "دليفري جوه بنها", p: "من 10 لـ 20 دقيقة، وبلاش رسوم توصيل للطلبات فوق 1000 جنيه." },
         { i: "💬", h: "اطلب من موبايلك", p: "ابعت طلبك على واتساب، وبنأكدلك رسوم التوصيل والإجمالي قبل ما نجهّز." }
       ],
       galT: "صور من المحل",
@@ -56,7 +56,7 @@
       whyT: "Why Hero",
       why: [
         { i: "🌿", h: "Four ready marinades", p: "Turkish, Mexican, Greek herb and sweet and sour. Grill it or fry it, that's it." },
-        { i: "🛵", h: "Delivery inside Benha", p: "10 to 20 minutes, and no delivery fee on orders over 500 EGP." },
+        { i: "🛵", h: "Delivery inside Benha", p: "10 to 20 minutes, and no delivery fee on orders over 1000 EGP." },
         { i: "💬", h: "Order from your phone", p: "Send your order on WhatsApp. We confirm the delivery fee and total before we prepare it." }
       ],
       galT: "Photos of the shop",
