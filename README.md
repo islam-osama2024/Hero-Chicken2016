@@ -1,55 +1,86 @@
-# Hero Chicken — دجاج هيرو
+# دجاج هيرو · Hero Chicken
 
-Arabic/English online menu with WhatsApp ordering for a fresh chicken shop in Banha, Egypt.
+منيو أونلاين ثنائي اللغة (عربي/إنجليزي) لمحل فراخ طازة في بنها — والطلب بيوصل للمحل على واتساب مباشرة.
+Bilingual (Arabic RTL / English) online menu for a fresh chicken shop in Banha, Egypt. Orders are sent to the shop over WhatsApp.
 
-**Live demo:** https://islam-osama2024.github.io/Hero-Chicken2016/
+**الموقع:** https://islam-osama2024.github.io/Hero-Chicken2016/
 
-## What it is
+![Hero Chicken](og-cover.jpg)
 
-Hero Chicken is a bilingual (Arabic / English, RTL) online menu for a fresh chicken shop in Banha. Customers browse 85+ items with photos and prices in EGP, then order via WhatsApp with delivery in Banha.
+## نظرة سريعة
 
-- **Hours:** Daily 09:00–23:00
-- **Phones:** +20 127 766 6761 — +20 102 966 6494
-- **Location:** Banha, Egypt — see the map link on the live site
+- ٨١ صنف في ١٤ قسم، بالأسعار بالجنيه المصري والصور.
+- سلة كاملة: كمية، إجمالي، حد أدنى للطلب ٣٠ ج.م، ورسوم التوصيل بتتحدد عند التأكيد.
+- توصيل مجاني فوق ١٠٠٠ ج.م (بنر العرض جوه `js/data.js`).
+- طرق الدفع: كاش عند الاستلام، إنستاباي.
+- مواعيد العمل: يوميًا ٩:٠٠ ص – ١١:٠٠ م (توقيت مصر).
+- أرقام التواصل: 01277666761 (طلبات واتساب) — 01029666494.
+- تطبيق ويب مثبّت (PWA): يفتح أوفلاين ويشتغل من الشاشة الرئيسية.
+- تبديل لغة عربي/إنجليزي، ووضع ليلي.
 
-## Categories
+## الملف اللي بتعدّل فيه
 
-Most ordered, fresh live chicken, plain white cuts, minced, broasted, Turkish marinade, Mexican marinade, Greek herb marinade, sweet & sour marinade, eggs, sauces, bread, home grill, rice, groceries.
+كل بيانات المحل في **`js/data.js`** — ومعظم التعديلات مش محتاجة تلمس `js/main.js`، إلا لو بتغيّر شكل رسالة الواتساب نفسها:
 
-Example prices (check before publishing — confirm they are current):
-- White chicken — 77 EGP / kg
-- Baladi chicken — 140 EGP / kg
-- Greek-marinated breasts — 330 EGP / kg
-- Smoked chicken luncheon — 299 EGP / kg
+| عايز تغيّر | المكان في `js/data.js` |
+| --- | --- |
+| رقم استقبال الطلبات | `CONFIG.phone` — صيغة دولية بدون `+` وبدون الصفر: `201277666761` |
+| الأصناف والأسعار | مصفوفة `CATEGORIES` (كل صنف له `price` و`unit`) |
+| مواعيد العمل | `CONFIG.hours` |
+| مناطق التوصيل والحد الأدنى | `CONFIG.delivery` |
+| طرق الدفع | `CONFIG.payments` |
+| بنر العروض | `CONFIG.banners` |
+| السوشيال ميديا | مصفوفة `SOCIAL` |
 
-## How ordering works
+> ملاحظة: الأسعار مكتوبة في `data.js` بس — مفيش أسعار في HTML. متكتبهاش في مكان تاني عشان ما تتعارضش.
 
-1. Browse the menu on the live site.
-2. Choose items and quantities.
-3. Send the order via WhatsApp — the order is composed as a WhatsApp message to the shop.
-
-## Tech
-
-- Plain HTML / CSS / JavaScript — no framework, no build step
-- PWA: `manifest.webmanifest` + `sw.js` (installable, offline cache)
-- SEO ready: `robots.txt`, `sitemap.xml`, Open Graph images (`og-cover.jpg`, `og-about.jpg`)
-- Pages: `index.html` (menu), `about.html`, `hero-info.html`
-- Assets: `images/`, `videos/`, `icons/`, `css/`, `js/`, `scripts/`
-
-## Run locally
-
-Open `index.html` in a browser, or serve the folder with any static server:
+## تشغيل محلي
 
 ```bash
-python3 -m http.server
+python3 -m http.server 8000
 ```
 
-Then open http://localhost:8000
+بعدها افتح http://localhost:8000
 
-## Prices
+لازم يتفتح من سيرفر مش بالدبل كليك على `index.html`: السيرفس وركر وقراءة ملفات الداتا مش بيشتغلوا على `file://`.
 
-Prices are in the site data / HTML. If a price changes, update it in one place in the source and redeploy via GitHub Pages.
+## بنية المشروع
 
-## License
+```
+index.html            المنيو
+about.html            عن المحل
+hero-info.html        بيانات المحل (خريطة، مواعيد، تواصل)
+css/                  style, dark, concept, upgrade, motion, about
+js/                   data.js (البيانات) · main.js (المنطق) · about.js
+images/               صور الأصناف (+ images/opt نسخة محسّنة)
+videos/ , icons/      فيديو المحل وأيقونات التطبيق
+sw.js                 السيرفس وركر (الكاش والأوفلاين)
+manifest.webmanifest  بيانات تثبيت التطبيق
+robots.txt , sitemap.xml , og-*.jpg
+```
 
-Copyright (c) 2026 Islam Osama. All rights reserved. See `LICENSE`.
+## النشر
+
+الموقع منشور على **GitHub Pages من فرع `main`** — أي push على `main` بيتنشر.
+
+- `.github/workflows/deploy.yml`: بيفحص `js/data.js` عند كل push (يتأكد إن الداتا سليمة). **مش بينشر** — النشر من Pages نفسه.
+- `.github/workflows/img-opt.yml`: بيحسّن الصور ويحطها في `images/opt`.
+
+## قائمة فحص قبل أي تعديل
+
+- [ ] السعر والوحدة صح في `data.js`.
+- [ ] `CONFIG.phone` بصيغة دولية بدون `+` وبدون صفر.
+- [ ] الصور الجديدة موجودة في `images/` (والأفضل تضيف نسختها في `images/opt`).
+- [ ] جرّب السلة والطلب على واتساب بعد التعديل.
+
+## الترخيص
+
+Copyright (c) 2026 Islam Osama — All rights reserved. راجع ملف `LICENSE`.
+
+---
+
+### English
+
+A bilingual (Arabic/English) online menu for a fresh chicken shop in Banha, Egypt: 81 items across 14 categories, a cart with a 30 EGP minimum order, delivery details confirmed on WhatsApp, cash or InstaPay, free delivery over 1000 EGP, and a PWA that works offline.
+
+Plain HTML/CSS/JS, no framework and no build step. All shop data lives in `js/data.js` (phone, items, prices, hours, delivery areas, payment methods, banners, social links); `js/main.js` holds the logic. Serve the folder over HTTP (`python3 -m http.server`) rather than opening the file directly, then deploy by pushing to `main` (GitHub Pages). `deploy.yml` validates `js/data.js` on every push; `img-opt.yml` optimises images.
