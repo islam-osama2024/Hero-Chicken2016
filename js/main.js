@@ -65,6 +65,12 @@ function renderStatic() {
   document.documentElement.lang = lang;
   document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
   $("langBtn").textContent = t.switchTo;
+  document.title = t.pageTitle;
+  $("chips").setAttribute("aria-label", t.sections);
+  $("chipsL").setAttribute("aria-label", t.scrollLeft);
+  $("chipsL").title = t.scrollLeft;
+  $("chipsR").setAttribute("aria-label", t.scrollRight);
+  $("chipsR").title = t.scrollRight;
   renderThemeBtn();
   $("tagline").textContent = t.tagline;
   $("deliveryHint").textContent = t.deliveryHint;
@@ -606,9 +612,8 @@ function showDone(orderNo) {
 const newOrderNo = () => "HC-" + (Math.floor(Math.random() * 9000) + 1000);
 let lastLink = "";
 
-/* رجوع للمنيو: بنفضي السلة بعد ما العميل خلّص */
+/* رجوع للمنيو: السلة بتفضل زي ما هي، عشان العميل يقدر يكمّل طلبه أو يعدّله بعد ما يرجع من واتساب */
 function finishOrder() {
-  cart.length = 0;
   closeCart(); showForm(); renderMenu(); updateCartBar();
 }
 

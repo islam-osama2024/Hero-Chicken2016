@@ -310,7 +310,10 @@ const TEXT = {
     credit: "تصميم وتطوير",
     switchTo: "EN",
     themeDark: "الوضع الليلي",
-    themeLight: "الوضع النهاري"
+    themeLight: "الوضع النهاري",
+  scrollLeft: "يسار",
+  scrollRight: "يمين",
+  pageTitle: "دجاج هيرو | Hero Chicken - فراخ فريش ومتبلة في بنها"
   },
   en: {
     installShort: "📲 Install menu",
@@ -373,6 +376,9 @@ const TEXT = {
     credit: "Designed & developed by",
     switchTo: "ع",
     themeDark: "Dark mode",
-    themeLight: "Light mode"
+    themeLight: "Light mode",
+  scrollLeft: "Left",
+  scrollRight: "Right",
+  pageTitle: "Hero Chicken | Fresh chicken in Banha"
   }
 };
