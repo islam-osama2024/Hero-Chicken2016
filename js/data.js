@@ -110,19 +110,19 @@ const CATEGORIES = [
   {
     ar: "قطعيات أبيض سادة", en: "Plain white cuts", img: "images/breasts.jpg", icon: "🍖",
     items: [
-      { ar: "صدور بالعظم سادة", en: "Bone-in breasts", price: 150, unit: "kg", img: "images/breasts.jpg" },
+      { ar: "صدور بالعظم سادة", en: "Bone-in breasts", price: 170, unit: "kg", img: "images/breasts.jpg" },
       { ar: "صدور فص من غير عظم", en: "Boneless breast fillet", price: 200, unit: "kg", img: "images/boneless-breast.jpg" },
       { ar: "بانية سادة", en: "Plain breast cutlets", price: 200, unit: "kg", img: "images/plain-breast-cutlets.jpg" },
       { ar: "استريبس سادة", en: "Plain strips", price: 210, unit: "kg", img: "images/plain-strips.jpg" },
       { ar: "شاورما سادة صدور", en: "Plain breast shawarma", price: 210, unit: "kg", img: "images/plain-shawarma.jpg" },
       { ar: "شاورما سادة أوراك", en: "Plain thigh shawarma", price: 180, unit: "kg", img: "images/plain-shawarma.jpg" },
       { ar: "أجنحة سادة", en: "Plain wings", price: 70, unit: "kg", img: "images/plain-wings.jpg" },
-      { ar: "أوراك بالعضم سادة", en: "Bone-in thighs", price: 80, unit: "kg", img: "images/pieces.jpg" },
+      { ar: "أوراك بالعضم سادة", en: "Bone-in thighs", price: 85, unit: "kg", img: "images/pieces.jpg" },
       { ar: "أوراك مخلية سادة", en: "Boneless thighs", price: 185, unit: "kg", img: "images/boneless-thighs.jpg" },
       { ar: "دبابيس سادة", en: "Plain drumsticks", price: 125, unit: "kg", img: "images/plain-drumsticks.jpg" },
       { ar: "شيش صدور سادة", en: "Plain breast shish", price: 210, unit: "kg", img: "images/plain-shish.jpg" },
       { ar: "كبد", en: "Liver", price: 100, unit: "kg", img: "images/liver.jpg" },
-      { ar: "كبد وقوانص", en: "Liver & gizzards", price: 80, unit: "kg", img: "images/liver-gizzards.jpg" },
+      { ar: "كبد وقوانص", en: "Liver & gizzards", price: 90, unit: "kg", img: "images/liver-gizzards.jpg" },
       { ar: "رقبة", en: "Necks", price: 25, unit: "kg", img: "images/necks.jpg" },
       { ar: "هياكل", en: "Carcasses", price: 30, unit: "kg", img: "images/carcasses.jpg" },
       { ar: "أرجل دجاج", en: "Chicken feet", price: 25, unit: "kg", img: "images/chicken-feet.webp" }
