@@ -542,7 +542,7 @@ function renderPayPanel(o) {
 
 function renderDelivery() {
   const t = txt(), o = orderCalc();
-  $("modeDel").textContent = "🚚 " + t.deliveryMode;
+  $("modeDel").textContent = "🛵 " + t.deliveryMode;
   $("modePick").textContent = "🏪 " + t.pickupMode;
   $("modeDel").classList.toggle("is-on", o.del);
   $("modePick").classList.toggle("is-on", !o.del);
