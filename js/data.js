@@ -108,7 +108,7 @@ const CATEGORIES = [
     ]
   },
   {
-    ar: "قطعيات أبيض سادة", en: "Plain white cuts", img: "images/breasts.jpg", icon: "🍗",
+    ar: "قطعيات أبيض سادة", en: "Plain white cuts", img: "images/breasts.jpg", icon: "🍖",
     items: [
       { ar: "صدور بالعظم سادة", en: "Bone-in breasts", price: 150, unit: "kg", img: "images/breasts.jpg" },
       { ar: "صدور فص من غير عظم", en: "Boneless breast fillet", price: 200, unit: "kg", img: "images/boneless-breast.jpg" },
@@ -129,7 +129,7 @@ const CATEGORIES = [
     ]
   },
   {
-    ar: "مفروم", en: "Minced & processed", img: "images/natural-chicken-sausage.jpg", icon: "🌭",
+    ar: "مفروم", en: "Minced & processed", img: "images/natural-chicken-sausage.jpg", icon: "🥩",
     note: { ar: "لحم دجاج صافي بدون جلد", en: "Pure skinless chicken meat" },
     items: [
       { ar: "برجر فراخ سادة", en: "Plain chicken burger", price: 299, unit: "kg", img: "images/natural-chicken-burger.jpg" },
@@ -143,7 +143,7 @@ const CATEGORIES = [
     ]
   },
   {
-    ar: "بروست", en: "Broasted", img: "images/broasted-mix.jpg", icon: "🍟",
+    ar: "بروست", en: "Broasted", img: "images/broasted-mix.jpg", icon: "🍗",
     items: [
       { ar: "دبابيس بروست", en: "Broasted drumsticks", price: 270, unit: "kg", img: "images/broasted-drumsticks.jpg" },
       { ar: "بانية بروست", en: "Broasted cutlets", price: 299, unit: "kg", img: "images/broasted-cutlets.jpg" },
@@ -154,7 +154,7 @@ const CATEGORIES = [
     ]
   },
   {
-    ar: "تتبيلة حاتي تركي", en: "Turkish marinade", img: "images/turkish-marinated-shish.jpg", icon: "🥙",
+    ar: "تتبيلة حاتي تركي", en: "Turkish marinade", img: "images/turkish-marinated-shish.jpg", icon: "🧂",
     items: [
       { ar: "فرخة كاملة متبلة تركي", en: "Turkish marinated whole chicken", price: 220, unit: "kg", img: "images/turkish-marinated-whole-chicken.jpg", opts: ["cut"] },
       { ar: "أوراك بالعظم متبلة تركي", en: "Turkish marinated bone-in thighs", price: 199, unit: "kg", img: "images/turkish-marinated-bone-in-thighs.jpg" },
@@ -183,7 +183,7 @@ const CATEGORIES = [
     ]
   },
   {
-    ar: "تتبيلة سويت اند سور", en: "Sweet & sour marinade", img: "images/sweet-sour-wings.jpg", icon: "🍯",
+    ar: "تتبيلة سويت اند سور", en: "Sweet & sour marinade", img: "images/sweet-sour-wings.jpg", icon: "🍋",
     items: [
       { ar: "أجنحة سويت اند سور", en: "Sweet & sour wings", price: 170, unit: "kg", img: "images/sweet-sour-wings.jpg" },
       { ar: "دبابيس سويت اند سور", en: "Sweet & sour drumsticks", price: 250, unit: "kg", img: "images/sweet-sour-drumsticks.jpg" },
@@ -202,7 +202,7 @@ const CATEGORIES = [
     ]
   },
   {
-    ar: "صوصات", en: "Sauces", img: "images/natural-garlic-sauce.jpg", icon: "🥫",
+    ar: "صوصات", en: "Sauces", img: "images/natural-garlic-sauce.jpg", icon: "🫙",
     items: [
       { ar: "كاتشب طبيعي", en: "Natural ketchup", price: 45, unit: "box", img: "images/natural-ketchup.jpg" },
       { ar: "ثومية طبيعي", en: "Natural garlic sauce", price: 55, unit: "box", img: "images/natural-garlic-sauce.jpg" },  // ⚠ سعر تقديري
@@ -261,7 +261,7 @@ const TEXT = {
     offerNote: "لتأكيد محتويات العرض والكميات والتوافر، تواصل مع المحل قبل الطلب.",
     quickActions: "إجراءات سريعة",
     productOptions: "اختيارات الصنف",
-    tagline: "طبيعي - طازج - جاهز للطبخ 💪",
+    tagline: "طبيعي - طازج - جاهز للطبخ 🌿",
     kg: "كيلو", pc: "قطعة", tray: "طبق", box: "علبة", bag: "كيس", unit: "واحدة", pack: "عبوة",
     add: "أضف",
     askPrice: "اسأل عن السعر",
@@ -324,7 +324,7 @@ const TEXT = {
     offerNote: "Contact the shop to confirm offer contents, quantities and availability before ordering.",
     quickActions: "Quick actions",
     productOptions: "Product options",
-    tagline: "Natural - Fresh - Ready to cook 💪",
+    tagline: "Natural - Fresh - Ready to cook 🌿",
     kg: "kg", pc: "pc", tray: "tray", box: "box", bag: "bag", unit: "unit", pack: "pack",
     add: "Add",
     askPrice: "Ask for price",
