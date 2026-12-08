@@ -148,7 +148,7 @@ const CATEGORIES = [
       { ar: "دبابيس بروست", en: "Broasted drumsticks", price: 270, unit: "kg", img: "images/broasted-drumsticks.jpg" },
       { ar: "بانية بروست", en: "Broasted cutlets", price: 299, unit: "kg", img: "images/broasted-cutlets.jpg" },
       { ar: "صوابع جبنة موزاريلا", en: "Mozzarella cheese sticks", price: 270, unit: "kg", img: "images/mozzarella-sticks.jpg" },
-      { ar: "كوردن بلو فرنسي شوي", en: "French cordon bleu cordon (grilled)", price: 370, unit: "kg", img: "images/chicken-roll.jpg" },
+      { ar: "كوردن بلو فرنسي شوي", en: "French cordon bleu (grilled)", price: 370, unit: "kg", img: "images/chicken-roll.jpg" },
       { ar: "كوردن بلو فرنسي قلي", en: "French cordon bleu (fried)", price: 370, unit: "kg", img: "images/cordon-bleu.jpg" },
       { ar: "زنجر سبايسي", en: "Zinger (fried)", price: 299, unit: "kg", img: "images/spicy-zinger.jpg" }
     ]
