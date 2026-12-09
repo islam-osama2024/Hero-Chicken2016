@@ -232,5 +232,33 @@
   <!-- الأكواد (الخطوات الجاية): data.js فيه الأصناف ورقم الواتساب، main.js فيه المنطق -->
   <script src="js/data.js"></script>
   <script src="js/main.js?v=20261207"></script>
+
+  <!-- شبكة أمان: لو data.js ما وصلش (نت ضعيف أو السيرفر اتأخر) main.js بيقف عند أول سطر
+       والصفحة بتفضل فاضية. بنجرّب تحميله تاني، ولو فشل برضه بنطلّع زرار تحديث. -->
+  <script>
+    (function () {
+      if (typeof CONFIG !== "undefined") return;
+      function fail() {
+        if (document.getElementById("hcFail")) return;
+        var b = document.createElement("button");
+        b.id = "hcFail";
+        b.type = "button";
+        b.textContent = "المنيو مبيتحملش — اضغط للتحديث";
+        b.style.cssText = "position:fixed;inset:auto 16px 16px;z-index:9999;padding:14px 18px;border:0;border-radius:14px;font:600 16px/1.2 Cairo,sans-serif;background:#c0392b;color:#fff;box-shadow:0 8px 24px rgba(0,0,0,.25)";
+        b.onclick = function () { location.reload(); };
+        document.body.appendChild(b);
+      }
+      function load(src, ok, no) {
+        var s = document.createElement("script");
+        s.src = src;
+        s.onload = ok;
+        s.onerror = no || fail;
+        document.body.appendChild(s);
+      }
+      load("js/data.js?retry=" + Date.now(), function () {
+        load("js/main.js?v=20261207&retry=" + Date.now());
+      });
+    })();
+  </script>
 </body>
 </html>
