@@ -103,8 +103,8 @@ const CATEGORIES = [
       { ar: "فراخ هامر", en: "Hamer chicken", price: 120, unit: "kg", img: "images/hamer-chicken.jpg", opts: ["cut"] },
       { ar: "فراخ أبيض أورجانك", en: "Organic white chicken", price: 140, unit: "kg", img: "images/organic-white-chicken.jpg", opts: ["cut"] },
       { ar: "فراخ بلدي أورجانك", en: "Organic baladi chicken", price: 200, unit: "kg", img: "images/organic-baladi-chicken.jpg", opts: ["cut"] },
-      { ar: "بط فرنساوي", en: "French duck", price: 120, unit: "kg", img: "images/french-duck.jpg" },
-      { ar: "بط بلدي", en: "Baladi duck", price: 150, unit: "kg", img: "images/baladi-duck.jpg" }
+      { ar: "بط فرنساوي", en: "French duck", price: 90, unit: "kg", img: "images/french-duck.jpg" },
+      { ar: "بط بلدي", en: "Baladi duck", price: 165, unit: "kg", img: "images/baladi-duck.jpg" }
     ]
   },
   {
