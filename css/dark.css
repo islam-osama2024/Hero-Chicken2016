@@ -72,6 +72,8 @@
 :root[data-theme="dark"] .card__img {
   background: radial-gradient(circle, #243020, #151d13);
 }
+/* اسم الصنف وقت الهوفر على الديسكتوب: في الليلي الأخضر الغامق مش بيبان على الكارت */
+:root[data-theme="dark"] .card:hover .card__name { color: var(--gold-light); }
 :root[data-theme="dark"] .add-btn {
   background: transparent;
   border-color: #4a8f66;
