@@ -139,7 +139,7 @@ const CATEGORIES = [
       { ar: "مسحب فراخ سادة", en: "Plain pulled chicken", price: 330, unit: "kg", img: "images/natural-pulled-chicken.jpg" },
       { ar: "برجر فراخ بحشو الجبنة", en: "Cheese-stuffed chicken burger", price: 330, unit: "kg", img: "images/cheese-stuffed-chicken-burger.jpg" },
       { ar: "صدور مدخنة", en: "Smoked chicken breasts", price: 310, unit: "kg", img: "images/smoked-chicken-breasts.webp" },
-      { ar: "تشيكن بولز", en: "Chicken balls", price: 299, unit: "kg", img: "images/1-chicken-balls.jpg" }
+      { ar: "تشيكن بولز", en: "Chicken balls", price: 299, unit: "kg", img: "images/chicken-balls-shop-close.jpg" }
     ]
   },
   {
