@@ -99,7 +99,7 @@ const CATEGORIES = [
       { ar: "فراخ أبيض", en: "White chicken", price: 77, unit: "kg", img: "images/whole.jpg", opts: ["cut"] },
       { ar: "فراخ ساسو", en: "Sasso chicken", price: 130, unit: "kg", img: "images/sasso-chicken.jpg", opts: ["cut"] },
       { ar: "فراخ بلدي", en: "Baladi chicken", price: 140, unit: "kg", img: "images/grilled.jpg", opts: ["cut"] },
-      { ar: "فراخ روزي", en: "Rozi chicken", price: 140, unit: "kg", img: "images/ataqi-chicken.jpg", opts: ["cut"] },
+      { ar: "فراخ روزي", en: "Rozi chicken", price: 140, unit: "kg", img: "images/grilled.jpg", opts: ["cut"] },
       { ar: "فراخ هامر", en: "Hamer chicken", price: 120, unit: "kg", img: "images/hamer-chicken.jpg", opts: ["cut"] },
       { ar: "فراخ أبيض أورجانك", en: "Organic white chicken", price: 95, unit: "kg", img: "images/organic-white-chicken.jpg", opts: ["cut"] },
       { ar: "فراخ بلدي فلاحي أورجانيك", en: "Organic baladi farm chicken", price: 155, unit: "kg", img: "images/organic-baladi-chicken.jpg", opts: ["cut"] },
@@ -151,7 +151,7 @@ const CATEGORIES = [
       { ar: "كوردن بلو فرنسي شوي", en: "French cordon bleu (grilled)", price: 370, unit: "kg", img: "images/chicken-roll.jpg" },
       { ar: "كوردن بلو فرنسي كرسبي", en: "French cordon bleu (crispy)", price: 375, unit: "kg", img: "images/cordon-bleu.jpg" },
       { ar: "زنجر سبايسي", en: "Zinger (fried)", price: 310, unit: "kg", img: "images/spicy-zinger.jpg" },
-      { ar: "كتالوني فيليه", en: "Catalan fillet", price: 370, unit: "kg" },
+      { ar: "كتالوني فيليه", en: "Catalan fillet", price: 370, unit: "kg", img: "images/breaded-chicken-roll.jpg" },
       { ar: "استربس بروست", en: "Broasted strips", price: 330, unit: "kg", img: "images/plain-strips.jpg" }
     ]
   },
