@@ -52,6 +52,7 @@
   <link rel="stylesheet" href="css/dark.css">
   <link rel="stylesheet" href="css/upgrade.css">
   <link rel="stylesheet" href="css/motion.css">
+  <link rel="stylesheet" href="css/loyalty.css">
 </head>
 <body>
 
@@ -93,6 +94,18 @@
     <button class="chips-arrow chips-arrow--r" id="chipsR" type="button" aria-label="يمين">›</button>
   </div>
 
+
+  <!-- ========== كارت «نقاطي» (نظام نقاط العملاء) ========== -->
+  <div class="ptscta-wrap" id="pointsCtaWrap">
+    <button class="ptscta" id="pointsCta" type="button" aria-controls="pointsPage">
+      <span class="ptscta__ico" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#e8c75a" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3.2" y="9" width="17.6" height="11.4" rx="2.2"/><path d="M2.4 9h19.2"/><path d="M12 9v11.4"/><path d="M12 9c-1.2-3.2-3-4.6-4.8-3.9-1.6.6-1.9 2.4-.4 3.3 1 .6 3.2.6 5.2.6z"/><path d="M12 9c1.2-3.2 3-4.6 4.8-3.9 1.6.6 1.9 2.4.4 3.3-1 .6-3.2.6-5.2.6z"/></svg>
+      </span>
+      <span class="ptscta__txt"><b>نقاطي</b><i>اعرف رصيدك والكاش باك اللي معاك</i></span>
+      <span class="ptscta__arrow" aria-hidden="true">‹</span>
+    </button>
+  </div>
+
   <!-- ========== عرض التوصيل المجاني ========== -->
   <section class="free-del" id="freeDel" aria-live="polite">
     <div class="free-del__icon" aria-hidden="true">🛵</div>
@@ -113,6 +126,28 @@
 
   <!-- ========== المنيو: الأقسام والأصناف (JS هيملاها) ========== -->
   <main class="menu" id="menu"><div class="sk-wrap" aria-hidden="true"><i class="sk sk-title"></i><div class="sk-grid"><div class="sk-card"><i class="sk sk-img"></i><i class="sk sk-line"></i><i class="sk sk-pill"></i><i class="sk sk-btn"></i></div><div class="sk-card"><i class="sk sk-img"></i><i class="sk sk-line"></i><i class="sk sk-pill"></i><i class="sk sk-btn"></i></div><div class="sk-card"><i class="sk sk-img"></i><i class="sk sk-line"></i><i class="sk sk-pill"></i><i class="sk sk-btn"></i></div><div class="sk-card"><i class="sk sk-img"></i><i class="sk sk-line"></i><i class="sk sk-pill"></i><i class="sk sk-btn"></i></div></div></div></main>
+
+
+  <!-- ========== صفحة النقاط (بتظهر لما تدوس على كارت نقاطي) ========== -->
+  <section class="pts" id="pointsPage" aria-labelledby="ptsTitle">
+    <button class="pts__back" id="ptsBack" type="button">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>
+      رجوع للمنيو
+    </button>
+
+    <div class="pts__head">
+      <h2 class="pts__title" id="ptsTitle">نقاطي</h2>
+      <p class="pts__sub">اكتب رقم تليفونك وشوف نقاطك والكاش باك اللي معاك</p>
+    </div>
+
+    <form class="pts__form" id="ptsForm" autocomplete="off" novalidate>
+      <input id="ptsPhone" type="tel" inputmode="numeric" placeholder="01xxxxxxxxx" aria-label="رقم التليفون">
+      <button class="pts__btn" type="submit">اعرض نقاطي</button>
+    </form>
+    <p class="pts__hint" id="ptsHint" role="status"></p>
+
+    <div id="ptsResult"></div>
+  </section>
 
   <!-- ========== الفوتر: السوشيال والتواصل وبيانات المشروع (JS بيملاه) ========== -->
   <footer class="footer">
@@ -232,6 +267,10 @@
   <!-- الأكواد (الخطوات الجاية): data.js فيه الأصناف ورقم الواتساب، main.js فيه المنطق -->
   <script src="js/data.js"></script>
   <script src="js/main.js?v=20261207"></script>
+
+  <!-- نظام نقاط العملاء: طبقة البيانات (محلي أو Firebase) + صفحة النقاط -->
+  <script src="js/loyalty-data.js"></script>
+  <script src="js/loyalty.js"></script>
 
   <!-- شبكة أمان: لو data.js ما وصلش (نت ضعيف أو السيرفر اتأخر) main.js بيقف عند أول سطر
        والصفحة بتفضل فاضية. بنجرّب تحميله تاني، ولو فشل برضه بنطلّع زرار تحديث. -->

@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>لوحة إدارة النقاط | دجاج هيرو</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#1a4d2e">
+  <link rel="icon" type="image/png" href="icons/icon-192.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&amp;display=swap" rel="stylesheet">
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem("hc-theme");
+        if (t) document.documentElement.dataset.theme = t;
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/dark.css">
+  <link rel="stylesheet" href="css/loyalty.css">
+</head>
+<body class="adm">
+
+<!-- ========== شاشة الدخول ========== -->
+<div class="adm__login" id="loginView">
+  <div class="adm__card">
+    <img src="images/opt/logo.png" alt="Hero Chicken">
+    <h1>لوحة إدارة النقاط</h1>
+    <p>دخول للمسؤول بس — الصفحة مش مربوطة بالمنيو</p>
+    <form id="loginForm" autocomplete="on">
+      <label for="em">الإيميل</label>
+      <input id="em" type="email" dir="ltr" autocomplete="username" placeholder="admin@herochicken.com">
+      <label for="pw">الباسورد</label>
+      <input id="pw" type="password" dir="ltr" autocomplete="current-password" placeholder="••••••••">
+      <button type="submit" id="loginBtn">دخول</button>
+      <div class="adm__err" id="loginErr"></div>
+      <small id="loginNote"></small>
+    </form>
+  </div>
+</div>
+
+<!-- ========== اللوحة ========== -->
+<div id="dashView" class="hidden">
+  <div class="adm__bar">
+    <img src="images/opt/logo.png" alt="">
+    <div><b>لوحة إدارة النقاط</b><span>HERO CHICKEN</span></div>
+    <button class="adm__out" id="logoutBtn" type="button">خروج</button>
+  </div>
+
+  <div class="adm__wrap">
+    <div class="adm__stats">
+      <div class="adm__stat"><b id="stCustomers">0</b><span>عميل</span></div>
+      <div class="adm__stat"><b id="stPoints">0</b><span>نقطة مستحقة</span></div>
+      <div class="adm__stat"><b id="stVip">0</b><span>عميل VIP</span></div>
+    </div>
+
+    <div class="adm__tools">
+      <input class="adm__search" id="admSearch" type="search" placeholder="دوّر بالاسم أو الرقم" autocomplete="off">
+      <button class="adm__add" id="addBtn" type="button">+ عميل</button>
+    </div>
+
+    <form class="adm__ed hidden" id="addForm" autocomplete="off">
+      <div class="adm__edrow">
+        <div>
+          <label for="newName">اسم العميل</label>
+          <input id="newName" type="text" placeholder="مثال: إلياس إسلام" required>
+        </div>
+        <div>
+          <label for="newPhone">رقم الموبايل</label>
+          <input id="newPhone" type="tel" dir="ltr" placeholder="01xxxxxxxxx" required>
+        </div>
+      </div>
+      <div class="adm__edrow">
+        <div>
+          <label for="newSpend">إجمالي المشتريات (ج.م)</label>
+          <input id="newSpend" type="number" min="0" step="1" placeholder="0" value="0">
+        </div>
+        <div>
+          <label for="newPoints">النقاط (فاضي = تتحسب تلقائي)</label>
+          <input id="newPoints" type="number" min="0" step="1" placeholder="تلقائي">
+        </div>
+      </div>
+      <div class="adm__photo">
+        <div class="adm__av" id="newAv">؟</div>
+        <label for="newPhoto">صورة العميل<input type="file" id="newPhoto" accept="image/*"></label>
+        <button class="adm__cancel" type="button" id="newPhotoClear">مسح</button>
+      </div>
+      <label class="adm__chk"><input type="checkbox" id="newVip"> VIP</label>
+      <label class="adm__chk"><input type="checkbox" id="newStar"> عميل مميز (نجمة)</label>
+      <div class="adm__edact">
+        <button class="adm__save" type="submit">حفظ العميل</button>
+        <button class="adm__cancel" type="button" id="addCancel">إلغاء</button>
+      </div>
+    </form>
+
+    <div class="adm__list" id="admList"></div>
+    <p class="adm__note" id="modeNote"></p>
+  </div>
+</div>
+
+<script src="js/loyalty-data.js"></script>
+<script src="js/admin.js"></script>
+</body>
+</html>
