@@ -102,8 +102,10 @@
     if (vip) h += '<span class="adm__badge">VIP</span>';
     h += "</b><span>" + esc(c.phone) + "</span></div>";
     h += '<div class="adm__pts"><b>' + H.money(c.points) + "</b><span>نقطة</span></div>";
+    h += '<div class="adm__acts">';
     h += '<button class="adm__edit" type="button" data-link="' + esc(c.key) + '" title="انسخ لينك كارت العميل">لينك</button>';
     h += '<button class="adm__edit" type="button" data-edit="' + esc(c.id) + '">تعديل</button>';
+    h += "</div>";
     h += "</div>";
     if (editingId === c.id) h += editorHtml(c);
     h += "</div>";
