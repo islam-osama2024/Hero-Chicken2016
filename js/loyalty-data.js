@@ -7,8 +7,11 @@
    القواعد: كل 100 جنيه مشتريات = نقطة • النقطة = 1 جنيه كاش باك
             VIP = إجمالي مشتريات فوق 3000 جنيه
 
-   ملاحظة: مفيش أي مفتاح أو config جوه الملف ده. المفاتيح بتتقرا
-   من js/firebase-config.js (مش مرفوع على git - شوف firebase-config.example.js).
+   شكل العميل:
+     id    كود العرض اللي بيظهر على الكارت (HC-1001)
+     key   مفتاح عشوائي طويل — هو نفسه رقم المستند في Firestore،
+           وبيه العميل يقدر يفتح كارته من لينك خاص (?k=...) من غير
+           ما حد تاني يعرف يقرا كارت مش بتاعه.
    ========================================================= */
 (function (global) {
   "use strict";
@@ -16,8 +19,9 @@
   var RULES = { egpPerPoint: 100, pointValue: 1, vipFrom: 3000 };
   var LS_KEY = "hc-loyalty-v1";
   var COLLECTION = "customers";
+  var KEY_LEN = 20;
 
-  /* ---------- بيانات تجريبية (بتتزرع أول مرة بس) ---------- */
+  /* ---------- بيانات تجريبية (للمعاينة المحلية بس) ---------- */
   var SEED = [
     { id: "HC-1001", name: "إلياس إسلام", phone: "01021771120", spend: 12480, points: 124, vip: true, star: true, photo: "", since: "2025" },
     { id: "HC-1002", name: "محمود سيد", phone: "01123456789", spend: 3420, points: 34, vip: true, star: false, photo: "", since: "2025" },
@@ -28,6 +32,7 @@
 
   /* ---------- أدوات ---------- */
   var AR_DIGITS = "٠١٢٣٤٥٦٧٨٩";
+  var KEY_CHARS = "abcdefghijkmnopqrstuvwxyzABCDEFGHJKLMNPQRSTUVWXYZ23456789";
 
   function normalizePhone(value) {
     var v = String(value == null ? "" : value);
@@ -55,7 +60,6 @@
   function initial(name) {
     var s = String(name || "").trim();
     if (!s) return "؟";
-    // الألف بأشكالها بتبان زي علامة تعجب في الدايره، فبنوحدها
     return s.charAt(0).replace(/[إأآٱ]/, "ا");
   }
 
@@ -69,11 +73,29 @@
     return "HC-" + Date.now().toString().slice(-6);
   }
 
+  // مفتاح عشوائي طويل (20 حرف) — بيبقى رقم المستند، ومينفعش يتخمّن
+  function newKey() {
+    var out = "";
+    var buf = null;
+    try {
+      buf = new Uint32Array(KEY_LEN);
+      if (global.crypto && global.crypto.getRandomValues) global.crypto.getRandomValues(buf);
+      else buf = null;
+    } catch (e) { buf = null; }
+    for (var i = 0; i < KEY_LEN; i++) {
+      var n = buf ? buf[i] : Math.floor(Math.random() * 4294967296);
+      out += KEY_CHARS.charAt(n % KEY_CHARS.length);
+    }
+    return out;
+  }
+
   function clean(c) {
     var spend = Number(c.spend) || 0;
     var pts = c.points == null || c.points === "" ? pointsFromSpend(spend) : Math.max(0, Math.floor(Number(c.points) || 0));
+    var id = String(c.id || c.code || "").trim();
     return {
-      id: c.id,
+      id: id,
+      key: String(c.key || "").trim() || id,   // بيانات قديمة من غير مفتاح: المفتاح = الكود
       name: String(c.name || "").trim(),
       phone: normalizePhone(c.phone),
       spend: spend,
@@ -85,6 +107,15 @@
     };
   }
 
+  function findRef(list, ref) {
+    var r = String(ref || "");
+    var hit = null;
+    (list || []).forEach(function (c) {
+      if (!hit && (c.id === r || c.key === r)) hit = c;
+    });
+    return hit;
+  }
+
   /* ---------- مخزن محلي (localStorage) ---------- */
   function localStore() {
     function read() {
@@ -92,7 +123,7 @@
         var raw = localStorage.getItem(LS_KEY);
         if (!raw) return null;
         var list = JSON.parse(raw);
-        return Array.isArray(list) ? list : null;
+        return Array.isArray(list) ? list.map(clean) : null;
       } catch (e) { return null; }
     }
     function write(list) {
@@ -112,16 +143,22 @@
         var hit = all().filter(function (c) { return c.phone === p; })[0] || null;
         return Promise.resolve(hit);
       },
+      findByKey: function (key) {
+        var k = String(key || "");
+        var hit = all().filter(function (c) { return c.key === k; })[0] || null;
+        return Promise.resolve(hit);
+      },
       save: function (cust) {
         var list = all();
         var i = -1;
-        list.forEach(function (c, k) { if (c.id === cust.id) i = k; });
+        list.forEach(function (c, k) { if (c.key === cust.key || c.id === cust.id) i = k; });
         if (i > -1) list[i] = cust; else list.unshift(cust);
         write(list);
         return Promise.resolve(cust);
       },
-      remove: function (id) {
-        write(all().filter(function (c) { return c.id !== id; }));
+      remove: function (key) {
+        var k = String(key || "");
+        write(all().filter(function (c) { return c.key !== k && c.id !== k; }));
         return Promise.resolve(true);
       },
       signIn: function () { signedIn = true; return Promise.resolve({ email: "preview@local" }); },
@@ -151,7 +188,14 @@
       });
     }
 
-    function docRef(id) { return FS.doc(db, COLLECTION, id); }
+    function docRef(key) { return FS.doc(db, COLLECTION, String(key)); }
+
+    function fromDoc(d) {
+      var data = d.data() || {};
+      data.key = d.id;              // رقم المستند = المفتاح
+      if (!data.id) data.id = data.code || d.id;
+      return clean(data);
+    }
 
     return {
       mode: "firebase",
@@ -159,7 +203,7 @@
       list: function () {
         return FS.getDocs(FS.collection(db, COLLECTION)).then(function (snap) {
           var out = [];
-          snap.forEach(function (d) { out.push(clean(Object.assign({ id: d.id }, d.data()))); });
+          snap.forEach(function (d) { out.push(fromDoc(d)); });
           out.sort(function (a, b) { return (b.spend || 0) - (a.spend || 0); });
           return out;
         });
@@ -169,25 +213,38 @@
         var q = FS.query(FS.collection(db, COLLECTION), FS.where("phone", "==", p), FS.limit(1));
         return FS.getDocs(q).then(function (snap) {
           var hit = null;
-          snap.forEach(function (d) { hit = clean(Object.assign({ id: d.id }, d.data())); });
+          snap.forEach(function (d) { hit = fromDoc(d); });
           return hit;
+        });
+      },
+      findByKey: function (key) {
+        var k = String(key || "");
+        if (!k) return Promise.resolve(null);
+        return FS.getDoc(docRef(k)).then(function (d) {
+          return d.exists() ? fromDoc(d) : null;
+        }).catch(function (err) {
+          if (global.console && console.warn) console.warn("[loyalty] findByKey:", err && err.code);
+          return null;
         });
       },
       save: function (cust) {
         var data = clean(cust);
+        var key = data.key;
+        delete data.key;            // المفتاح هو رقم المستند، مش حقل جواه
+        data.code = data.id;        // كود العرض محفوظ باسم code
         delete data.id;
-        return FS.setDoc(docRef(cust.id), data, { merge: true }).then(function () { return cust; });
+        return FS.setDoc(docRef(key), data, { merge: true }).then(function () { return cust; });
       },
-      remove: function (id) {
-        return FS.deleteDoc(docRef(id)).then(function () { return true; });
+      remove: function (key) {
+        return FS.deleteDoc(docRef(key)).then(function () { return true; });
       },
       signIn: function (email, password) {
         return AU.signInWithEmailAndPassword(auth, email, password).then(function (cred) {
-          return { email: cred.user.email };
+          return { email: cred.user.email, uid: cred.user.uid };
         });
       },
       signOut: function () { return AU.signOut(auth); },
-      user: function () { return Promise.resolve(auth.currentUser ? { email: auth.currentUser.email } : null); }
+      user: function () { return Promise.resolve(auth.currentUser ? { email: auth.currentUser.email, uid: auth.currentUser.uid } : null); }
     };
   }
 
@@ -216,7 +273,6 @@
       if (!usable) return localStore();
       var fb = firebaseStore(cfg);
       return fb.ready.then(function () { return fb; }).catch(function (err) {
-        // لو الـ config غلط أو الشبكة قاطعة، منقفش الصفحة: نكمل محلي
         if (global.console && console.warn) console.warn("[loyalty] Firebase مش اشتغل، هنشتغل محلي:", err && err.message);
         return localStore();
       });
@@ -234,10 +290,12 @@
     mode: function () { return store().then(function (s) { return s.mode; }); },
     list: function () { return store().then(function (s) { return s.list(); }); },
     findByPhone: function (phone) { return store().then(function (s) { return s.findByPhone(phone); }); },
+    findByKey: function (key) { return store().then(function (s) { return s.findByKey(key); }); },
     add: function (data) {
       return API.list().then(function (list) {
         var cust = clean({
           id: newId(list),
+          key: newKey(),
           name: data.name,
           phone: data.phone,
           spend: data.spend || 0,
@@ -250,18 +308,24 @@
         return store().then(function (s) { return s.save(cust); });
       });
     },
-    update: function (id, patch) {
+    update: function (ref, patch) {
       return API.list().then(function (list) {
-        var found = list.filter(function (c) { return c.id === id; })[0];
+        var found = findRef(list, ref);
         if (!found) return null;
-        var merged = clean(Object.assign({}, found, patch, { id: id }));
+        var merged = clean(Object.assign({}, found, patch, { id: found.id, key: found.key }));
         return store().then(function (s) { return s.save(merged); });
       });
     },
-    setPoints: function (id, points) {
-      return API.update(id, { points: points });
+    setPoints: function (ref, points) {
+      return API.update(ref, { points: points });
     },
-    remove: function (id) { return store().then(function (s) { return s.remove(id); }); },
+    remove: function (ref) {
+      return API.list().then(function (list) {
+        var found = findRef(list, ref);
+        var key = found ? found.key : ref;
+        return store().then(function (s) { return s.remove(key); });
+      });
+    },
     signIn: function (email, password) { return store().then(function (s) { return s.signIn(email, password); }); },
     signOut: function () { return store().then(function (s) { return s.signOut(); }); },
     user: function () { return store().then(function (s) { return s.user(); }); },
@@ -280,7 +344,8 @@
       pointsFromSpend: pointsFromSpend,
       isVip: isVip,
       money: money,
-      initial: initial
+      initial: initial,
+      newKey: newKey
     }
   };
 

@@ -102,11 +102,28 @@
     if (vip) h += '<span class="adm__badge">VIP</span>';
     h += "</b><span>" + esc(c.phone) + "</span></div>";
     h += '<div class="adm__pts"><b>' + H.money(c.points) + "</b><span>نقطة</span></div>";
+    h += '<button class="adm__edit" type="button" data-link="' + esc(c.key) + '" title="انسخ لينك كارت العميل">لينك</button>';
     h += '<button class="adm__edit" type="button" data-edit="' + esc(c.id) + '">تعديل</button>';
     h += "</div>";
     if (editingId === c.id) h += editorHtml(c);
     h += "</div>";
     return h;
+  }
+
+  /* ---------- لينك كارت العميل ---------- */
+  function cardLink(key) {
+    var base = location.origin + location.pathname.replace(/[^/]*$/, "");
+    return base + "index.html?points=1&k=" + encodeURIComponent(key || "");
+  }
+
+  function copyLink(key) {
+    var url = cardLink(key);
+    var done = function () { alert("اتنسخ لينك الكارت. ابعته للعميل على واتساب، وهو بيفتح كارته من غير ما يكتب رقمه."); };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(url).then(done).catch(function () { window.prompt("انسخ اللينك:", url); });
+      return;
+    }
+    window.prompt("انسخ اللينك:", url);
   }
 
   function renderList() {
@@ -223,12 +240,16 @@
 
   /* ---------- تعديل / حذف / صورة ---------- */
   $("admList").addEventListener("click", function (e) {
-    var t = e.target.closest("[data-edit],[data-cancel],[data-del],[data-clear-photo]");
+    var t = e.target.closest("[data-edit],[data-cancel],[data-del],[data-clear-photo],[data-link]");
     if (!t) return;
 
     if (t.dataset.edit) {
       editingId = editingId === t.dataset.edit ? null : t.dataset.edit;
       renderList();
+      return;
+    }
+    if (t.dataset.link) {
+      copyLink(t.dataset.link);
       return;
     }
     if (t.dataset.cancel) {
