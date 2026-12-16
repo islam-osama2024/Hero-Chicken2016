@@ -516,11 +516,14 @@ const PAY_INSTA_T = {
 function orderCalc() {
   const { total, hasUnpriced } = cartLines(), a = AREAS[areaIdx], del = mode === "delivery";
   const min = del ? (a.min ?? CONFIG.delivery.minOrder) : 0;
-  const fee = del ? a.fee : 0;                                   // null = بتتحدد عند التأكيد
-  return { total, hasUnpriced, a, del, min, fee, grand: total + (fee || 0), left: min - total,
-           blocked: del && !hasUnpriced && total < min, pending: hasUnpriced || (del && fee === null) };
+  const FREE_OVER = CONFIG.delivery.freeOver ?? 1000;
+  // توصيل مجاني لو الطلب فوق الحد — بس لما كل الأصناف ليها سعر (الإجمالي يكون كامل)
+  const freeDel = del && !hasUnpriced && total > FREE_OVER;
+  const fee = del ? (freeDel ? 0 : a.fee) : 0;                   // null = بيبدأ من رقم وبيتحدد حسب المسافة
+  return { total, hasUnpriced, a, del, min, fee, freeDel, grand: total + (fee || 0), left: min - total,
+           blocked: del && !hasUnpriced && total < min, pending: hasUnpriced || (del && !freeDel && fee === null) };
 }
-const feeText = (a) => a.fee === null ? txt().feeLater : a.fee ? money(a.fee) : txt().free;
+const feeText = (a, o) => (o && o.freeDel) ? txt().free : a.fee === null ? txt().feeLater : a.fee ? money(a.fee) : txt().free;
 
 const PAY_LOGOS = [
   { match: "فودافون", svg: `<svg viewBox="4.6 18.3 34.8 34.9" aria-hidden="true"><path fill-rule="evenodd" fill="#e60000" d="m4.6 35.7c0-9.6 7.8-17.4 17.4-17.4 9.5 0 17.3 7.8 17.3 17.4 0 9.7-7.8 17.5-17.3 17.5-9.6 0-17.4-7.8-17.4-17.5zm7.7-0.9c0.1 6.6 5 10.7 9.8 10.7 5.9-0.1 9.4-4.9 9.3-9.4 0-4.4-2.4-7.6-7.7-8.9 0 0 0-0.1 0-0.3 0-3.3 2.5-6.3 5.7-6.9-0.3-0.1-0.8-0.2-1.3-0.2-3.6 0.1-7.6 1.6-10.5 4-2.9 2.5-5.3 6.7-5.3 11z"/></svg>` },
@@ -558,10 +561,10 @@ function renderDelivery() {
   $("locBtn").textContent = t.locate;
   $("locStatus").textContent = { none: "", wait: t.locWait, ok: t.locOk, fail: t.locFail }[locState];
   $("feeRows").innerHTML = `<div class="fee-row"><span>${t.subtotal}</span><span>${money(o.total)}</span></div>` +
-    (o.del ? `<div class="fee-row"><span>${t.deliveryFee}</span><span>${feeText(o.a)}</span></div>` : "");
+    (o.del ? `<div class="fee-row"><span>${t.deliveryFee}</span><span>${feeText(o.a, o)}</span></div>` : "");
   $("totalLabel").textContent = o.hasUnpriced ? t.knownAmount : o.pending ? t.totalBeforeDelivery : t.total;
   $("totalValue").textContent = money(o.grand);
-  $("cartNote").textContent = [o.hasUnpriced ? t.unpricedNote : "", o.del && o.fee === null ? t.deliveryPending : ""].filter(Boolean).join(" ");
+  $("cartNote").textContent = [o.hasUnpriced ? t.unpricedNote : "", o.freeDel ? t.freeHit : "", o.del && !o.freeDel && o.fee === null ? t.deliveryPending : ""].filter(Boolean).join(" ");
   $("formMsg").textContent = o.blocked ? t.minMsg.replace("{min}", money(o.min)).replace("{left}", money(o.left)) : "";
   $("hoursNote").textContent = isOpenNow() ? "" : `${t.closedNote} ${fmtTime(CONFIG.hours.open)}`;
   $("paySec").hidden = !PAYS.length;
@@ -638,11 +641,12 @@ function sendOrder() {
     (l.sub === null ? ` (${t.askPrice})` : ` = ${money(l.sub)}`) + (l.note ? `\n   📝 ${l.note}` : "")
   ).join("\n");
   msg += "\n\n" + (o.del
-    ? `🚚 *${t.deliveryMode}* — ${o.a[lang]}` + (o.fee === null ? ` (${t.deliveryFee}: ${t.feeLater})` : o.fee ? ` (${t.deliveryFee}: ${money(o.fee)})` : "")
+    ? `🚚 *${t.deliveryMode}* — ${o.a[lang]}` + (o.freeDel ? ` (${t.deliveryFee}: ${t.free})` : o.fee === null ? ` (${t.deliveryFee}: ${t.feeLater})` : o.fee ? ` (${t.deliveryFee}: ${money(o.fee)})` : "")
     : `🏪 *${t.pickupMode}*`);
   msg += `\n*${(o.hasUnpriced ? t.knownAmount : o.pending ? t.subtotal : t.total)}:* ${money(o.grand)}`;
   if (o.hasUnpriced) msg += `\n${t.unpricedNote}`;
-  if (o.del && o.fee === null) msg += `\n${t.deliveryPending}`;
+  if (o.freeDel) msg += `\n${t.freeHit}`;
+  if (o.del && !o.freeDel && o.fee === null) msg += `\n${t.deliveryPending}`;
   if (PAYS.length) msg += `\n💵 ${t.payTitle}: ${PAYS[payIdx][lang]}`;
   if (o.del && geo) msg += `\n📍 https://maps.google.com/?q=${geo.lat},${geo.lng}`;
   if (!isOpenNow()) msg += `\n⏰ ${t.offHours}`;

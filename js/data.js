@@ -14,9 +14,12 @@ const CONFIG = {
   // مواعيد العمل (24:00 = 12 بالليل). المنطقة الزمنية مصر.
   hours: { open: "09:00", close: "23:00", tz: "Africa/Cairo" },
 
-  // التوصيل: لكل منطقة fee (رسوم التوصيل، null = بتتحدد عند التأكيد) و min (الحد الأدنى للطلب)
+  // التوصيل: لكل منطقة fee (رسوم التوصيل، null = يبدأ من ٣٠ جنيه وبيتحدد حسب المسافة) و min (الحد الأدنى للطلب)
+  // freeOver: الطلب فوق الرقم ده = التوصيل مجاني
   delivery: {
     minOrder: 30,                                   // الحد الأدنى الافتراضي
+    freeOver: 1000,                                 // الطلب فوق الرقم ده = توصيل مجاني
+    startFee: 30,                                   // التوصيل يبدأ من كام (حسب المسافة)
     areas: [
       { ar: "بنها", en: "Benha", fee: null, min: 30 },
       { ar: "خارج بنها", en: "Outside Benha", fee: null, min: 30 }
@@ -253,8 +256,9 @@ const TEXT = {
     whatsappContact: "تواصل على واتساب",
     knownAmount: "المبلغ المحسوب",
     fdKicker: "🔥 عرض خاص", fdTitle: "توصيل مجاني فوق 1000 جنيه", fdSub: "اطلب بأكتر من 1000 ج والدليفري علينا",
-    deliveryHint: "🛵 التوصيل داخل بنها من 10 لـ 20 دقيقة • الرسوم عند التأكيد",
+    deliveryHint: "🛵 التوصيل داخل بنها من 10 لـ 20 دقيقة • يبدأ من ٣٠ جنيه",
     deliveryPending: "المبلغ لا يشمل التوصيل. هنأكد الرسوم والإجمالي النهائي معاك على واتساب قبل تأكيد الطلب.",
+    freeHit: "🎉 توصيل مجاني — طلبك فوق 1000 جنيه",
     offersTitle: "🔥 عروض الويك إند",
     offerDetails: "شوف التفاصيل",
     offerNote: "لتأكيد محتويات العرض والكميات والتوافر، تواصل مع المحل قبل الطلب.",
@@ -285,7 +289,7 @@ const TEXT = {
     area: "المنطقة", locate: "📍 حدد موقعي على الخريطة",
     locWait: "جاري تحديد موقعك...", locOk: "✓ تم تحديد موقعك وهيتبعت مع الطلب",
     locFail: "ماقدرناش نحدد الموقع، اكتب العنوان بالتفصيل",
-    subtotal: "مجموع الأصناف", deliveryFee: "رسوم التوصيل", feeLater: "بتتحدد عند التأكيد", free: "مجاني",
+    subtotal: "مجموع الأصناف", deliveryFee: "رسوم التوصيل", feeLater: "يبدأ من ٣٠ جنيه حسب المسافة", free: "مجاني",
     minMsg: "الحد الأدنى للطلب {min}، فاضل {left}",
     needInfo: "من فضلك اكتب رقم الموبايل والعنوان",
     openNow: "مفتوح الآن", closedNow: "مغلق الآن", until: "حتى", opensAt: "نفتح",
@@ -319,8 +323,9 @@ const TEXT = {
     whatsappContact: "Chat on WhatsApp",
     knownAmount: "Known amount",
     fdKicker: "🔥 Special offer", fdTitle: "Free delivery over 1000 EGP", fdSub: "Order above 1000 EGP and delivery is on us",
-    deliveryHint: "🛵 Delivery inside Benha in 10–20 minutes • Fee confirmed later",
+    deliveryHint: "🛵 Delivery inside Benha in 10–20 minutes • From 30 EGP",
     deliveryPending: "Delivery is not included. The fee and final total will be confirmed with you on WhatsApp before the order is confirmed.",
+    freeHit: "🎉 Free delivery — your order is over 1000 EGP",
     offersTitle: "🔥 Weekend offers",
     offerDetails: "View details",
     offerNote: "Contact the shop to confirm offer contents, quantities and availability before ordering.",
@@ -351,7 +356,7 @@ const TEXT = {
     area: "Area", locate: "📍 Share my location",
     locWait: "Getting your location...", locOk: "✓ Location saved, it will be sent with the order",
     locFail: "Couldn't get your location, please write the full address",
-    subtotal: "Items total", deliveryFee: "Delivery fee", feeLater: "confirmed later", free: "Free",
+    subtotal: "Items total", deliveryFee: "Delivery fee", feeLater: "from 30 EGP depending on distance", free: "Free",
     minMsg: "Minimum order is {min}, {left} to go",
     needInfo: "Please enter your phone number and address",
     openNow: "Open now", closedNow: "Closed now", until: "until", opensAt: "opens",
