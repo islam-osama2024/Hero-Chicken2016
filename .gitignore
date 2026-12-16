@@ -1,0 +1,6 @@
+# مفاتيح Firebase بتتقرا من js/firebase-config.js (شوف firebase-config.example.js)
+js/firebase-config.js
+
+# ملفات النظام
+.DS_Store
+Thumbs.db
