@@ -452,10 +452,10 @@ function renderCart() {
   $("cartList").innerHTML = lines.map((l) =>
     `<div class="cart-row">
        <div class="cart-row__name">${l.name}${l.extra.length ? `<small>${l.extra.join(" • ")}</small>` : ""}${l.note ? `<small>📝 ${esc(l.note)}</small>` : ""}</div>
-       <span>${fmt(l.qty)} ${l.unit}</span>
-       <span>${l.sub === null ? "—" : money(l.sub)}</span>
+       <span class="cart-row__price">${l.sub === null ? "—" : `${money(l.sub)} <small>/ ${l.unit}</small>`}</span>
        <div class="qty">
          <button type="button" data-action="cdec" data-idx="${l.idx}" aria-label="-">−</button>
+         <span class="qty__n">${fmt(l.qty)}</span>
          <button type="button" data-action="cinc" data-idx="${l.idx}" aria-label="+">+</button>
        </div>
      </div>`).join("");

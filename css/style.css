@@ -296,14 +296,26 @@ button:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
 .cart-row {
   display: flex;
   justify-content: space-between;
-  align-items: center;
+  align-items: flex-start;
   gap: 8px;
   padding: 8px 0;
   border-bottom: 1px solid #eee;
   font-size: 14px;
 }
 .cart-row__name { flex: 1; font-weight: 700; }
-.cart-row .qty { width: auto; }
+.cart-row__price { white-space: nowrap; line-height: 17px; }
+.cart-row__price small { font-size: 11px; font-weight: 400; color: #777; }
+/* الاستيبر جوه السلة: − الكمية + في سطر واحد، ومتوسّط على أول سطر من اسم الصنف */
+.cart-row .qty {
+  width: auto;
+  align-self: flex-start;
+  margin-top: -7px;
+  padding: 2px;
+  border-radius: 999px;
+  gap: 0;
+}
+.cart-row .qty button { width: 26px; height: 26px; font-size: 19px; padding: 0; line-height: 1; }
+.qty__n { min-width: 16px; padding: 0 2px; text-align: center; font-size: 14px; font-weight: 800; }
 
 .cart-total {
   display: flex;
