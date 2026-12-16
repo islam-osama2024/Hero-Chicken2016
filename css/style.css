@@ -303,8 +303,7 @@ button:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
   font-size: 14px;
 }
 .cart-row__name { flex: 1; font-weight: 700; }
-.cart-row__price { white-space: nowrap; line-height: 17px; }
-.cart-row__price small { font-size: 11px; font-weight: 400; color: #777; }
+.cart-row__price { white-space: nowrap; line-height: 17px; font-weight: 700; }
 /* الاستيبر جوه السلة: − الكمية + في سطر واحد، ومتوسّط على أول سطر من اسم الصنف */
 .cart-row .qty {
   width: auto;
