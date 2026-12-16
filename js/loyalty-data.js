@@ -19,7 +19,7 @@
 
   /* ---------- بيانات تجريبية (بتتزرع أول مرة بس) ---------- */
   var SEED = [
-    { id: "HC-1001", name: "إلياس إسلام", phone: "01098765432", spend: 12480, points: 124, vip: true, star: true, photo: "", since: "2025" },
+    { id: "HC-1001", name: "إلياس إسلام", phone: "01021771120", spend: 12480, points: 124, vip: true, star: true, photo: "", since: "2025" },
     { id: "HC-1002", name: "محمود سيد", phone: "01123456789", spend: 3420, points: 34, vip: true, star: false, photo: "", since: "2025" },
     { id: "HC-1003", name: "سارة علي", phone: "01234567890", spend: 1860, points: 18, vip: false, star: false, photo: "", since: "2026" },
     { id: "HC-1004", name: "هالة فتحي", phone: "01011223344", spend: 940, points: 9, vip: false, star: false, photo: "", since: "2026" },
