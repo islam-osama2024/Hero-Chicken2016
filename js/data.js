@@ -102,10 +102,10 @@ const CATEGORIES = [
       { ar: "فراخ أبيض", en: "White chicken", price: 77, unit: "kg", img: "images/whole.jpg", opts: ["cut"] },
       { ar: "فراخ ساسو", en: "Sasso chicken", price: 130, unit: "kg", img: "images/sasso-chicken.jpg", opts: ["cut"] },
       { ar: "فراخ بلدي", en: "Baladi chicken", price: 140, unit: "kg", img: "images/grilled.jpg", opts: ["cut"] },
-      { ar: "فراخ عتاقي", en: "Ataqi chicken", price: 100, unit: "kg", img: "images/ataqi-chicken.jpg", opts: ["cut"] },
+      { ar: "فراخ روزي", en: "Rozi chicken", price: 140, unit: "kg", img: "images/grilled.jpg", opts: ["cut"] },
       { ar: "فراخ هامر", en: "Hamer chicken", price: 120, unit: "kg", img: "images/hamer-chicken.jpg", opts: ["cut"] },
-      { ar: "فراخ أبيض أورجانك", en: "Organic white chicken", price: 140, unit: "kg", img: "images/organic-white-chicken.jpg", opts: ["cut"] },
-      { ar: "فراخ بلدي أورجانك", en: "Organic baladi chicken", price: 200, unit: "kg", img: "images/organic-baladi-chicken.jpg", opts: ["cut"] },
+      { ar: "فراخ أبيض أورجانك", en: "Organic white chicken", price: 95, unit: "kg", img: "images/organic-white-chicken.jpg", opts: ["cut"] },
+      { ar: "فراخ بلدي فلاحي أورجانيك", en: "Organic baladi farm chicken", price: 155, unit: "kg", img: "images/organic-baladi-chicken.jpg", opts: ["cut"] },
       { ar: "بط فرنساوي", en: "French duck", price: 90, unit: "kg", img: "images/french-duck.jpg" },
       { ar: "بط بلدي", en: "Baladi duck", price: 165, unit: "kg", img: "images/baladi-duck.jpg" }
     ]
@@ -120,7 +120,7 @@ const CATEGORIES = [
       { ar: "شاورما سادة صدور", en: "Plain breast shawarma", price: 210, unit: "kg", img: "images/plain-shawarma.jpg" },
       { ar: "شاورما سادة أوراك", en: "Plain thigh shawarma", price: 180, unit: "kg", img: "images/plain-shawarma.jpg" },
       { ar: "أجنحة سادة", en: "Plain wings", price: 70, unit: "kg", img: "images/plain-wings.jpg" },
-      { ar: "أوراك بالعضم سادة", en: "Bone-in thighs", price: 85, unit: "kg", img: "images/pieces.jpg" },
+      { ar: "أوراك بالعضم سادة", en: "Bone-in thighs", price: 90, unit: "kg", img: "images/pieces.jpg" },
       { ar: "أوراك مخلية سادة", en: "Boneless thighs", price: 185, unit: "kg", img: "images/boneless-thighs.jpg" },
       { ar: "دبابيس سادة", en: "Plain drumsticks", price: 125, unit: "kg", img: "images/plain-drumsticks.jpg" },
       { ar: "شيش صدور سادة", en: "Plain breast shish", price: 210, unit: "kg", img: "images/plain-shish.jpg" },
@@ -136,30 +136,32 @@ const CATEGORIES = [
     note: { ar: "لحم دجاج صافي بدون جلد", en: "Pure skinless chicken meat" },
     items: [
       { ar: "برجر فراخ سادة", en: "Plain chicken burger", price: 299, unit: "kg", img: "images/natural-chicken-burger.jpg" },
-      { ar: "لانشون فراخ مدخن", en: "Smoked chicken luncheon", price: 299, unit: "kg", img: "images/natural-chicken-luncheon.jpg" },
-      { ar: "سوسيس فراخ سادة", en: "Plain chicken sausage", price: 299, unit: "kg", img: "images/natural-chicken-sausage.jpg" },
+      { ar: "لانشون فراخ مدخن", en: "Smoked chicken luncheon", price: 330, unit: "kg", img: "images/natural-chicken-luncheon.jpg" },
+      { ar: "سوسيس فراخ سادة", en: "Plain chicken sausage", price: 330, unit: "kg", img: "images/natural-chicken-sausage.jpg" },
       { ar: "كفتة فراخ سادة", en: "Plain chicken kofta", price: 299, unit: "kg", img: "images/natural-chicken-kofta.jpg" },
       { ar: "مسحب فراخ سادة", en: "Plain pulled chicken", price: 330, unit: "kg", img: "images/natural-pulled-chicken.jpg" },
       { ar: "برجر فراخ بحشو الجبنة", en: "Cheese-stuffed chicken burger", price: 330, unit: "kg", img: "images/cheese-stuffed-chicken-burger.jpg" },
       { ar: "صدور مدخنة", en: "Smoked chicken breasts", price: 310, unit: "kg", img: "images/smoked-chicken-breasts.webp" },
-      { ar: "تشيكن بولز", en: "Chicken balls", price: 299, unit: "kg", img: "images/1-chicken-balls.jpg" }
+      { ar: "تشيكن بولز", en: "Chicken balls", price: 299, unit: "kg", img: "images/chicken-balls-shop-close.jpg" }
     ]
   },
   {
     ar: "بروست", en: "Broasted", img: "images/broasted-mix.jpg", icon: "🍗",
     items: [
       { ar: "دبابيس بروست", en: "Broasted drumsticks", price: 270, unit: "kg", img: "images/broasted-drumsticks.jpg" },
-      { ar: "بانية بروست", en: "Broasted cutlets", price: 299, unit: "kg", img: "images/broasted-cutlets.jpg" },
+      { ar: "بانية كرسبي", en: "Crispy cutlets", price: 299, unit: "kg", img: "images/broasted-cutlets.jpg" },
       { ar: "صوابع جبنة موزاريلا", en: "Mozzarella cheese sticks", price: 270, unit: "kg", img: "images/mozzarella-sticks.jpg" },
       { ar: "كوردن بلو فرنسي شوي", en: "French cordon bleu (grilled)", price: 370, unit: "kg", img: "images/chicken-roll.jpg" },
-      { ar: "كوردن بلو فرنسي قلي", en: "French cordon bleu (fried)", price: 370, unit: "kg", img: "images/cordon-bleu.jpg" },
-      { ar: "زنجر سبايسي", en: "Zinger (fried)", price: 299, unit: "kg", img: "images/spicy-zinger.jpg" }
+      { ar: "كوردن بلو فرنسي كرسبي", en: "French cordon bleu (crispy)", price: 375, unit: "kg", img: "images/cordon-bleu.jpg" },
+      { ar: "زنجر سبايسي", en: "Zinger (fried)", price: 310, unit: "kg", img: "images/spicy-zinger.jpg" },
+      { ar: "كتالوني فيليه", en: "Catalan fillet", price: 370, unit: "kg", img: "images/breaded-chicken-roll.jpg" },
+      { ar: "استربس بروست", en: "Broasted strips", price: 330, unit: "kg", img: "images/plain-strips.jpg" }
     ]
   },
   {
     ar: "تتبيلة حاتي تركي", en: "Turkish marinade", img: "images/turkish-marinated-shish.jpg", icon: "🧂",
     items: [
-      { ar: "فرخة كاملة متبلة تركي", en: "Turkish marinated whole chicken", price: 220, unit: "kg", img: "images/turkish-marinated-whole-chicken.jpg", opts: ["cut"] },
+      { ar: "فرخة كاملة متبلة تركي", en: "Turkish marinated whole chicken", price: 200, unit: "kg", img: "images/turkish-marinated-whole-chicken.jpg", opts: ["cut"] },
       { ar: "أوراك بالعظم متبلة تركي", en: "Turkish marinated bone-in thighs", price: 199, unit: "kg", img: "images/turkish-marinated-bone-in-thighs.jpg" },
       { ar: "شيش طاوق تركي", en: "Turkish tawook shish", price: 299, unit: "kg", img: "images/turkish-marinated-shish.jpg" },
       { ar: "سيخ شاورما تركي", en: "Turkish shawarma skewer", price: 330, unit: "kg", img: "images/turkish-shawarma-skewer.jpg" },
@@ -171,7 +173,7 @@ const CATEGORIES = [
   {
     ar: "تتبيلة مكسيكي", en: "Mexican marinade", img: "images/mexican-marinated-wings.jpg", icon: "🌶️",
     items: [
-           { ar: "فرخة كاملة متبلة مكسيكي", en: "Mexican marinated whole chicken", price: 220, unit: "kg", img: "images/mexican-marinated-whole-chicken.webp", opts: ["cut"] },
+           { ar: "فرخة كاملة متبلة مكسيكي", en: "Mexican marinated whole chicken", price: 200, unit: "kg", img: "images/mexican-marinated-whole-chicken.webp", opts: ["cut"] },
       { ar: "أجنحة متبلة مكسيكي", en: "Mexican marinated wings", price: 170, unit: "kg", img: "images/mexican-marinated-wings.jpg" },
       { ar: "دبابيس متبلة مكسيكي", en: "Mexican marinated drumsticks", price: 250, unit: "kg", img: "images/mexican-marinated-drumsticks.jpg" },
       { ar: "صدور متبلة مكسيكي", en: "Mexican marinated breasts", price: 330, unit: "kg", img: "images/mexican-marinated-breasts.jpg" }
@@ -180,7 +182,7 @@ const CATEGORIES = [
   {
     ar: "تتبيلة يوناني أعشاب", en: "Greek herb marinade", img: "images/greek-marinated-shish.jpg", icon: "🌿",
     items: [
-            { ar: "فرخة كاملة متبلة يوناني", en: "Greek marinated whole chicken", price: 230, unit: "kg", img: "images/greek-marinated-whole-chicken.webp", opts: ["cut"] },
+            { ar: "فرخة كاملة متبلة يوناني", en: "Greek marinated whole chicken", price: 210, unit: "kg", img: "images/greek-marinated-whole-chicken.webp", opts: ["cut"] },
       { ar: "دبابيس متبلة يوناني", en: "Greek marinated drumsticks", price: 250, unit: "kg", img: "images/greek-marinated-drumsticks.jpg" },
       { ar: "صدور متبلة يوناني", en: "Greek marinated breasts", price: 330, unit: "kg", img: "images/greek-marinated-breasts.jpg" }
     ]
