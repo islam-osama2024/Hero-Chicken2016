@@ -412,6 +412,7 @@ function cartLines() {
     const sub = it.price === null ? null : unitPrice(it, l.opts) * l.qty;
     if (sub === null) hasUnpriced = true; else total += sub;
     return { ...l, idx, name: it[lang], unit: txt()[it.unit], sub,
+             unitPrice: it.price === null ? null : unitPrice(it, l.opts),
              extra: (it.opts || []).map((id, g) => OPTS[id].choices[l.opts[g]][lang]) };
   });
   return { lines, total, hasUnpriced };
@@ -451,8 +452,8 @@ function renderCart() {
   if (!lines.length) return closeCart();
   $("cartList").innerHTML = lines.map((l) =>
     `<div class="cart-row">
-       <div class="cart-row__name">${l.name}${l.extra.length ? `<small>${l.extra.join(" • ")}</small>` : ""}${l.note ? `<small>📝 ${esc(l.note)}</small>` : ""}</div>
-       <span class="cart-row__price">${l.sub === null ? "—" : `${money(l.sub)} <small>/ ${l.unit}</small>`}</span>
+       <div class="cart-row__name">${l.name}${(() => { const meta = [...l.extra, l.unitPrice === null ? "" : `${money(l.unitPrice)} / ${l.unit}`].filter(Boolean).join(" • "); return meta ? `<small>${meta}</small>` : ""; })()}${l.note ? `<small>📝 ${esc(l.note)}</small>` : ""}</div>
+       <span class="cart-row__price">${l.sub === null ? "—" : money(l.sub)}</span>
        <div class="qty">
          <button type="button" data-action="cdec" data-idx="${l.idx}" aria-label="-">−</button>
          <span class="qty__n">${fmt(l.qty)}</span>
