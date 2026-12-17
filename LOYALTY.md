@@ -55,6 +55,17 @@ index.html?points=1&k=<المفتاح>
    `firebase deploy --only firestore:rules`
 6. ارفع الموقع.
 
+### مشروع Firebase الحالي
+- المشروع: `hero-chicken-point-d09af` (خطة Spark، مفيش فوترة).
+- Firestore database `(default)` في `europe-west1`.
+- Authentication: Email/Password متفعّل، ومستخدم واحد: `osamaeslam483@gmail.com`.
+- الـ config في `js/firebase-config.js` (مش سر).
+
+### نشر القواعد
+القواعد بتتنشر من Firebase Console ← Firestore Database ← تبويب Rules ← الصق محتوى الملف ← Publish.
+أو من الـ CLI: `firebase deploy --only firestore:rules` بعد ما `firestore.rules` يبقى هو الملف المختار.
+**التبديل بين الوضعين = نسخ الملف المختار فوق `firestore.rules`.**
+
 ### قواعد الأمان (الوضع العادي `firestore.rules`)
 - الزائر: يقدر يقرأ نتيجة واحدة بس بالبحث برقم تليفون (`limit 1`)، ومش يقدر يقرأ القايمة كلها، ومش يقدر يكتب أي حاجة.
 - أي مستخدم مسجل مش المسؤول: ممنوع من كل حاجة.
