@@ -6,8 +6,8 @@
    في الكاش، فبتفتح برضه لو النت قطع. */
 const CACHE = "hc-v8-info-offline";
 const CORE = ["./", "index.html", "hero-info.html",
-  "css/style.css", "css/about.css", "css/concept.css", "css/dark.css", "css/upgrade.css",
-  "js/data.js", "js/main.js", "js/about.js", "manifest.webmanifest",
+  "css/style.css", "css/about.css", "css/concept.css", "css/dark.css", "css/upgrade.css", "css/share.css",
+  "js/data.js", "js/main.js", "js/about.js", "js/share.js", "manifest.webmanifest",
   "images/opt/logo.png", "images/opt/shop-d.jpg", "images/about-map-2.jpg",
   "images/pay-instapay.png", "images/about-qr.png",
   "images/carriers/vodafone.svg", "images/carriers/orange.svg", "images/carriers/whatsapp.svg"];

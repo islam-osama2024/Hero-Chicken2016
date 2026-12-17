@@ -53,6 +53,7 @@
   <link rel="stylesheet" href="css/upgrade.css">
   <link rel="stylesheet" href="css/motion.css">
   <link rel="stylesheet" href="css/loyalty.css">
+  <link rel="stylesheet" href="css/share.css">
 </head>
 <body>
 
@@ -68,6 +69,9 @@
     <div class="hero__top">
       <span class="status" id="status"></span>
       <div class="hero__actions">
+        <button class="share-btn" id="shareBtn" type="button" aria-label="شارك المنيو" title="شارك المنيو">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>
+        </button>
         <button class="theme-btn" id="themeBtn" type="button" aria-label="الوضع الليلي"></button>
         <button class="lang-btn" id="langBtn">EN</button>
       </div>
@@ -267,6 +271,7 @@
   <!-- الأكواد (الخطوات الجاية): data.js فيه الأصناف ورقم الواتساب، main.js فيه المنطق -->
   <script src="js/data.js"></script>
   <script src="js/main.js?v=20261207"></script>
+  <script src="js/share.js"></script>
 
   <!-- نظام نقاط العملاء: طبقة البيانات (محلي أو Firebase) + صفحة النقاط -->
   <script src="js/loyalty-data.js"></script>

@@ -1,0 +1,79 @@
+/* =========================================================
+   Hero Chicken - share.css
+   زر مشاركة المنيو في الهيدر (جنب زر الوضع الليلي وزر اللغة).
+   نفس شكل أزرار الهيدر الزجاجية، ومفيش أي تأثير على باقي الصفحة.
+   ========================================================= */
+
+.share-btn {
+  width: 44px;
+  height: 36px;
+  display: inline-grid;
+  place-items: center;
+  padding: 0;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, .35);
+  background: rgba(255, 255, 255, .14);
+  color: #fff;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  transition: background .25s, border-color .25s, transform .2s;
+}
+.share-btn svg {
+  width: 18px;
+  height: 18px;
+  display: block;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.share-btn:hover { background: rgba(255, 255, 255, .24); border-color: rgba(255, 255, 255, .55); }
+.share-btn:active { transform: scale(.94); }
+.share-btn:focus-visible { outline: 2px solid var(--gold-light); outline-offset: 2px; }
+/* لحظة الضغط: نبضة خفيفة على الأيقونة */
+.share-btn.is-ping svg { animation: sharePing .45s cubic-bezier(.22, .8, .24, 1); }
+@keyframes sharePing {
+  0% { transform: scale(1); }
+  45% { transform: scale(1.18); }
+  100% { transform: scale(1); }
+}
+@media (max-width: 699px) { .share-btn { min-height: 36px; min-width: 44px; } }
+
+/* رسالة صغيرة أسفل الشاشة (لما النسخ ينجح أو يفشل) */
+.share-toast {
+  position: fixed;
+  left: 50%;
+  bottom: calc(88px + env(safe-area-inset-bottom, 0px));
+  z-index: 60;
+  max-width: min(440px, calc(100vw - 32px));
+  padding: 11px 20px;
+  border-radius: 16px;
+  background: var(--green);
+  border: 1px solid var(--gold-light);
+  color: #fff;
+  font-family: var(--font-head);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.5;
+  white-space: pre-line;
+  text-align: center;
+  word-break: break-word;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, .28);
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, 10px);
+  transition: opacity .22s, transform .22s;
+}
+.share-toast.is-on { opacity: 1; transform: translate(-50%, 0); }
+@media (min-width: 700px) { .share-toast { bottom: 28px; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .share-btn, .share-toast { transition: none; }
+  .share-btn:active { transform: none; }
+  .share-btn.is-ping svg { animation: none; }
+  .share-toast { transform: translate(-50%, 0); }
+}
