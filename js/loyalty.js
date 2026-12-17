@@ -154,6 +154,25 @@
     });
   }
 
+  /* ---------- البحث بالمفتاح (لينك الكارت الخاص) ---------- */
+  function searchKey(key) {
+    var out = $("ptsResult");
+    if (!out) return;
+    setHint("");
+    out.innerHTML = '<p class="pts__hint" style="color:#6f6a58">بندوّر على كارتك…</p>';
+    D.findByKey(key).then(function (c) {
+      if (!c) {
+        out.innerHTML = "";
+        setHint("اللينك ده مش شغال. اكتب رقمك تحت أو كلّمنا على واتساب.");
+        return;
+      }
+      showCustomer(c);
+    }).catch(function () {
+      out.innerHTML = "";
+      setHint("حصلت مشكلة في تحميل بياناتك، جرّب تاني.");
+    });
+  }
+
   /* ---------- المشاركة ---------- */
   function share(name, points) {
     var text = "أنا " + name + " — عندي " + H.money(points) + " نقطة في دجاج هيرو " +
@@ -187,12 +206,16 @@
       });
     }
 
-    // روابط مباشرة: ?points=1 لفتح الصفحة، و?phone=01xxxxxxxxx للبحث على طول
+    // روابط مباشرة: ?points=1 لفتح الصفحة، ?phone=01xxxxxxxxx للبحث بالرقم،
+    // و?k=<مفتاح> للينك الكارت الخاص بالعميل
     try {
       var q = new URLSearchParams(location.search);
       var phone = q.get("phone");
-      if (q.get("points") === "1" || phone) openPage();
-      if (phone && $("ptsPhone")) {
+      var key = q.get("k") || q.get("key");
+      if (q.get("points") === "1" || phone || key) openPage();
+      if (key) {
+        searchKey(key);
+      } else if (phone && $("ptsPhone")) {
         $("ptsPhone").value = phone;
         search(phone);
       }

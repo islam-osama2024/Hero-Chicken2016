@@ -459,3 +459,10 @@ body.adm .hidden { display: none !important; }
 :root[data-theme="dark"] .adm__who b { color: var(--ink); }
 :root[data-theme="dark"] .adm__ed { background: #101a13; }
 :root[data-theme="dark"] .adm__edit { background: #1c2415; }
+
+/* أزرار صف العميل في الإدارة (لينك + تعديل) */
+.adm__acts { display: flex; gap: 6px; align-items: center; margin-inline-start: auto; }
+.adm__acts .adm__edit { margin: 0; white-space: nowrap; }
+@media (min-width: 900px) {
+  .adm__acts { margin-inline-start: 0; justify-self: end; gap: 8px; }
+}

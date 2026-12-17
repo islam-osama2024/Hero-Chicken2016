@@ -14,39 +14,17 @@
 | --- | --- |
 | `css/loyalty.css` | كل تنسيقات النقاط (الكارت، الصفحة، الإدارة، الموبايل والديسكتوب، الوضع الليلي) |
 | `js/loyalty-data.js` | طبقة البيانات: مخزن محلي (localStorage) + مخزن Firebase، والقواعد والحسابات |
-| `js/loyalty.js` | صفحة «نقاطي»: البحث بالرقم، كارت العميل، زرار المشاركة |
-| `admin.html` | شاشة الإدارة (مش مربوطة بالمنيو، وفيها `noindex`) |
-| `js/admin.js` | منطق الإدارة: دخول، إحصائيات، إضافة، تعديل نقاط، رفع صورة، VIP |
-| `js/firebase-config.example.js` | مثال الـ config — بيتنسخ لـ `js/firebase-config.js` |
-| `js/loyalty-data.js` | بيقرا `js/firebase-config.js` لوحده لو الملف موجود |
+| `js/loyalty.js` | صفحة «نقاطي»: البحث بالرقم أو بالمفتاح، كارت العميل، زرار المشاركة |
+| `admin.html` + `js/admin.js` | شاشة الإدارة (مش مربوطة بالمنيو، وفيها `noindex`) |
+| `js/firebase-config.js` | إعدادات Firebase بتاعة الويب (مش سر — بتظهر في أي صفحة) |
+| `firestore.rules` | قواعد الأمان — الوضع العادي (بحث بالرقم شغال) |
+| `firestore.rules.strict` | قواعد الأمان — الوضع المشدد (لينك خاص لكل عميل، مفيش بحث بالرقم) |
 
-## الوضع الحالي (معاينة محلية)
-من غير أي إعداد، النظام بيشتغل بمخزن المتصفح (`localStorage`) وفيه 5 عملاء تجريبيين:
-
-| الاسم | الموبايل | المشتريات | النقاط |
-| --- | --- | --- | --- |
-| إلياس إسلام ⭐ (VIP) | 01098765432 | 12,480 | 124 |
-| محمود سيد (VIP) | 01123456789 | 3,420 | 34 |
-| سارة علي | 01234567890 | 1,860 | 18 |
-| هالة فتحي | 01011223344 | 940 | 9 |
-| كريم عبد الله | 01555667788 | 260 | 2 |
-
-- صفحة النقاط: من كارت «نقاطي» تحت الأقسام، أو مباشرة `index.html?points=1`.
-- شاشة الإدارة: `admin.html` — في وضع المعاينة أي إيميل وأي باسورد بيدخلوا.
-- البيانات محفوظة على المتصفح اللي فتحته بس، وبتتمسح لو مسحت بيانات الموقع.
-
-## تشغيل Firebase
-1. اعمل مشروع Firebase (Blaze مش مطلوب للخطة المجانية في Firestore).
-2. **Authentication ← Sign-in method ← Email/Password ← Enable**، وبعدين **Users ← Add user** وحط إيميل وباسورد المسؤول.
-3. **Firestore Database ← Create database** (Production mode).
-4. **Project settings ← Your apps ← Web app** وانسخ قيم الـ config.
-5. انسخ `js/firebase-config.example.js` باسم `js/firebase-config.js` وحط القيم.
-6. ارفع الملفين (الـ config معاهم) — أول تحميل للصفحة هيقرا الـ config ويشتغل Firebase لوحده، ومفيش أي تعديل في الكود.
-
-### شكل البيانات
-Collection اسمها `customers`، كل عميل document فيه:
+## شكل البيانات
+كل عميل مستند في collection اسمها `customers`:
 
 ```
+id      كود العرض اللي بيظهر على الكارت (HC-1001)
 name    نص
 phone   نص (01xxxxxxxxx)
 spend   رقم (إجمالي المشتريات)
@@ -57,28 +35,47 @@ photo   نص (data URL للصورة بعد التصغير 320px)
 since   نص (سنة الانضمام)
 ```
 
-### قواعد Firestore المقترحة
+**رقم المستند نفسه = مفتاح عشوائي 20 حرف** (مش الـ `id`). المفتاح ده هو اللي بيخلي العميل يفتح كارته من لينك خاص:
+
 ```
-rules_version = '2';
-service cloud.firestore {
-  match /databases/{database}/documents {
-    // القراءة العامة مطلوبة: العميل بيدوّر برقمه من غير تسجيل دخول
-    match /customers/{doc} {
-      allow read: if true;
-      allow write: if request.auth != null;
-    }
-  }
-}
+index.html?points=1&k=<المفتاح>
 ```
 
-> ملاحظة أمنية: القراءة العامة معناها إن أي حد يعرف رقم تليفون يقدر يقرا الكارت بتاعه (اسم، نقاط). ده مقبول لو ده المطلوب، ولو عايز تأمين أكتر الخطوة الجاية تكون Cloud Function بترجع النقاط بالرقم بعد تحقق (OTP) بدل قراءة مباشرة من الـ collection.
+زرار «لينك» في شاشة الإدارة بينسخ اللينك ده للعميل.
 
-### اللي محتاجه من إسلام عشان Firebase
-1. إنشاء مشروع Firebase (اسم مقترح: `hero-chicken`).
-2. تفعيل **Email/Password** في Authentication وإضافة إيميل المسؤول (الإيميل والباسورد بتوعه، والباسورد يتغير بعد أول دخول).
-3. إنشاء **Firestore** ونسخ الـ **Web app config** (apiKey / authDomain / projectId / appId …).
-4. قرار في قواعد القراءة: قراءة عامة (أبسط وأسرع) ولا تحقق برقم سري (أأمن).
-5. لاحقاً لو الصور كترت: تفعيل **Storage** وننقل الصور من الـ documents عليه.
+## الوضع المحلي (من غير Firebase)
+لو `js/firebase-config.js` مش موجود، النظام بيشتغل بمخزن المتصفح (`localStorage`) وفيه 5 عملاء تجريبيين، وشاشة الإدارة بتقبل أي إيميل وأي باسورد. ده للمعاينة بس.
+
+## تشغيل Firebase
+1. مشروع Firebase (خطة Spark المجانية).
+2. **Firestore Database** ← Create database ← Production mode.
+3. **Authentication** ← Sign-in method ← Email/Password ← Enable، وبعدين Users ← Add user (إيميل وباسورد المسؤول).
+4. **Project settings** ← Your apps ← Web app ← انسخ الـ config في `js/firebase-config.js`.
+5. غيّر `ADMIN_EMAIL` في `firestore.rules` لإيميل المسؤول، وارفع القواعد:
+   `firebase deploy --only firestore:rules`
+6. ارفع الموقع.
+
+### مشروع Firebase الحالي
+- المشروع: `hero-chicken-point-d09af` (خطة Spark، مفيش فوترة).
+- Firestore database `(default)` في `europe-west1`.
+- Authentication: Email/Password متفعّل، ومستخدم واحد: `osamaeslam483@gmail.com`.
+- الـ config في `js/firebase-config.js` (مش سر).
+
+### نشر القواعد
+القواعد بتتنشر من Firebase Console ← Firestore Database ← تبويب Rules ← الصق محتوى الملف ← Publish.
+أو من الـ CLI: `firebase deploy --only firestore:rules` بعد ما `firestore.rules` يبقى هو الملف المختار.
+**التبديل بين الوضعين = نسخ الملف المختار فوق `firestore.rules`.**
+
+### قواعد الأمان (الوضع العادي `firestore.rules`)
+- الزائر: يقدر يقرأ نتيجة واحدة بس بالبحث برقم تليفون (`limit 1`)، ومش يقدر يقرأ القايمة كلها، ومش يقدر يكتب أي حاجة.
+- أي مستخدم مسجل مش المسؤول: ممنوع من كل حاجة.
+- المسؤول (إيميله في القواعد): يقرا القايمة كلها ويضيف ويعدّل ويحذف.
+
+### الوضع المشدد (`firestore.rules.strict`)
+- مفيش أي قراءة عامة خالص. العميل بيقرا كارته بس من لينك فيه المفتاح العشوائي (رقم المستند).
+- التعديل والإضافة والحذف للمسؤول بس.
+
+> على خطة Spark مفيش Cloud Functions، يعني مفيش تحقق برقم التليفون (OTP). عشان كده البحث بالرقم معناه إن أي حد يعرف رقم تليفون يقدر يشوف اسم صاحبه ورصيد نقاطه. الوضع المشدد بيمنع ده بس بيشيل البحث بالرقم.
 
 ## ملاحظات
 - الصور بتتصغر لـ 320 بكسل وبتتحفظ كـ data URL (حوالي 20–40 كيلوبايت)، عشان تشتغل من غير Storage.

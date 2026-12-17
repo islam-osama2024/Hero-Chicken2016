@@ -1,5 +1,6 @@
-# مفاتيح Firebase بتتقرا من js/firebase-config.js (شوف firebase-config.example.js)
-js/firebase-config.js
+# ملاحظة: js/firebase-config.js بيترفع مع الكود عن قصد —
+# إعدادات Firebase للويب مش سر (نفس القيم بتظهر في أي صفحة بتستخدم Firebase).
+# الأسرار الحقيقية (حساب المسؤول) في Firebase Auth، والحماية في firestore.rules.
 
 # ملفات النظام
 .DS_Store
