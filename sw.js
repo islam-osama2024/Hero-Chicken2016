@@ -4,12 +4,13 @@
    الصور والفيديو بتتاخد من الكاش العادي عشان السرعة. ولو مفيش نت بنستخدم آخر نسخة محفوظة.
    صفحة البيانات (hero-info) بقت مسجّلة السيرفس وركر بنفسها، وصورها وشعارات الشبكات بقت محفوظة
    في الكاش، فبتفتح برضه لو النت قطع. */
-const CACHE = "hc-v9-audit-fixes";
+const CACHE = "hc-v10-admin-qr";
 const MEDIA_CACHE = "hc-media-v1";            // الصور والفيديو في كاش لوحدهم بسقف
 const MEDIA_MAX = 80;                         // أقصى عدد ملفات ميديا محفوظة
 const CORE = ["./", "index.html", "hero-info.html",
   "css/style.css", "css/about.css", "css/concept.css", "css/dark.css", "css/upgrade.css", "css/motion.css", "css/loyalty.css", "css/share.css",
   "js/data.js", "js/main.js", "js/about.js", "js/share.js", "js/loyalty-data.js", "js/loyalty.js", "manifest.webmanifest",
+  "admin.html", "js/admin.js", "js/qrcode.js",
   "images/opt/logo.png", "images/opt/shop-d.jpg", "images/about-map-2.jpg",
   "images/about-qr.png",
   "images/carriers/vodafone.svg", "images/carriers/orange.svg", "images/carriers/whatsapp.svg"];
