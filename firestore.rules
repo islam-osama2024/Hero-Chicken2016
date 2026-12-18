@@ -5,8 +5,8 @@ service cloud.firestore {
       return request.auth != null && request.auth.token.email == 'osamaeslam483@gmail.com';
     }
     match /customers/{customerId} {
-      allow get: if isAdmin();
-      allow list: if isAdmin() || request.query.limit == 1;
+      allow get: if isAdmin() || customerId.size() >= 16;
+      allow list: if isAdmin();
       allow create, update, delete: if isAdmin();
     }
     match /{document=**} { allow read, write: if false; }

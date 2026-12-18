@@ -9,7 +9,7 @@
 
 .theme-btn {
   width: 44px;
-  height: 36px;
+  height: 44px;
   display: inline-grid;
   place-items: center;
   border-radius: 999px;
@@ -28,7 +28,7 @@
   stroke-linecap: round;
   stroke-linejoin: round;
 }
-@media (max-width: 699px) { .theme-btn { min-height: 36px; min-width: 44px; } }
+@media (max-width: 699px) { .theme-btn { min-height: 44px; min-width: 44px; } }
 
 /* ---------- ألوان الوضع الليلي ---------- */
 :root[data-theme="dark"] {

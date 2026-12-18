@@ -4,13 +4,47 @@
    ========================================================= */
 
 /* ---------- الحالة والدوال المساعدة ---------- */
-let lang = CONFIG.defaultLang;
-const cart = [];                               // أسطر السلة: {c, i, qty, opts, note}
+let lang = (() => { try {
+  const q = new URLSearchParams(location.search).get("lang");
+  const saved = q || localStorage.getItem("hc-lang");
+  return saved === "en" || saved === "ar" ? saved : CONFIG.defaultLang;
+} catch (e) { return CONFIG.defaultLang; } })();
+const cart = [];                               // أسطر السلة: {id, c, i, qty, opts, note}
 const KEY = "hc-cart";                         // حفظ السلة لو الصفحة اتعمل لها ريلود
 const saveCart = () => { try { localStorage.setItem(KEY, JSON.stringify(cart)); } catch (e) {} };
-const validLine = (l) => { const it = l && CATEGORIES[l.c] && CATEGORIES[l.c].items[l.i];
-  return it && !it.soldOut && (it.opts || []).length === l.opts.length && (it.opts || []).every((id, g) => OPTS[id].choices[l.opts[g]]); };
-try { JSON.parse(localStorage.getItem(KEY) || "[]").forEach((l) => validLine(l) && cart.push(l)); } catch (e) {}
+const MAX_QTY = 50;                            // سقف معقول لأي سطر (كيلو أو قطعة)
+/* هوية ثابتة للصنف: اسم القسم + اسم الصنف بالإنجليزي، فإعادة ترتيب
+   الأصناف أو الأقسام ما تخلّيش سلة قديمة تشاور على صنف تاني. */
+const itemId = (c, i) => CATEGORIES[c].en + "|" + CATEGORIES[c].items[i].en;
+const findItem = (id) => {
+  for (let c = 0; c < CATEGORIES.length; c++)
+    for (let i = 0; i < CATEGORIES[c].items.length; i++)
+      if (itemId(c, i) === id) return { c, i, it: CATEGORIES[c].items[i] };
+  return null;
+};
+/* بيتحقق من سطر محفوظ وبيرجّعه نضيف أو null:
+   - الهوية: لو فيه id بندوّر بيه (وبنحدّث c/i لمكان الصنف الحالي)،
+     ولو سلة قديمة من غير id بنرحّلها من c/i وبنحط لها id.
+   - الكمية: رقم موجب، على خطوة الوحدة (نص كيلو للكيلو، واحد لغيره)،
+     وتحت السقف. السالب والصفر والكسر الغلط والنص بيترفضوا. */
+const cleanLine = (l) => {
+  if (!l || typeof l !== "object") return null;
+  let found = null;
+  if (typeof l.id === "string" && l.id) found = findItem(l.id);
+  else if (Number.isInteger(l.c) && Number.isInteger(l.i) && CATEGORIES[l.c] && CATEGORIES[l.c].items[l.i])
+    found = { c: l.c, i: l.i, it: CATEGORIES[l.c].items[l.i] };
+  if (!found || found.it.soldOut) return null;
+  const step = found.it.unit === "kg" ? 0.5 : 1;
+  const qty = Number(l.qty);
+  if (!Number.isFinite(qty) || qty <= 0 || qty > MAX_QTY) return null;
+  if (Math.abs(qty / step - Math.round(qty / step)) > 1e-9) return null;
+  const opts = Array.isArray(l.opts) ? l.opts : null;
+  if (!opts || (found.it.opts || []).length !== opts.length) return null;
+  if (!(found.it.opts || []).every((id, g) => Number.isInteger(opts[g]) && OPTS[id].choices[opts[g]])) return null;
+  const note = typeof l.note === "string" ? l.note.slice(0, 200) : "";
+  return { id: itemId(found.c, found.i), c: found.c, i: found.i, qty, opts: [...opts], note };
+};
+try { JSON.parse(localStorage.getItem(KEY) || "[]").forEach((l) => { const cl = cleanLine(l); if (cl) cart.push(cl); }); } catch (e) {}
 const norm = (x) => x.toLowerCase().replace(/[\u064B-\u0652\u0640]/g, "").replace(/[أإآ]/g, "ا").replace(/ة/g, "ه").replace(/ى/g, "ي");
 const esc = (x) => x.replace(/[&<>"]/g, (m) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[m]));
 
@@ -76,6 +110,7 @@ function renderStatic() {
   $("deliveryHint").textContent = t.deliveryHint;
   $("fdKicker").textContent = t.fdKicker; $("fdTitle").textContent = t.fdTitle; $("fdSub").textContent = t.fdSub;
   $("fdCur").textContent = CONFIG.currency[lang];
+  if ($("fdBadge")) $("fdBadge").textContent = lang === "ar" ? "فوق 1000" : "Over 1000";
   $("fabWrap").setAttribute("aria-label", t.quickActions);
   $("search").setAttribute("aria-label", t.search);
   $("itemSheet").setAttribute("aria-label", t.productOptions);
@@ -164,7 +199,7 @@ function renderFooter() {
 
 // أيقونة القسم: صورة طبيعية لو متوفرة، والإيموجي احتياطي لو الصورة ما اتحملتش
 const catIcon = (cat, cls) => cat.img
-  ? `<img class="${cls}" src="${cat.img.replace("images/", "images/opt/")}" alt="" loading="lazy" decoding="async" data-fb="${cat.icon}" data-o="${cat.img}" onerror="if(!this.dataset.r){this.dataset.r=1;this.src=this.dataset.o}else{this.outerHTML=this.dataset.fb}">`
+  ? `<img class="${cls}" src="${cat.img.replace("images/", "images/opt/")}" alt="${esc(cat[lang])}" loading="lazy" decoding="async" data-fb="${cat.icon}" data-o="${cat.img}" onerror="if(!this.dataset.r){this.dataset.r=1;this.src=this.dataset.o}else{this.outerHTML=this.dataset.fb}">`
   : (cls === "chip__icon" ? `<span class="chip__icon">${cat.icon}</span>` : cat.icon);
 
 /* ---------- الأكثر طلباً ---------- */
@@ -284,7 +319,7 @@ function injectSchema() {
     geo: { "@type": "GeoCoordinates", latitude: B.geo.lat, longitude: B.geo.lng },
     hasMap: CONFIG.address.mapUrl,
     openingHoursSpecification: [{ "@type": "OpeningHoursSpecification",
-      dayOfWeek: ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+      dayOfWeek: ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Saturday"],   // الجمعة إجازة أسبوعية
       opens: H.open, closes: H.close === "24:00" ? "23:59" : H.close }],
     areaServed: B.locality,
     paymentAccepted: (CONFIG.payments || []).map((p) => p.en).join(", "),
@@ -342,7 +377,7 @@ function cardHTML(cat, item, c, i) {
   const t = txt();
   const price = item.price === null ? `<small>${t.askPrice}</small>` : `${item.oldPrice ? `<s>${item.oldPrice}</s> ` : ""}${money(item.price)} <small>/ ${t[item.unit]}</small>`;
   const badge = item.soldOut ? `<span class="badge badge--out">${t.soldOut}</span>` : item.badge ? `<span class="badge badge--${item.badge}">${t["badge_" + item.badge]}</span>` : "";
-  const img = item.img ? `<img src="${item.img.replace("images/","images/opt/")}" alt="" loading="lazy" decoding="async" data-fb="${cat.icon}" data-o="${item.img}" onerror="if(!this.dataset.r){this.dataset.r=1;this.src=this.dataset.o}else{this.parentNode.textContent=this.dataset.fb}">` : cat.icon;
+  const img = item.img ? `<img src="${item.img.replace("images/","images/opt/")}" alt="${esc(item[lang])}" loading="lazy" decoding="async" data-fb="${cat.icon}" data-o="${item.img}" onerror="if(!this.dataset.r){this.dataset.r=1;this.src=this.dataset.o}else{this.parentNode.textContent=this.dataset.fb}">` : cat.icon;
   return `<article class="card${item.soldOut ? " card--out" : ""}" data-s="${norm(item.ar + " " + item.en)}">${badge}
       <div class="card__img">${img}</div>
       <div class="card__name">${item[lang]}</div>
@@ -390,8 +425,9 @@ function renderItem() {
 }
 function addLine() {
   const note = $("itemNote"); cur.note = note ? note.value.trim() : "";
-  const same = cart.find((l) => l.c === cur.c && l.i === cur.i && l.note === cur.note && l.opts.join() === cur.opts.join());
-  if (same) same.qty += cur.qty; else cart.push({ c: cur.c, i: cur.i, qty: cur.qty, opts: [...cur.opts], note: cur.note });
+  const same = cart.find((l) => l.id === itemId(cur.c, cur.i) && l.note === cur.note && l.opts.join() === cur.opts.join());
+  if (same) same.qty = Math.min(MAX_QTY, same.qty + cur.qty);
+  else cart.push({ id: itemId(cur.c, cur.i), c: cur.c, i: cur.i, qty: Math.min(MAX_QTY, cur.qty), opts: [...cur.opts], note: cur.note });
   track("add_to_cart", { item_name: CATEGORIES[cur.c].items[cur.i].en });
   const { c, i } = cur; closeItem(); refreshCtl(c, i); updateCartBar();
   [`ctl-${c}-${i}`, `ctl-bs-${c}-${i}`].forEach((id) => { const el = $(id); if (el) restartAnim(el.querySelector(".add-btn"), "is-popped"); });
@@ -400,7 +436,7 @@ function addLine() {
 /* ---------- 2) السلة ---------- */
 function changeLine(idx, dir) {
   const l = cart[idx], it = CATEGORIES[l.c].items[l.i];
-  l.qty += dir * stepOf(it.unit);
+  l.qty = Math.min(MAX_QTY, l.qty + dir * stepOf(it.unit));
   if (l.qty <= 0) cart.splice(idx, 1);
   refreshCtl(l.c, l.i); updateCartBar(); renderCart();
 }
@@ -622,17 +658,41 @@ function finishOrder() {
 }
 
 /* ---------- 3) إرسال الطلب على واتساب ---------- */
+/* تطبيع رقم الموبايل المصري: أرقام عربية (٠١٢٣) وفارسية (۰۱۲۳) بتتحول،
+   و+20 / 0020 / 20 في الأول بتتشال، والمسافات والشرط بتتشال.
+   الصح: 01 وبعدها 0/1/2/5 و8 أرقام (11 رقم). بيرجع الرقم النضيف أو "". */
+const normalizeEgPhone = (raw) => {
+  let v = String(raw || "")
+    .replace(/[٠-٩]/g, (d) => "٠١٢٣٤٥٦٧٨٩".indexOf(d))
+    .replace(/[۰-۹]/g, (d) => "۰۱۲۳۴۵۶۷۸۹".indexOf(d))
+    .replace(/[^\d+]/g, "");
+  if (v.startsWith("+20")) v = "0" + v.slice(3);
+  else if (v.startsWith("0020")) v = "0" + v.slice(4);
+  else if (v.startsWith("20") && v.length === 12) v = "0" + v.slice(2);
+  if (v.length === 10 && v.startsWith("1")) v = "0" + v;
+  return /^01[0125]\d{8}$/.test(v) ? v : "";
+};
 function sendOrder() {
   const t = txt();
   const { lines } = cartLines();
   if (!lines.length) return;
   const o = orderCalc();
   if (o.blocked) return;
-  if (o.del && (!$("custPhone").value.trim() || !$("custAddress").value.trim())) {
-    $("formMsg").textContent = t.needInfo;
-    ["custPhone", "custAddress"].forEach((id) => $(id).classList.toggle("is-bad", !$(id).value.trim()));
+  const phoneOk = normalizeEgPhone($("custPhone").value);
+  if (o.del && (!phoneOk || !$("custAddress").value.trim())) {
+    $("formMsg").textContent = !phoneOk && $("custPhone").value.trim() ? t.badPhone : t.needInfo;
+    $("custPhone").classList.toggle("is-bad", !phoneOk);
+    $("custAddress").classList.toggle("is-bad", !$("custAddress").value.trim());
+    (!phoneOk ? $("custPhone") : $("custAddress")).focus();
     return;
   }
+  if (!o.del && $("custPhone").value.trim() && !phoneOk) {
+    $("formMsg").textContent = t.badPhone;
+    $("custPhone").classList.add("is-bad");
+    $("custPhone").focus();
+    return;
+  }
+  if (phoneOk) $("custPhone").value = phoneOk;   // الرقم بيتبعت في الرسالة بصيغته النضيفة
   ["custPhone", "custAddress"].forEach((id) => $(id).classList.remove("is-bad"));
   saveCust();
   const orderNo = newOrderNo();
@@ -662,7 +722,17 @@ function sendOrder() {
   if (notes) msg += `\n${t.notes}: ${notes}`;
 
   lastLink = `https://wa.me/${CONFIG.phone}?text=${encodeURIComponent(msg)}`;
-  window.open(lastLink, "_blank");
+  const win = window.open(lastLink, "_blank");
+  if (!win) {
+    /* واتساب ما فتحش (المتصفح حظر النافذة): ما نعرضش شاشة نجاح،
+       نوري زرار إرسال واضح يفتح اللينك بضغطة العميل نفسه. */
+    $("formMsg").innerHTML = "";
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "send-btn"; b.textContent = t.waBlocked;
+    b.addEventListener("click", () => { if (window.open(lastLink, "_blank")) showDone(orderNo); });
+    $("formMsg").appendChild(b);
+    return;
+  }
   track("send_order", { value: o.grand, currency: "EGP", delivery: o.del });
   showDone(orderNo);
 }
@@ -744,7 +814,7 @@ document.addEventListener("click", (e) => {
     const unit = CATEGORIES[cur.c].items[cur.i].unit;
     if (a === "opt") cur.opts[Number(d.g)] = Number(d.k);
     else if (a === "q") cur.qty = Number(d.q);
-    else if (a === "qinc") cur.qty += stepOf(unit);
+    else if (a === "qinc") cur.qty = Math.min(MAX_QTY, cur.qty + stepOf(unit));
     else if (a === "qdec") cur.qty = Math.max(stepOf(unit), cur.qty - stepOf(unit));
     renderItem();
   }
@@ -756,6 +826,7 @@ $("themeBtn").addEventListener("click", () => {
 });
 $("langBtn").addEventListener("click", () => {
   lang = lang === "ar" ? "en" : "ar";
+  try { localStorage.setItem("hc-lang", lang); } catch (e) {}
   renderStatic(); renderMenu(); updateCartBar();
   if ($("sheet").classList.contains("is-open")) renderCart();
   if (cur) renderItem();

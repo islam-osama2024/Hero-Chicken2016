@@ -118,7 +118,7 @@
       <strong class="free-del__title" id="fdTitle"></strong>
       <span class="free-del__sub" id="fdSub"></span>
     </div>
-    <div class="free-del__badge" aria-hidden="true"><b>1000</b><i id="fdCur"></i></div>
+    <div class="free-del__badge" aria-hidden="true"><b id="fdBadge">فوق 1000</b><i id="fdCur"></i></div>
   </section>
 
   <!-- ========== بنر العروض (JS بيملاه من CONFIG.banners) ========== -->
@@ -141,11 +141,11 @@
 
     <div class="pts__head">
       <h2 class="pts__title" id="ptsTitle">نقاطي</h2>
-      <p class="pts__sub">اكتب رقم تليفونك وشوف نقاطك والكاش باك اللي معاك</p>
+      <p class="pts__sub">الصق لينك الكارت الخاص اللي وصلك من المحل وشوف نقاطك والكاش باك اللي معاك</p>
     </div>
 
     <form class="pts__form" id="ptsForm" autocomplete="off" novalidate>
-      <input id="ptsPhone" type="tel" inputmode="numeric" placeholder="01xxxxxxxxx" aria-label="رقم التليفون">
+      <input id="ptsPhone" type="text" inputmode="url" autocomplete="off" placeholder="الصق لينك الكارت هنا" aria-label="لينك الكارت الخاص">
       <button class="pts__btn" type="submit">اعرض نقاطي</button>
     </form>
     <p class="pts__hint" id="ptsHint" role="status"></p>
@@ -246,7 +246,7 @@
 
         <!-- بيانات العميل -->
         <div class="field-wrap"><input class="field" id="custName" type="text"><label class="field-float" for="custName"></label></div>
-        <div class="field-wrap"><input class="field" id="custPhone" type="tel" inputmode="tel" autocomplete="tel"><label class="field-float" for="custPhone"></label></div>
+        <div class="field-wrap"><input class="field" id="custPhone" type="tel" inputmode="tel" autocomplete="tel" maxlength="16"><label class="field-float" for="custPhone"></label></div>
         <div class="field-wrap"><input class="field" id="custAddress" type="text"><label class="field-float" for="custAddress"></label></div>
         <div class="field-wrap field-wrap--area"><textarea class="field" id="custNotes" rows="2"></textarea><label class="field-float" for="custNotes"></label></div>
 

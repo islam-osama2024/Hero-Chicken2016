@@ -6,8 +6,6 @@
   "use strict";
   const $ = (id) => document.getElementById(id);
   const TZ = CONFIG.hours.tz;
-  const INSTAPAY_LINK = "https://ipn.eg/C/Q/ahmedjalal0086/instapay?ISIGN=23052603MEUCIDBq3s+L+U1qL0oTQasL/eTfIFW0+Y09jivIS2z2mQdGAiEA1eWY5pVJr3ke3CBBNqfEpEesNXaVLLAKdsOECS3zVfw=";
-  const INSTAPAY_HANDLE = "ahmedjalal0086@instapay";
   // ===== لينك تيك توك =====
   // حط اللينك هنا (بين العلامتين) لما يبقى فيه حساب تيك توك للمحل، والأيقونة هتتحول للينك لوحدها.
   const TIKTOK_URL = "https://tiktok.com/@hero.chicken2";
@@ -21,8 +19,6 @@
       aboutT: "عنّا",
       about: "بوتيك دواجن متبله فريش جاهزة على الطبخ. يعمل طبقاً لمعايير الجودة العالمية والحاصل على شهادة ISO 22000:2018 في سلامة الغذاء. الذبح يومي وبأيدينا ونستخدم توابل طبيعية فقط؛ لا نتعامل أبدا مع المجازر ولا نستخدم نكهات او طعوم أبدا.",
       contactT: "تواصل معانا", wa: "اطلب على واتساب", call: "اتصل بينا", waAria: "واتساب", callAria: "اتصل", ttSoon: "تيك توك (قريبًا)",
-      payT: "الدفع", payIntro: "بنقبل الدفع بـ:", instaBtn: "ادفع للمحل بإنستاباي", payTo: "التحويل إلى:",
-      copy: "انسخ الرقم", copied: "اتنسخ ✓",
       menuSub: "شوف الأصناف والأسعار واطلب أونلاين", menuCta: "تسوق من هنا",
       hoursT: "مواعيد العمل", satThu: "السبت إلى الخميس", fri: "الجمعة", friHours: "إجازة أسبوعية",
       whyT: "ليه هيرو",
@@ -49,8 +45,6 @@
       aboutT: "About us",
       about: "A poultry boutique with fresh marinated cuts, ready to cook. It works to international quality standards and holds the ISO 22000:2018 certification in food safety. The slaughter is daily and by our own hands, using only natural spices; we never deal with slaughterhouses and never use flavourings or baits of any kind.",
       contactT: "Contact us", wa: "Order on WhatsApp", call: "Call us", waAria: "WhatsApp", callAria: "Call", ttSoon: "TikTok (soon)",
-      payT: "Payment", payIntro: "We accept:", instaBtn: "Pay the shop with InstaPay", payTo: "Sending to:",
-      copy: "Copy number", copied: "Copied ✓",
       menuSub: "Browse items and prices, order online", menuCta: "Shop here",
       hoursT: "Opening hours", satThu: "Saturday to Thursday", fri: "Friday", friHours: "Weekly day off",
       whyT: "Why Hero",
