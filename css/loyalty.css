@@ -468,7 +468,14 @@ body.adm .hidden { display: none !important; }
 }
 
 /* نافذة كود QR للينك الكارت في الإدارة */
-.adm__acts { flex-wrap: wrap; justify-content: flex-end; }
+/* لينك وQR وتعديل في صف واحد دايمًا، مفيش زرار ينزل تحت التاني */
+.adm__acts { flex-wrap: nowrap; justify-content: flex-end; flex-shrink: 0; }
+@media (max-width: 520px) {
+  .adm__row { gap: 7px; padding: 11px 9px; }
+  .adm__acts { gap: 4px; }
+  .adm__acts .adm__edit { padding: 6px 7px; }
+  .adm__who b { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+}
 .adm__qr { position: fixed; inset: 0; z-index: 60; display: grid; place-items: center; padding: 16px; background: rgba(10, 25, 15, .62); }
 .adm__qr.hidden { display: none; }
 .adm__qrcard { width: min(92vw, 400px); max-height: calc(100dvh - 32px); overflow: auto; background: #fff; border-radius: 18px; padding: 18px; text-align: center; box-shadow: 0 18px 44px rgba(0, 0, 0, .35); }
