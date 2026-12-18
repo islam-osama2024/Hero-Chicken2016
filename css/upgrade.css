@@ -63,7 +63,7 @@
   .free-del__badge b { font-size: 15px; }
   .free-del__badge i { font-size: 9px; }
   .free-del__kicker { font-size: 10px; }
-  .free-del__title { font-size: clamp(13px, 4.2vw, 15px); line-height: 1.3; letter-spacing: -.1px; }
+  .free-del__title { font-size: clamp(13px, 4.2vw, 15px); line-height: 1.3; letter-spacing: -.1px; white-space: normal; text-wrap: balance; }
   .free-del__sub { font-size: 10.5px; }
 }
 
