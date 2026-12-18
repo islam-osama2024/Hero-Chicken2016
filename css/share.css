@@ -6,7 +6,7 @@
 
 .share-btn {
   width: 44px;
-  height: 36px;
+  height: 44px;
   display: inline-grid;
   place-items: center;
   padding: 0;
@@ -41,7 +41,7 @@
   45% { transform: scale(1.18); }
   100% { transform: scale(1); }
 }
-@media (max-width: 699px) { .share-btn { min-height: 36px; min-width: 44px; } }
+@media (max-width: 699px) { .share-btn { min-height: 44px; min-width: 44px; } }
 
 /* رسالة صغيرة أسفل الشاشة (لما النسخ ينجح أو يفشل) */
 .share-toast {

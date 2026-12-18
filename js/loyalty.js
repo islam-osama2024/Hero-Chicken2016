@@ -1,6 +1,6 @@
 /* =========================================================
    Hero Chicken - loyalty.js
-   صفحة «نقاطي»: العميل بيكتب رقمه ويشوف كارت النقاط.
+   صفحة «نقاطي»: العميل بيفتح كارته من لينكه الخاص (مفيش بحث برقم التليفون، حماية لخصوصية العملاء).
    البيانات كلها من js/loyalty-data.js (محلي أو Firebase).
    ========================================================= */
 (function () {
@@ -128,30 +128,24 @@
     if (btn) btn.addEventListener("click", function () { share(btn.dataset.name, Number(btn.dataset.points)); });
   }
 
-  function search(rawPhone) {
-    var phone = H.normalizePhone(rawPhone);
+  /* البحث برقم التليفون مقفول بقواعد Firestore: أي حد يعرف رقم كان يقدر
+     يشوف كارت صاحبه. الدخول باللينك الخاص بس (?k=مفتاح عشوائي طويل). */
+  function search(raw) {
     var out = $("ptsResult");
     if (!out) return;
     setHint("");
-
-    if (!phone || phone.length < 8) {
+    var v = String(raw || "").trim();
+    var key = v;
+    try {
+      var u = new URL(v);
+      key = u.searchParams.get("k") || u.searchParams.get("key") || "";
+    } catch (e) { /* مش لينك: يمكن المفتاح نفسه */ }
+    if (!key || key.length < 16) {
       out.innerHTML = "";
-      setHint("اكتب رقم تليفون صحيح (11 رقم)");
+      setHint("لحماية خصوصيتك مفيش بحث برقم التليفون. الصق لينك الكارت الخاص اللي وصلك من المحل، أو كلّمنا على واتساب ونبعتهولك.");
       return;
     }
-
-    out.innerHTML = '<p class="pts__hint" style="color:#6f6a58">بندوّر على رقمك…</p>';
-    D.findByPhone(phone).then(function (c) {
-      if (!c) {
-        out.innerHTML = "";
-        setHint("الرقم ده مش مسجل عندنا. سجّله من الكاشير أو كلّمنا على واتساب.");
-        return;
-      }
-      showCustomer(c);
-    }).catch(function () {
-      out.innerHTML = "";
-      setHint("حصلت مشكلة في تحميل بياناتك، جرّب تاني.");
-    });
+    searchKey(key);
   }
 
   /* ---------- البحث بالمفتاح (لينك الكارت الخاص) ---------- */
@@ -163,7 +157,7 @@
     D.findByKey(key).then(function (c) {
       if (!c) {
         out.innerHTML = "";
-        setHint("اللينك ده مش شغال. اكتب رقمك تحت أو كلّمنا على واتساب.");
+        setHint("اللينك ده مش شغال. اتأكد إنك لصقته كامل، أو كلّمنا على واتساب.");
         return;
       }
       showCustomer(c);
@@ -206,8 +200,8 @@
       });
     }
 
-    // روابط مباشرة: ?points=1 لفتح الصفحة، ?phone=01xxxxxxxxx للبحث بالرقم،
-    // و?k=<مفتاح> للينك الكارت الخاص بالعميل
+    // روابط مباشرة: ?points=1 لفتح الصفحة، و?k=<مفتاح> للينك الكارت الخاص.
+    // ?phone= القديم ما بيبحثش خلاص (خصوصية)، بيوري رسالة اللينك الخاص.
     try {
       var q = new URLSearchParams(location.search);
       var phone = q.get("phone");
@@ -215,9 +209,8 @@
       if (q.get("points") === "1" || phone || key) openPage();
       if (key) {
         searchKey(key);
-      } else if (phone && $("ptsPhone")) {
-        $("ptsPhone").value = phone;
-        search(phone);
+      } else if (phone) {
+        setHint("لحماية خصوصيتك مفيش بحث برقم التليفون. الصق لينك الكارت الخاص اللي وصلك من المحل، أو كلّمنا على واتساب ونبعتهولك.");
       }
     } catch (e) {}
   }

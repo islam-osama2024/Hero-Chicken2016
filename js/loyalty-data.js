@@ -21,14 +21,12 @@
   var COLLECTION = "customers";
   var KEY_LEN = 20;
 
-  /* ---------- بيانات تجريبية (للمعاينة المحلية بس) ---------- */
-  var SEED = [
-    { id: "HC-1001", name: "إلياس إسلام", phone: "01021771120", spend: 12480, points: 124, vip: true, star: true, photo: "", since: "2025" },
-    { id: "HC-1002", name: "محمود سيد", phone: "01123456789", spend: 3420, points: 34, vip: true, star: false, photo: "", since: "2025" },
-    { id: "HC-1003", name: "سارة علي", phone: "01234567890", spend: 1860, points: 18, vip: false, star: false, photo: "", since: "2026" },
-    { id: "HC-1004", name: "هالة فتحي", phone: "01011223344", spend: 940, points: 9, vip: false, star: false, photo: "", since: "2026" },
-    { id: "HC-1005", name: "كريم عبد الله", phone: "01555667788", spend: 260, points: 2, vip: false, star: false, photo: "", since: "2026" }
-  ];
+  /* مفيش بيانات تجريبية في نسخة الإنتاج: المخزن المحلي بيبدأ فاضي،
+     والعملاء الحقيقيين في Firestore بس. */
+  var SEED = [];
+  /* بصمات البيانات التجريبية القديمة عشان تتمسح من أجهزة زارت النسخة القديمة */
+  var OLD_SEED = { "HC-1001|01021771120": 1, "HC-1002|01123456789": 1, "HC-1003|01234567890": 1,
+                   "HC-1004|01011223344": 1, "HC-1005|01555667788": 1 };
 
   /* ---------- أدوات ---------- */
   var AR_DIGITS = "٠١٢٣٤٥٦٧٨٩";
@@ -131,18 +129,15 @@
     }
     function all() {
       var list = read();
-      if (!list) { list = SEED.map(clean); write(list); }
-      return list;
+      if (!list) { list = SEED.map(clean); write(list); return list; }
+      var kept = list.filter(function (c) { return !OLD_SEED[c.id + "|" + c.phone]; });
+      if (kept.length !== list.length) write(kept);
+      return kept;
     }
     var signedIn = false;
     return {
       mode: "local",
       list: function () { return Promise.resolve(all().slice()); },
-      findByPhone: function (phone) {
-        var p = normalizePhone(phone);
-        var hit = all().filter(function (c) { return c.phone === p; })[0] || null;
-        return Promise.resolve(hit);
-      },
       findByKey: function (key) {
         var k = String(key || "");
         var hit = all().filter(function (c) { return c.key === k; })[0] || null;
@@ -206,15 +201,6 @@
           snap.forEach(function (d) { out.push(fromDoc(d)); });
           out.sort(function (a, b) { return (b.spend || 0) - (a.spend || 0); });
           return out;
-        });
-      },
-      findByPhone: function (phone) {
-        var p = normalizePhone(phone);
-        var q = FS.query(FS.collection(db, COLLECTION), FS.where("phone", "==", p), FS.limit(1));
-        return FS.getDocs(q).then(function (snap) {
-          var hit = null;
-          snap.forEach(function (d) { hit = fromDoc(d); });
-          return hit;
         });
       },
       findByKey: function (key) {
@@ -289,7 +275,6 @@
     RULES: RULES,
     mode: function () { return store().then(function (s) { return s.mode; }); },
     list: function () { return store().then(function (s) { return s.list(); }); },
-    findByPhone: function (phone) { return store().then(function (s) { return s.findByPhone(phone); }); },
     findByKey: function (key) { return store().then(function (s) { return s.findByKey(key); }); },
     add: function (data) {
       return API.list().then(function (list) {

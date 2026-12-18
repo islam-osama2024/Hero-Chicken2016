@@ -290,7 +290,7 @@ body {
 .free-del__kicker { font-size: 11px; font-weight: 700; letter-spacing: .3px; color: #e8c75a; }
 .free-del__title { font-size: 18px; font-weight: 900; line-height: 1.35; color: #fff; }
 .free-del__sub { font-size: 12px; opacity: .88; }
-.free-del__badge { flex: 0 0 auto; display: flex; flex-direction: column; align-items: center; justify-content: center; width: 60px; height: 60px; border-radius: 50%; color: #143d24; background: radial-gradient(circle at 30% 25%, #f3dc84, #c9a227); box-shadow: 0 3px 10px rgba(0, 0, 0, .3); transform: rotate(-8deg); line-height: 1; }
+.free-del__badge { flex: 0 0 auto; display: flex; flex-direction: column; align-items: center; justify-content: center; min-width: 60px; height: 60px; padding: 0 9px; box-sizing: border-box; border-radius: 999px; color: #143d24; background: radial-gradient(circle at 30% 25%, #f3dc84, #c9a227); box-shadow: 0 3px 10px rgba(0, 0, 0, .3); transform: rotate(-8deg); line-height: 1; }
 .free-del__badge b { font-size: 20px; font-weight: 900; }
 .free-del__badge i { font-style: normal; font-size: 10px; font-weight: 800; margin-top: 2px; }
 @media (min-width: 700px) { .free-del { max-width: 936px; margin-inline: auto; padding: 18px 22px; } .free-del__title { font-size: 22px; } }

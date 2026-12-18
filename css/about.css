@@ -52,9 +52,6 @@
 .ab-btn--call.ab-btn--or { border-color: #ff7900; }
 .ab-carr { display: inline-flex; align-items: center; gap: 7px; }
 .ab-carr__mark { width: 24px; height: 24px; flex: none; display: block; object-fit: contain; }
-.ab-btn--instapay { background: #4f2a76; color: #fff; border-color: #4f2a76; box-shadow: 0 3px 8px rgba(79, 42, 118, .3); }
-.ab-btn--copy { width: 100%; background: transparent; color: var(--ab-ink); border-color: var(--ab-line); min-height: 46px; font-size: 14px; }
-.ab-btn--copy.is-done { color: var(--ab-primary); border-color: var(--ab-primary); }
 .ab-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 .ab-btn--two { flex-direction: column; gap: 1px; min-height: 52px; padding: 5px 4px; font-size: 14.5px; }
 .ab-btn--two bdi { font-weight: 900; letter-spacing: .2px; white-space: nowrap; }
@@ -69,49 +66,6 @@
 .ab-btn--soon:hover, .ab-btn--soon:active { transform: none; box-shadow: none; }
 .ab-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
 .ab-row .ab-btn { flex: 1 1 150px; }
-
-/* الدفع */
-.ab-paylogos { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 6px 0; }
-.ab-paylogo { display: inline-flex; align-items: center; gap: 6px; padding: 5px 9px; min-height: 36px; border: 1px solid var(--ab-line); border-radius: 12px; background: #fff; color: #13241b; box-sizing: border-box; font-size: 14px; }
-.ab-paylogo img { height: 20px; width: auto; display: block; }
-.ab-pay { display: flex; flex-direction: column; gap: 6px; background: var(--ab-surface-2); }
-.ab-paygrid { display: grid; grid-template-columns: 1fr; gap: 8px; align-items: start; }
-.ab-paygrid .ab-card { margin-top: 0; }
-.ab-payto { text-align: center; font-size: 12px; color: var(--ab-muted); overflow-wrap: anywhere; }
-.ab-payto bdi { display: block; margin-top: 1px; font-size: 12.5px; font-weight: 800; color: var(--ab-ink); word-break: break-all; }
-.ab-paynum { font-size: 17px; font-weight: 900; letter-spacing: .5px; text-align: center; color: var(--ab-ink); font-variant-numeric: tabular-nums; }
-.ab-payname { font-size: 11.5px; line-height: 1.45; text-align: center; color: var(--ab-muted); overflow-wrap: anywhere; }
-.ab-payname__lbl { display: block; font-size: 11px; }
-.ab-payname bdi { font-weight: 700; color: var(--ab-ink); }
-
-/* كارتي الدفع: كل واحد بشريط وخلفية بلون برنده (فودافون أحمر، إنستاباي بنفسجي) */
-.ab-pay { position: relative; overflow: hidden; padding-inline-start: 16px; border-width: 1.5px; }
-.ab-pay::before { content: ""; position: absolute; inset-block: 0; inset-inline-start: 0; width: 4px; background: var(--pay); }
-.ab-pay--vf { --pay: #e60000; --pay-line: rgba(230, 0, 0, .32); background: #fff4f4; border-color: var(--pay-line); }
-.ab-pay--vf .ab-label { color: #c00000; }
-.ab-pay--vf .ab-paynum { color: #a80000; }
-.ab-pay--insta { --pay: #4f2a76; --pay-line: rgba(79, 42, 118, .32); background: #f7f2fc; border-color: var(--pay-line); }
-.ab-pay--insta .ab-payto { color: #6a3f96; }
-.ab-pay--insta .ab-payto bdi { color: #4f2a76; }
-:root[data-theme="dark"] .ab-pay--vf { background: #2b1416; border-color: rgba(255, 100, 100, .34); }
-:root[data-theme="dark"] .ab-pay--vf .ab-label { color: #ff9a9a; }
-:root[data-theme="dark"] .ab-pay--vf .ab-paynum { color: #ffd0d0; }
-:root[data-theme="dark"] .ab-pay--insta { background: #241834; border-color: rgba(170, 130, 215, .34); }
-:root[data-theme="dark"] .ab-pay--insta .ab-payto { color: #c8aae6; }
-:root[data-theme="dark"] .ab-pay--insta .ab-payto bdi { color: #e2d0f5; }
-
-/* كارت فودافون: أصغر شوية عشان يبقى في نفس حجم كارت إنستاباي */
-.ab-pay--vf {
-  display: grid; grid-template-columns: auto auto 1fr;
-  grid-template-areas: "label label label" "num copy ." "name name name";
-  justify-content: start;
-  align-items: center; column-gap: 8px; row-gap: 6px;
-  padding-block: 10px; padding-inline: 16px 10px;
-}
-.ab-pay--vf .ab-label { grid-area: label; margin-bottom: 0; font-size: 12.5px; }
-.ab-pay--vf .ab-paynum { grid-area: num; text-align: start; font-size: 16px; letter-spacing: .4px; }
-.ab-pay--vf .ab-payname { grid-area: name; text-align: start; font-size: 10.5px; line-height: 1.35; }
-.ab-pay--vf .ab-btn--copy { grid-area: copy; width: auto; min-height: 34px; padding: 4px 12px; font-size: 12px; }
 
 /* كارت المنيو */
 .ab-menu { display: flex; align-items: center; gap: 10px; margin-top: 14px; padding: 11px; min-height: 54px; box-sizing: border-box; border-radius: 18px; text-decoration: none; color: #0f3320; background: linear-gradient(160deg, #f1d878, #e8c75a 50%, #c9a227); border: 2px solid #a8842a; box-shadow: 0 4px 12px rgba(201, 162, 39, .35); transition: transform .2s ease, box-shadow .2s ease; }
@@ -163,8 +117,6 @@ body.ab-page { padding-bottom: 0; }
 @media (prefers-reduced-motion: no-preference) {
   html.js .rv { opacity: 0; transform: translateY(18px); transition: opacity .6s cubic-bezier(.2, .8, .3, 1) var(--d, 0s), transform .6s cubic-bezier(.2, .8, .3, 1) var(--d, 0s); }
   html.js .rv.is-in { opacity: 1; transform: none; }
-  html.js .ab-pay.rv { transform: translateY(14px) scale(.97); transition-timing-function: cubic-bezier(.2, .9, .3, 1.15); }
-  html.js .ab-pay.rv.is-in { transform: none; }
   .ab-why__item:nth-child(2), .ab-why__item:nth-child(3) { transition-delay: .06s; }
   .ab-status.is-open .ab-dot::after, .status.is-open i::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: currentColor; animation: abPulse 2.2s ease-out infinite; }
   .status.is-open i { position: relative; color: #25d366; }
@@ -193,8 +145,6 @@ body.ab-page { padding-bottom: 0; }
 .ab-fig:not(.ab-fig--wide) img { aspect-ratio: 1 / 1; object-fit: cover; object-position: 50% 65%; }
 .ab-fig figcaption { padding: 7px 9px; font-size: 11.5px; font-weight: 700; line-height: 1.45; color: var(--ab-ink); }
 .ab-fig--wide figcaption { font-size: 12px; }
-.ab-paylogo { padding: 8px 10px; }
-.ab-paylogo img[alt="InstaPay"] { height: 20px; }
 
 
 /* =========================================================

@@ -4,14 +4,24 @@
    الصور والفيديو بتتاخد من الكاش العادي عشان السرعة. ولو مفيش نت بنستخدم آخر نسخة محفوظة.
    صفحة البيانات (hero-info) بقت مسجّلة السيرفس وركر بنفسها، وصورها وشعارات الشبكات بقت محفوظة
    في الكاش، فبتفتح برضه لو النت قطع. */
-const CACHE = "hc-v8-info-offline";
+const CACHE = "hc-v9-audit-fixes";
+const MEDIA_CACHE = "hc-media-v1";            // الصور والفيديو في كاش لوحدهم بسقف
+const MEDIA_MAX = 80;                         // أقصى عدد ملفات ميديا محفوظة
 const CORE = ["./", "index.html", "hero-info.html",
-  "css/style.css", "css/about.css", "css/concept.css", "css/dark.css", "css/upgrade.css", "css/share.css",
-  "js/data.js", "js/main.js", "js/about.js", "js/share.js", "manifest.webmanifest",
+  "css/style.css", "css/about.css", "css/concept.css", "css/dark.css", "css/upgrade.css", "css/motion.css", "css/loyalty.css", "css/share.css",
+  "js/data.js", "js/main.js", "js/about.js", "js/share.js", "js/loyalty-data.js", "js/loyalty.js", "manifest.webmanifest",
   "images/opt/logo.png", "images/opt/shop-d.jpg", "images/about-map-2.jpg",
-  "images/pay-instapay.png", "images/about-qr.png",
+  "images/about-qr.png",
   "images/carriers/vodafone.svg", "images/carriers/orange.svg", "images/carriers/whatsapp.svg"];
 const CODE = /\.(?:html|js|css|json|webmanifest)$/i;
+const MEDIA = /\.(?:png|jpe?g|webp|gif|svg|mp4|webm)$/i;
+
+/* سقف كاش الميديا: لو عدّى الحد بنشيل الأقدم (أول مفاتيح اتحفظت) */
+async function trimMedia() {
+  const c = await caches.open(MEDIA_CACHE);
+  const keys = await c.keys();
+  for (let i = 0; i < keys.length - MEDIA_MAX; i++) await c.delete(keys[i]);
+}
 
 self.addEventListener("install", (e) => {
   e.waitUntil(
@@ -24,7 +34,7 @@ self.addEventListener("install", (e) => {
 self.addEventListener("activate", (e) => {
   e.waitUntil(
     caches.keys()
-      .then((k) => Promise.all(k.filter((x) => x !== CACHE).map((x) => caches.delete(x))))
+      .then((k) => Promise.all(k.filter((x) => x !== CACHE && x !== MEDIA_CACHE).map((x) => caches.delete(x))))
       .then(() => self.clients.claim())
   );
 });
@@ -38,7 +48,11 @@ self.addEventListener("fetch", (e) => {
   e.respondWith(
     (fresh ? fetch(r, { cache: "no-cache" }) : fetch(r))
       .then((res) => {
-        if (res.status === 200) { const copy = res.clone(); caches.open(CACHE).then((c) => c.put(r, copy)); }
+        if (res.status === 200) {
+          const copy = res.clone();
+          if (MEDIA.test(url.pathname)) caches.open(MEDIA_CACHE).then((c) => c.put(r, copy)).then(trimMedia);
+          else caches.open(CACHE).then((c) => c.put(r, copy));
+        }
         return res;
       })
       .catch(() => caches.match(r, { ignoreSearch: true }).then((hit) =>
