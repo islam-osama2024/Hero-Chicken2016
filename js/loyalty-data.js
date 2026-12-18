@@ -138,11 +138,6 @@
     return {
       mode: "local",
       list: function () { return Promise.resolve(all().slice()); },
-      findByPhone: function (phone) {
-        var p = normalizePhone(phone);
-        var hit = all().filter(function (c) { return c.phone === p; })[0] || null;
-        return Promise.resolve(hit);
-      },
       findByKey: function (key) {
         var k = String(key || "");
         var hit = all().filter(function (c) { return c.key === k; })[0] || null;
@@ -206,15 +201,6 @@
           snap.forEach(function (d) { out.push(fromDoc(d)); });
           out.sort(function (a, b) { return (b.spend || 0) - (a.spend || 0); });
           return out;
-        });
-      },
-      findByPhone: function (phone) {
-        var p = normalizePhone(phone);
-        var q = FS.query(FS.collection(db, COLLECTION), FS.where("phone", "==", p), FS.limit(1));
-        return FS.getDocs(q).then(function (snap) {
-          var hit = null;
-          snap.forEach(function (d) { hit = fromDoc(d); });
-          return hit;
         });
       },
       findByKey: function (key) {
@@ -289,7 +275,6 @@
     RULES: RULES,
     mode: function () { return store().then(function (s) { return s.mode; }); },
     list: function () { return store().then(function (s) { return s.list(); }); },
-    findByPhone: function (phone) { return store().then(function (s) { return s.findByPhone(phone); }); },
     findByKey: function (key) { return store().then(function (s) { return s.findByKey(key); }); },
     add: function (data) {
       return API.list().then(function (list) {

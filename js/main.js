@@ -199,7 +199,7 @@ function renderFooter() {
 
 // أيقونة القسم: صورة طبيعية لو متوفرة، والإيموجي احتياطي لو الصورة ما اتحملتش
 const catIcon = (cat, cls) => cat.img
-  ? `<img class="${cls}" src="${cat.img.replace("images/", "images/opt/")}" alt="${esc(cat[lang])}" loading="lazy" decoding="async" data-fb="${cat.icon}" data-o="${cat.img}" onerror="if(!this.dataset.r){this.dataset.r=1;this.src=this.dataset.o}else{this.outerHTML=this.dataset.fb}">`
+  ? `<img class="${cls}" src="${cat.img.replace("images/", "images/opt/")}" alt="" loading="lazy" decoding="async" data-fb="${cat.icon}" data-o="${cat.img}" onerror="if(!this.dataset.r){this.dataset.r=1;this.src=this.dataset.o}else{this.outerHTML=this.dataset.fb}">`
   : (cls === "chip__icon" ? `<span class="chip__icon">${cat.icon}</span>` : cat.icon);
 
 /* ---------- الأكثر طلباً ---------- */

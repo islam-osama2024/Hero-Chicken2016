@@ -11,7 +11,7 @@ const CORE = ["./", "index.html", "hero-info.html",
   "css/style.css", "css/about.css", "css/concept.css", "css/dark.css", "css/upgrade.css", "css/motion.css", "css/loyalty.css", "css/share.css",
   "js/data.js", "js/main.js", "js/about.js", "js/share.js", "js/loyalty-data.js", "js/loyalty.js", "manifest.webmanifest",
   "images/opt/logo.png", "images/opt/shop-d.jpg", "images/about-map-2.jpg",
-  "images/pay-instapay.png", "images/about-qr.png",
+  "images/about-qr.png",
   "images/carriers/vodafone.svg", "images/carriers/orange.svg", "images/carriers/whatsapp.svg"];
 const CODE = /\.(?:html|js|css|json|webmanifest)$/i;
 const MEDIA = /\.(?:png|jpe?g|webp|gif|svg|mp4|webm)$/i;
