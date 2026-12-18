@@ -104,6 +104,7 @@
     h += '<div class="adm__pts"><b>' + H.money(c.points) + "</b><span>نقطة</span></div>";
     h += '<div class="adm__acts">';
     h += '<button class="adm__edit" type="button" data-link="' + esc(c.key) + '" title="انسخ لينك كارت العميل">لينك</button>';
+    h += '<button class="adm__edit" type="button" data-qr="' + esc(c.key) + '" title="اعرض كود QR للينك كارت العميل">QR</button>';
     h += '<button class="adm__edit" type="button" data-edit="' + esc(c.id) + '">تعديل</button>';
     h += "</div>";
     h += "</div>";
@@ -127,6 +128,72 @@
     }
     window.prompt("انسخ اللينك:", url);
   }
+
+  /* ---------- كود QR للينك الكارت ----------
+     بيتولّد محليًا بمكتبة js/qrcode.js المدمجة في الملفات (من غير CDN)،
+     فبيشتغل أوفلاين. اللينك نفسه اللي زرار «لينك» بينسخه بالظبط. */
+  var qrUrl = "";
+  var qrName = "";
+
+  function drawQr(url) {
+    var qr = window.qrcode(0, "M");
+    qr.addData(url);
+    qr.make();
+    var count = qr.getModuleCount();
+    var quiet = 4;                       // هامش أبيض حوالين الكود عشان المسح
+    var scale = Math.max(4, Math.floor(720 / (count + quiet * 2)));
+    var size = (count + quiet * 2) * scale;
+    var cv = $("qrCanvas");
+    cv.width = size;
+    cv.height = size;
+    var ctx = cv.getContext("2d");
+    ctx.fillStyle = "#ffffff";
+    ctx.fillRect(0, 0, size, size);
+    ctx.fillStyle = "#000000";
+    for (var r = 0; r < count; r++) {
+      for (var c = 0; c < count; c++) {
+        if (qr.isDark(r, c)) ctx.fillRect((c + quiet) * scale, (r + quiet) * scale, scale, scale);
+      }
+    }
+  }
+
+  function openQr(key) {
+    var cust = customers.filter(function (c) { return c.key === key; })[0];
+    qrName = cust ? cust.name : "";
+    qrUrl = cardLink(key);
+    try {
+      drawQr(qrUrl);
+    } catch (err) {
+      alert("مش قادر أولّد كود QR. استخدم زرار «لينك» وانسخ اللينك.");
+      return;
+    }
+    $("qrTitle").textContent = qrName ? "كارت " + qrName : "كارت العميل";
+    $("qrLink").textContent = qrUrl;
+    $("qrModal").classList.remove("hidden");
+    $("qrClose").focus();
+  }
+
+  function closeQr() {
+    $("qrModal").classList.add("hidden");
+  }
+
+  $("qrClose").addEventListener("click", closeQr);
+  $("qrModal").addEventListener("click", function (e) {
+    if (e.target === $("qrModal")) closeQr();
+  });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && !$("qrModal").classList.contains("hidden")) closeQr();
+  });
+
+  $("qrDownload").addEventListener("click", function () {
+    var a = document.createElement("a");
+    var safe = (qrName || "customer").replace(/[^\w\u0600-\u06FF-]+/g, "-");
+    a.download = "hero-chicken-card-" + safe + ".png";
+    a.href = $("qrCanvas").toDataURL("image/png");
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+  });
 
   function renderList() {
     var q = ($("admSearch").value || "").trim();
@@ -242,7 +309,7 @@
 
   /* ---------- تعديل / حذف / صورة ---------- */
   $("admList").addEventListener("click", function (e) {
-    var t = e.target.closest("[data-edit],[data-cancel],[data-del],[data-clear-photo],[data-link]");
+    var t = e.target.closest("[data-edit],[data-cancel],[data-del],[data-clear-photo],[data-link],[data-qr]");
     if (!t) return;
 
     if (t.dataset.edit) {
@@ -252,6 +319,10 @@
     }
     if (t.dataset.link) {
       copyLink(t.dataset.link);
+      return;
+    }
+    if (t.dataset.qr) {
+      openQr(t.dataset.qr);
       return;
     }
     if (t.dataset.cancel) {

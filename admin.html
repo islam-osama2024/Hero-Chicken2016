@@ -101,6 +101,22 @@
   </div>
 </div>
 
+
+<!-- ========== كود QR للينك الكارت ========== -->
+<div class="adm__qr hidden" id="qrModal" role="dialog" aria-modal="true" aria-labelledby="qrTitle">
+  <div class="adm__qrcard">
+    <h2 id="qrTitle">كارت العميل</h2>
+    <p>خلّي العميل يمسح الكود بكاميرا موبايله وهيفتح كارته على طول</p>
+    <canvas id="qrCanvas" width="720" height="720" aria-label="كود QR للينك كارت العميل"></canvas>
+    <small id="qrLink" dir="ltr"></small>
+    <div class="adm__qract">
+      <button class="adm__save" id="qrDownload" type="button">تنزيل الصورة</button>
+      <button class="adm__cancel" id="qrClose" type="button">إغلاق</button>
+    </div>
+  </div>
+</div>
+
+<script src="js/qrcode.js"></script>
 <script src="js/loyalty-data.js"></script>
 <script src="js/admin.js"></script>
 </body>

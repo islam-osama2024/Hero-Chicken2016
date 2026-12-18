@@ -466,3 +466,17 @@ body.adm .hidden { display: none !important; }
 @media (min-width: 900px) {
   .adm__acts { margin-inline-start: 0; justify-self: end; gap: 8px; }
 }
+
+/* نافذة كود QR للينك الكارت في الإدارة */
+.adm__acts { flex-wrap: wrap; justify-content: flex-end; }
+.adm__qr { position: fixed; inset: 0; z-index: 60; display: grid; place-items: center; padding: 16px; background: rgba(10, 25, 15, .62); }
+.adm__qr.hidden { display: none; }
+.adm__qrcard { width: min(92vw, 400px); max-height: calc(100dvh - 32px); overflow: auto; background: #fff; border-radius: 18px; padding: 18px; text-align: center; box-shadow: 0 18px 44px rgba(0, 0, 0, .35); }
+.adm__qrcard h2 { margin: 0 0 4px; font-size: 17px; color: #28301f; }
+.adm__qrcard p { margin: 0 0 12px; font-size: 12px; color: #7a7460; line-height: 1.7; }
+.adm__qrcard canvas { display: block; width: min(78vw, 320px); height: auto; aspect-ratio: 1; margin: 0 auto; background: #fff; border: 1px solid var(--line); border-radius: 12px; }
+.adm__qrcard small { display: block; margin-top: 10px; font-size: 10px; color: #8a8570; word-break: break-all; }
+.adm__qract { display: flex; gap: 8px; margin-top: 14px; }
+.adm__qract .adm__save, .adm__qract .adm__cancel { min-height: 44px; }
+:root[data-theme="dark"] .adm__qrcard { background: #16211a; }
+:root[data-theme="dark"] .adm__qrcard h2 { color: var(--ink); }
