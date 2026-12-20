@@ -203,7 +203,6 @@ const CATEGORIES = [
       { ar: "بيض أحمر", en: "Brown eggs", price: 155, unit: "tray", img: "images/brown-eggs.jpg" },
       { ar: "بيض مميز", en: "Premium eggs", price: 130, unit: "tray", img: "images/premium-eggs.jpg" },
       { ar: "بيض نباتي", en: "Vegetarian eggs", price: 170, unit: "tray", img: "images/vegetarian-eggs.jpg" },  // ⚠ سعر تقديري
-      { ar: "بيض سمان", en: "Quail eggs", price: 95, unit: "tray", img: "images/quail-eggs.jpg" }  // ⚠ سعر تقديري
     ]
   },
   {
@@ -218,21 +217,6 @@ const CATEGORIES = [
     ]
   },
   {
-    ar: "خبز", en: "Bread", img: "images/syrian-bread.jpg", icon: "🥖",
-    items: [
-      { ar: "عيش سوري", en: "Syrian bread", price: 40, unit: "bag", img: "images/syrian-bread.jpg" },  // ⚠ سعر تقديري
-      { ar: "عيش كيذر", en: "Kaiser bread", price: 60, unit: "bag", img: "images/kaiser-bread.jpg" },  // ⚠ سعر تقديري
-      { ar: "عيش فرنساوي", en: "French bread", price: 30, unit: "bag", img: "images/french-bread.jpg" }  // ⚠ سعر تقديري
-    ]
-  },
-  {
-    ar: "شواية بيتي", en: "Home grills", img: "images/home-grill-small.jpg", icon: "🔥",
-    items: [
-      { ar: "شواية بيتي صغيرة", en: "Home grill (small)", price: 299, unit: "unit", img: "images/home-grill-small.jpg" },
-      { ar: "شواية بيتي كبيرة", en: "Home grill (large)", price: 450, unit: "unit", img: "images/home-grill-large.jpg" }
-    ]
-  },
-  {
     ar: "أرز", en: "Rice", img: "images/basmati-rice.jpg", icon: "🍚",
     items: [
       { ar: "أرز بسمتي", en: "Basmati rice", price: 95, unit: "kg", img: "images/basmati-rice.jpg" },
@@ -242,7 +226,6 @@ const CATEGORIES = [
   {
     ar: "بقالة", en: "Grocery", img: "images/fresh-mushrooms.jpg", icon: "🛒",
     items: [
-      { ar: "ماشروم طازج", en: "Fresh mushrooms", price: 60, unit: "tray", img: "images/fresh-mushrooms.jpg" },  // ⚠ سعر تقديري
       { ar: "ماشروم علب", en: "Canned mushrooms", price: 55, unit: "pack", img: "images/canned-mushrooms.jpg" },  // ⚠ سعر تقديري
       { ar: "كريمة لباني", en: "Labani cream", price: 75, unit: "pack", img: "images/labani-cream.jpg" }
     ]
