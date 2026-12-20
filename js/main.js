@@ -23,16 +23,15 @@ const findItem = (id) => {
   return null;
 };
 /* بيتحقق من سطر محفوظ وبيرجّعه نضيف أو null:
-   - الهوية: لو فيه id بندوّر بيه (وبنحدّث c/i لمكان الصنف الحالي)،
-     ولو سلة قديمة من غير id بنرحّلها من c/i وبنحط لها id.
+   - الهوية: لازم id ثابت وبندوّر بيه (وبنحدّث c/i لمكان الصنف الحالي).
+     سطر قديم من غير id بيترفض: مؤشرات c/i ممكن تشاور على صنف تاني
+     بعد حذف أو إعادة ترتيب أقسام/أصناف، فمش آمن نرحّله بيها.
    - الكمية: رقم موجب، على خطوة الوحدة (نص كيلو للكيلو، واحد لغيره)،
      وتحت السقف. السالب والصفر والكسر الغلط والنص بيترفضوا. */
 const cleanLine = (l) => {
   if (!l || typeof l !== "object") return null;
-  let found = null;
-  if (typeof l.id === "string" && l.id) found = findItem(l.id);
-  else if (Number.isInteger(l.c) && Number.isInteger(l.i) && CATEGORIES[l.c] && CATEGORIES[l.c].items[l.i])
-    found = { c: l.c, i: l.i, it: CATEGORIES[l.c].items[l.i] };
+  if (typeof l.id !== "string" || !l.id) return null;
+  const found = findItem(l.id);
   if (!found || found.it.soldOut) return null;
   const step = found.it.unit === "kg" ? 0.5 : 1;
   const qty = Number(l.qty);
