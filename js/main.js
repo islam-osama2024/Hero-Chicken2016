@@ -522,10 +522,12 @@ function renderDate() {
   el.dateTime = `${part("year")}-${part("month")}-${part("day")}`;
 }
 function fmtTime(hhmm) {
+   if (toMin(hhmm) === 1440) return lang === "ar" ? "12 منتصف الليل" : "12 midnight";
   const hr = Math.floor(toMin(hhmm) / 60) % 24, mn = toMin(hhmm) % 60;
   const suf = lang === "ar" ? (hr < 12 ? "ص" : "م") : (hr < 12 ? "AM" : "PM");
   return `${hr % 12 || 12}${mn ? ":" + String(mn).padStart(2, "0") : ""} ${suf}`;
 }
+
 function renderStatus() {
   const t = txt(), o = isOpenNow(), H = CONFIG.hours, el = $("status");
   el.className = "status " + (o ? "is-open" : "is-closed");
