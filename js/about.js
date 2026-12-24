@@ -96,6 +96,7 @@
     return { day: ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].indexOf(g("weekday")), min: Number(g("hour")) * 60 + Number(g("minute")) };
   }
   function fmtTime(hhmm) {
+     if (toMin(hhmm) === 1440) return lang === "ar" ? "12 منتصف الليل" : "12 midnight";
     const hr = Math.floor(toMin(hhmm) / 60) % 24, mn = toMin(hhmm) % 60;
     const suf = lang === "ar" ? (hr < 12 ? "ص" : "م") : (hr < 12 ? "AM" : "PM");
     return `${hr % 12 || 12}${mn ? ":" + String(mn).padStart(2, "0") : ""} ${suf}`;
