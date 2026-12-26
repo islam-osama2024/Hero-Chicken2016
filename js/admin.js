@@ -71,6 +71,38 @@
     });
   }
 
+  /* ---------- النقاط: تلقائي من المشتريات ----------
+     القاعدة: كل 100 جنيه = نقطة (HCLoyalty.helpers.pointsFromSpend).
+     خانة النقاط بتفضل فاضية = تلقائي، ولو اكتب فيها رقم بيبقى يدوي. */
+  function autoLine(auto, stored) {
+    var txt = "تلقائي: " + H.money(auto) + " نقطة (كل " + H.money(D.RULES.egpPerPoint) + " جنيه = نقطة)";
+    if (stored != null && Number(stored) !== Number(auto)) {
+      txt += " · المحفوظ حاليًا: " + H.money(Number(stored) || 0);
+    }
+    return txt;
+  }
+
+  function autoHint(form) {
+    var box = form.querySelector("[data-auto]");
+    if (!box) return;
+    var spendEl = form.querySelector('[data-f="spend"]');
+    var ptsEl = form.querySelector('[data-f="points"]');
+    if (!spendEl || !ptsEl) return;
+    var txt = box.querySelector("[data-auto-txt]");
+    var btn = box.querySelector("[data-auto-reset]");
+    var auto = H.pointsFromSpend(Number(spendEl.value) || 0);
+    if (String(ptsEl.value || "").trim() !== "") {
+      txt.textContent = "يدوي: " + H.money(Math.max(0, Math.floor(Number(ptsEl.value) || 0))) + " نقطة — مش هتتحسب من المشتريات";
+      box.classList.add("is-manual");
+      if (btn) btn.hidden = false;
+    } else {
+      var stored = box.getAttribute("data-stored");
+      txt.textContent = autoLine(auto, stored === null || stored === "" ? null : Number(stored));
+      box.classList.remove("is-manual");
+      if (btn) btn.hidden = true;
+    }
+  }
+
   function editorHtml(c) {
     var photo = editPhoto[c.id] != null ? editPhoto[c.id] : (c.photo || "");
     var av = photo
@@ -80,7 +112,9 @@
     h += '<div class="adm__edrow"><div><label>الاسم</label><input type="text" data-f="name" value="' + esc(c.name) + '"></div>';
     h += '<div><label>الموبايل</label><input type="tel" dir="ltr" data-f="phone" value="' + esc(c.phone) + '"></div></div>';
     h += '<div class="adm__edrow"><div><label>إجمالي المشتريات (ج.م)</label><input type="number" min="0" step="1" data-f="spend" value="' + (Number(c.spend) || 0) + '"></div>';
-    h += '<div><label>النقاط</label><input type="number" min="0" step="1" data-f="points" value="' + (Number(c.points) || 0) + '"></div></div>';
+    h += '<div><label>النقاط</label><input type="number" min="0" step="1" data-f="points" value="" placeholder="' + H.money(H.pointsFromSpend(c.spend)) + '">';
+    h += '<div class="adm__auto" data-auto="1" data-stored="' + (Number(c.points) || 0) + '"><span data-auto-txt>' + autoLine(H.pointsFromSpend(c.spend), c.points) + '</span>';
+    h += '<button class="adm__autobtn" type="button" data-auto-reset="1" hidden>رجّع للتلقائي</button></div></div></div>';
     h += '<div class="adm__photo">' + av + '<label>تغيير الصورة<input type="file" accept="image/*" data-photo="' + esc(c.id) + '"></label>';
     h += '<button class="adm__cancel" type="button" data-clear-photo="' + esc(c.id) + '">مسح</button></div>';
     h += '<label class="adm__chk"><input type="checkbox" data-f="vip"' + (H.isVip(c) ? " checked" : "") + "> VIP</label>";
@@ -285,6 +319,64 @@
     $("newPhoto").value = "";
   });
 
+  /* ---------- إعادة حساب نقاط الكل ---------- */
+  function recalcAll() {
+    var btn = $("recalcBtn");
+    if (btn.disabled) return;
+    D.list().then(function (list) {
+      if (!list.length) { alert("مفيش عملاء لسه."); return; }
+      var todo = list.filter(function (c) {
+        return (Number(c.points) || 0) !== H.pointsFromSpend(c.spend);
+      });
+      if (!todo.length) {
+        alert("نقاط الـ" + H.money(list.length) + " عميل كلهم مطابقين للمشتريات. مفيش حاجة تتغير.");
+        return;
+      }
+      var msg = "هيتم إعادة حساب نقاط " + H.money(todo.length) + " عميل من " + H.money(list.length) + ".\n" +
+        "القاعدة: كل " + H.money(D.RULES.egpPerPoint) + " جنيه مشتريات = نقطة.\n\n" +
+        "النقاط القديمة (اليدوية) هتتغيّر. تحب أكمل؟";
+      if (!confirm(msg)) return;
+      btn.disabled = true;
+      btn.textContent = "بيتحسب…";
+      var done = 0;
+      var reset = function () {
+        btn.disabled = false;
+        btn.textContent = "إعادة حساب نقاط الكل";
+      };
+      var stop = function (note) {
+        reset();
+        if (note) alert(note);
+      };
+      var step = function (i) {
+        if (i >= todo.length) {
+          return reload().then(function () {
+            var msg = "اتحسبت نقاط " + H.money(done) + " عميل من المشتريات.";
+            reset();
+            // نسيب الشاشة ترسم الأرقام الجديدة الأول، وبعدين نظهر رسالة النجاح
+            if (window.requestAnimationFrame) {
+              requestAnimationFrame(function () {
+                requestAnimationFrame(function () { alert(msg); });
+              });
+            } else {
+              alert(msg);
+            }
+          });
+        }
+        var c = todo[i];
+        return D.update(c.id, { points: H.pointsFromSpend(c.spend) }).then(function () {
+          done++;
+          return step(i + 1);
+        }).catch(function (err) {
+          if (window.console && console.warn) console.warn("[loyalty] recalc:", err && err.message);
+          stop("وقفت عند " + H.money(done) + " عميل. حصل خطأ في الحفظ، جرّب تاني.");
+        });
+      };
+      return step(0);
+    });
+  }
+
+  $("recalcBtn").addEventListener("click", recalcAll);
+
   $("addForm").addEventListener("submit", function (e) {
     e.preventDefault();
     var name = $("newName").value.trim();
@@ -309,9 +401,17 @@
 
   /* ---------- تعديل / حذف / صورة ---------- */
   $("admList").addEventListener("click", function (e) {
-    var t = e.target.closest("[data-edit],[data-cancel],[data-del],[data-clear-photo],[data-link],[data-qr]");
+    var t = e.target.closest("[data-edit],[data-cancel],[data-del],[data-clear-photo],[data-link],[data-qr],[data-auto-reset]");
     if (!t) return;
 
+    if (t.dataset.autoReset) {
+      var form = t.closest(".adm__ed");
+      if (form) {
+        var pts = form.querySelector('[data-f="points"]');
+        if (pts) { pts.value = ""; autoHint(form); pts.focus(); }
+      }
+      return;
+    }
     if (t.dataset.edit) {
       editingId = editingId === t.dataset.edit ? null : t.dataset.edit;
       renderList();
@@ -344,6 +444,14 @@
     }
   });
 
+  // سطر «تلقائي / يدوي» بيتحدث وانت بتكتب المشتريات أو النقاط
+  $("admList").addEventListener("input", function (e) {
+    var f = e.target.closest('[data-f="spend"],[data-f="points"]');
+    if (!f) return;
+    var form = f.closest(".adm__ed");
+    if (form) autoHint(form);
+  });
+
   $("admList").addEventListener("change", function (e) {
     var input = e.target.closest("[data-photo]");
     if (!input) return;
@@ -367,7 +475,7 @@
       name: get("name").trim(),
       phone: H.normalizePhone(get("phone")),
       spend: Number(get("spend")) || 0,
-      points: Math.max(0, Math.floor(Number(get("points")) || 0)),
+      points: get("points").trim() === "" ? null : Math.max(0, Math.floor(Number(get("points")) || 0)),
       vip: chk("vip"),
       star: chk("star")
     };

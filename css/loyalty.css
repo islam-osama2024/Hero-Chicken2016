@@ -344,6 +344,12 @@ body.adm .hidden { display: none !important; }
 .adm__tools { display: flex; gap: 8px; margin-top: 12px; }
 .adm__search { flex: 1; background: #fff; border: 1.5px solid var(--line); border-radius: 12px; padding: 10px 12px; font-family: inherit; font-size: 13px; outline: none; color: var(--ink); }
 .adm__add { border: 0; border-radius: 12px; padding: 0 16px; font-family: inherit; font-weight: 900; font-size: 13px; color: var(--green-dark); background: linear-gradient(160deg, var(--gold-light), var(--gold)); box-shadow: 0 6px 14px rgba(201, 162, 39, .3); }
+.adm__recalc { border: 1px solid var(--gold); border-radius: 12px; padding: 0 14px; font-family: inherit; font-weight: 800; font-size: 12.5px; color: #8a6d10; background: #fffdf3; white-space: nowrap; }
+.adm__recalc:disabled { opacity: .6; }
+@media (max-width: 640px) {
+  .adm__tools { flex-wrap: wrap; }
+  .adm__recalc { flex: 1 0 100%; padding: 10px 14px; }
+}
 
 .adm__list { margin-top: 12px; display: grid; gap: 9px; }
 .adm__item { display: grid; gap: 8px; }
@@ -376,6 +382,11 @@ body.adm .hidden { display: none !important; }
 .adm__photo label { display: inline-flex; align-items: center; gap: 6px; padding: 8px 12px; border-radius: 10px; border: 1px solid var(--gold); background: #fffdf3; color: #8a6d10; font-size: 11.5px; font-weight: 800; cursor: pointer; }
 .adm__photo input[type=file] { display: none; }
 .adm__edact { display: flex; gap: 8px; margin-top: 2px; }
+/* سطر النقاط التلقائية تحت خانات التعديل */
+.adm__auto { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-top: 5px; font-size: 10.5px; font-weight: 700; line-height: 1.6; color: #7a7460; }
+.adm__auto.is-manual { color: #8a6d10; }
+.adm__autobtn { border: 1px solid var(--gold); background: #fffdf3; color: #8a6d10; border-radius: 999px; padding: 2px 9px; font-family: inherit; font-size: 10px; font-weight: 800; }
+.adm__autobtn[hidden] { display: none; }
 .adm__save { flex: 1; border: 0; border-radius: 10px; padding: 10px; font-family: inherit; font-weight: 900; font-size: 12.5px; color: #fff; background: linear-gradient(160deg, var(--green), #2b6a40); }
 .adm__cancel { border: 1px solid var(--line); background: #fff; border-radius: 10px; padding: 10px 14px; font-family: inherit; font-weight: 800; font-size: 12.5px; color: #6f6a58; }
 .adm__del { border: 1px solid #e5b3a5; background: #fff6f3; color: #a2371f; border-radius: 10px; padding: 10px 14px; font-family: inherit; font-weight: 800; font-size: 12.5px; }
@@ -459,6 +470,8 @@ body.adm .hidden { display: none !important; }
 :root[data-theme="dark"] .adm__who b { color: var(--ink); }
 :root[data-theme="dark"] .adm__ed { background: #101a13; }
 :root[data-theme="dark"] .adm__edit { background: #1c2415; }
+:root[data-theme="dark"] .adm__recalc,
+:root[data-theme="dark"] .adm__autobtn { background: #1c2415; }
 
 /* أزرار صف العميل في الإدارة (لينك + تعديل) */
 .adm__acts { display: flex; gap: 6px; align-items: center; margin-inline-start: auto; }
