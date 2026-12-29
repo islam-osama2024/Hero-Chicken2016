@@ -99,13 +99,13 @@ const CATEGORIES = [
   {
     ar: "حي فريش", en: "Live & fresh", img: "images/whole.jpg", icon: "🐔",
     items: [
-      { ar: "فراخ أبيض", en: "White chicken", price: 80, unit: "kg", img: "images/whole.jpg", opts: ["cut"] },
+      { ar: "فراخ أبيض", en: "White chicken", price: 83, unit: "kg", img: "images/whole.jpg", opts: ["cut"] },
       { ar: "فراخ ساسو", en: "Sasso chicken", price: 130, unit: "kg", img: "images/sasso-chicken.jpg", opts: ["cut"] },
       { ar: "فراخ بلدي", en: "Baladi chicken", price: 145, unit: "kg", img: "images/grilled.jpg", opts: ["cut"] },
       { ar: "فراخ روزي", en: "Rozi chicken", price: 145, unit: "kg", img: "images/grilled.jpg", opts: ["cut"] },
       { ar: "فراخ هامر", en: "Hamer chicken", price: 120, unit: "kg", img: "images/hamer-chicken.jpg", opts: ["cut"] },
       { ar: "فراخ أبيض أورجانك", en: "Organic white chicken", price: 95, unit: "kg", img: "images/organic-white-chicken.jpg", opts: ["cut"] },
-      { ar: "فراخ بلدي فلاحي أورجانيك", en: "Organic baladi farm chicken", price: 155, unit: "kg", img: "images/organic-baladi-chicken.jpg", opts: ["cut"] },
+      { ar: "فراخ بلدي فلاحي أورجانيك", en: "Organic baladi farm chicken", price: 160, unit: "kg", img: "images/organic-baladi-chicken.jpg", opts: ["cut"] },
       { ar: "بط فرنساوي", en: "French duck", price: 90, unit: "kg", img: "images/french-duck.jpg" },
       { ar: "بط بلدي", en: "Baladi duck", price: 165, unit: "kg", img: "images/baladi-duck.jpg" }
     ]
@@ -113,17 +113,17 @@ const CATEGORIES = [
   {
     ar: "قطعيات أبيض سادة", en: "Plain white cuts", img: "images/breasts.jpg", icon: "🍖",
     items: [
-      { ar: "صدور بالعظم سادة", en: "Bone-in breasts", price: 170, unit: "kg", img: "images/breasts.jpg" },
+      { ar: "صدور بالعظم سادة", en: "Bone-in breasts", price: 190, unit: "kg", img: "images/breasts.jpg" },
       { ar: "صدور فص من غير عظم", en: "Boneless breast fillet", price: 200, unit: "kg", img: "images/boneless-breast.jpg" },
       { ar: "بانية سادة", en: "Plain breast cutlets", price: 210, unit: "kg", img: "images/plain-breast-cutlets.jpg" },
       { ar: "استريبس سادة", en: "Plain strips", price: 215, unit: "kg", img: "images/plain-strips.jpg" },
-      { ar: "شاورما سادة صدور", en: "Plain breast shawarma", price: 210, unit: "kg", img: "images/plain-shawarma.jpg" },
-      { ar: "شاورما سادة أوراك", en: "Plain thigh shawarma", price: 180, unit: "kg", img: "images/plain-shawarma.jpg" },
+      { ar: "شاورما سادة صدور", en: "Plain breast shawarma", price: 215, unit: "kg", img: "images/plain-shawarma.jpg" },
+      { ar: "شاورما سادة أوراك", en: "Plain thigh shawarma", price: 190, unit: "kg", img: "images/plain-shawarma.jpg" },
       { ar: "أجنحة سادة", en: "Plain wings", price: 70, unit: "kg", img: "images/plain-wings.jpg" },
       { ar: "أوراك بالعضم سادة", en: "Bone-in thighs", price: 95, unit: "kg", img: "images/pieces.jpg" },
       { ar: "أوراك مخلية سادة", en: "Boneless thighs", price: 185, unit: "kg", img: "images/boneless-thighs.jpg" },
-      { ar: "دبابيس سادة", en: "Plain drumsticks", price: 125, unit: "kg", img: "images/plain-drumsticks.jpg" },
-      { ar: "شيش صدور سادة", en: "Plain breast shish", price: 210, unit: "kg", img: "images/plain-shish.jpg" },
+      { ar: "دبابيس سادة", en: "Plain drumsticks", price: 130, unit: "kg", img: "images/plain-drumsticks.jpg" },
+      { ar: "شيش صدور سادة", en: "Plain breast shish", price: 215, unit: "kg", img: "images/plain-shish.jpg" },
       { ar: "كبد", en: "Liver", price: 100, unit: "kg", img: "images/liver.jpg" },
       { ar: "كبد وقوانص", en: "Liver & gizzards", price: 90, unit: "kg", img: "images/liver-gizzards.jpg" },
       { ar: "رقبة", en: "Necks", price: 25, unit: "kg", img: "images/necks.jpg" },
